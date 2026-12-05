@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>motion-lab · hyperframes</title>
+<style>
+  @font-face { font-family:'PlexAr'; src:url('./fonts/IBMPlexSansArabic-Bold.ttf'); }
+  @font-face { font-family:'PlexArR'; src:url('./fonts/IBMPlexSansArabic-Regular.ttf'); }
+  @font-face { font-family:'Grotesk'; src:url('./fonts/SpaceGrotesk[wght].ttf'); }
+
+  html, body { margin:0; padding:0; background:#06080D; }
+
+  #stage {
+    position: relative; width: 1080px; height: 1080px; overflow: hidden;
+    background: #06080D; font-family: 'PlexAr', sans-serif; direction: rtl;
+  }
+
+  .glow { position:absolute; border-radius:50%; filter: blur(70px); }
+
+  .sc { position:absolute; inset:0; display:flex; align-items:center;
+        justify-content:center; }
+
+  .hex { position:absolute; left:50%; top:39%; transform:translate(-50%,-50%); }
+  .hex path, .hex polygon { fill:none; stroke:#5EEAD4; stroke-width:9;
+        stroke-linejoin:round; }
+  .core { position:absolute; left:50%; top:39%; transform:translate(-50%,-50%);
+        width:200px; height:200px; }
+  .mono { position:absolute; left:50%; top:39%; transform:translate(-50%,-50%);
+        font-family:'Grotesk'; font-weight:700; font-size:96px; color:#5EEAD4; }
+
+  h1 { margin:0; font-size:118px; color:#F4F8FB; letter-spacing:-2px;
+       line-height:1.15; text-align:center; }
+  .sub { font-family:'PlexArR'; font-size:44px; color:#7E8FA0; text-align:center; }
+  .tag { font-family:'Grotesk'; font-size:22px; letter-spacing:9px; color:#5EEAD4; }
+
+  .stack { position:absolute; left:0; right:0; top:56%; text-align:center; }
+  .rule { height:5px; width:240px; background:#5EEAD4; margin:26px auto 22px; }
+
+  .bigrow { position:absolute; left:0; right:0; text-align:center; }
+  .big { font-size:130px; color:#F4F8FB; letter-spacing:-3px; line-height:1.2; }
+  .grad { background:linear-gradient(100deg,#F4F8FB 20%,#8FE3D6 90%);
+          -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .rings { position:absolute; left:50%; top:38%; transform:translate(-50%,-50%); }
+  .ring { fill:none; stroke-width:2.5; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="reel" data-start="0"
+     data-width="1080" data-height="1080">
+
+  <!-- ===== escena 1 ===== -->
+  <div class="clip sc" id="s1" data-start="0" data-duration="3.3" data-track-index="0">
+    <div class="glow" id="g1" style="width:760px;height:760px;left:120px;top:40px;
+         background:radial-gradient(circle,rgba(94,234,212,.55),rgba(94,234,212,0) 70%)"></div>
+    <div class="glow" id="g2" style="width:700px;height:700px;left:420px;top:420px;
+         background:radial-gradient(circle,rgba(167,139,250,.5),rgba(167,139,250,0) 70%)"></div>
+
+    <svg class="hex" id="hex" width="380" height="380" viewBox="-190 -190 380 380">
+      <polygon id="poly" points="0,-168 145,-84 145,84 0,168 -145,84 -145,-84"
+        stroke-dasharray="1010" stroke-dashoffset="1010"/>
+    </svg>
+
+    <svg class="core" id="core" width="210" height="210" viewBox="-105 -105 210 210">
+      <polygon points="0,-100 87,-50 87,50 0,100 -87,50 -87,-50"
+        fill="rgba(94,234,212,.16)" stroke="rgba(94,234,212,.35)" stroke-width="2"/>
+    </svg>
+    <div class="mono" id="mono">M</div>
+
+    <div class="stack">
+      <h1 id="h1">هوية تتحرك</h1>
+      <div class="rule" id="rule"></div>
+      <div class="sub" id="sub">بسيطة، نظيفة، حيّة</div>
+    </div>
+    <div class="tag" id="tag" style="position:absolute;bottom:60px;left:0;right:0">MOTION · IDENTITY</div>
+  </div>
+
+  <!-- ===== escena 2 ===== -->
+  <div class="clip sc" id="s2" data-start="3.3" data-duration="3.2" data-track-index="1"
+       style="opacity:0">
+    <div class="glow" id="g3" style="width:760px;height:760px;left:520px;top:-120px;
+         background:radial-gradient(circle,rgba(167,139,250,.5),rgba(167,139,250,0) 70%)"></div>
+    <div class="glow" id="g4" style="width:740px;height:740px;left:-160px;top:520px;
+         background:radial-gradient(circle,rgba(94,234,212,.55),rgba(94,234,212,0) 70%)"></div>
+
+    <svg class="rings" width="760" height="760" viewBox="-380 -380 760 760">
+      <circle class="ring" cx="0" cy="0" r="366" stroke="rgba(94,234,212,.22)"/>
+      <circle class="ring" cx="0" cy="0" r="300" stroke="rgba(167,139,250,.18)"/>
+    </svg>
+
+    <div class="bigrow" style="top:28%"><div class="big grad" id="w1">انتقالات</div></div>
+    <div class="bigrow" style="top:42%"><div class="big grad" id="w2">ناعمة</div></div>
+    <div class="bigrow" style="top:62%">
+      <div class="rule" id="rule2" style="width:460px;opacity:.35"></div>
+      <div class="sub" id="sub2">منحنيات، إيقاع، تنفّس</div>
+    </div>
+  </div>
+
+  <!-- ===== escena 3 ===== -->
+  <div class="clip sc" id="s3" data-start="6.5" data-duration="2.3" data-track-index="2"
+       style="opacity:0">
+    <div class="glow" id="g5" style="width:820px;height:820px;left:130px;top:0;
+         background:radial-gradient(circle,rgba(94,234,212,.5),rgba(94,234,212,0) 70%)"></div>
+
+    <svg class="rings" id="rings3" width="700" height="700" viewBox="-350 -350 700 700">
+      <circle class="ring" cx="0" cy="0" r="330" stroke="rgba(94,234,212,.28)"/>
+      <circle class="ring" cx="0" cy="0" r="268" stroke="rgba(167,139,250,.22)"/>
+    </svg>
+    <svg class="hex" id="hex3" width="330" height="330" viewBox="-165 -165 330 330">
+      <polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75"
+        fill="rgba(94,234,212,.14)" stroke="#5EEAD4" stroke-width="7"/>
+    </svg>
+    <div class="mono" id="mono3" style="font-size:104px">M</div>
+
+    <div class="stack" style="top:66%">
+      <h1 id="h3" style="font-size:120px">شعارك يتحرك</h1>
+    </div>
+    <div class="tag" id="tag3" style="position:absolute;bottom:70px;left:0;right:0">
+      MP4 · WEBM · GIF</div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // ---- escena 1
+  tl.from("#g1,#g2", { duration: .8, opacity: 0, ease: "power1.out" }, 0);
+  tl.fromTo("#poly", { strokeDashoffset: 1010 },
+    { duration: 1.05, strokeDashoffset: 0, ease: "power2.inOut" }, .15);
+  tl.from("#core", { duration: .7, scale: .6, opacity: 0, ease: "back.out(2)" }, .6);
+  tl.from("#mono", { duration: .6, scale: .5, opacity: 0, ease: "back.out(2.2)" }, .8);
+  tl.fromTo("#h1", { clipPath: "inset(0 0 0 100%)", opacity: 0 },
+    { duration: .95, clipPath: "inset(0 0 0 0%)", opacity: 1, ease: "expo.out" }, 1.05);
+  tl.fromTo("#rule", { width: 0 }, { duration: .7, width: 240, ease: "expo.out" }, 1.85);
+  tl.from("#sub", { duration: .6, y: 22, opacity: 0, ease: "power2.out" }, 2.05);
+  tl.from("#tag", { duration: .5, opacity: 0 }, 2.2);
+  tl.to("#s1", { duration: .35, opacity: 0, ease: "power1.inOut" }, 2.95);
+
+  // ---- escena 2
+  tl.fromTo("#s2", { opacity: 0 }, { duration: .35, opacity: 1 }, 3.0);
+  tl.from("#g3,#g4", { duration: .8, opacity: 0 }, 3.0);
+  tl.fromTo("#w1", { y: 52, opacity: 0, filter: "blur(12px)" },
+    { duration: .8, y: 0, opacity: 1, filter: "blur(0px)", ease: "expo.out" }, 3.15);
+  tl.fromTo("#w2", { y: 52, opacity: 0, filter: "blur(14px)" },
+    { duration: .85, y: 0, opacity: 1, filter: "blur(0px)", ease: "expo.out" }, 3.45);
+  tl.fromTo("#rule2", { width: 0 }, { duration: .7, width: 460, ease: "expo.out" }, 4.3);
+  tl.from("#sub2", { duration: .6, opacity: 0, y: 16 }, 4.5);
+  tl.to("#s2", { duration: .3, opacity: 0, ease: "power1.inOut" }, 6.25);
+
+  // ---- escena 3
+  tl.fromTo("#s3", { opacity: 0 }, { duration: .35, opacity: 1 }, 6.3);
+  tl.from("#rings3", { duration: .8, scale: .8, opacity: 0, ease: "back.out(1.6)" }, 6.3);
+  tl.from("#hex3", { duration: .7, scale: .6, opacity: 0, ease: "back.out(2)" }, 6.45);
+  tl.from("#mono3", { duration: .6, scale: .5, opacity: 0, ease: "back.out(2.2)" }, 6.6);
+  tl.fromTo("#h3", { opacity: 0, y: 40, filter: "blur(10px)" },
+    { duration: .8, opacity: 1, y: 0, filter: "blur(0px)", ease: "expo.out" }, 7.0);
+  tl.from("#tag3", { duration: .5, opacity: 0 }, 7.4);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["reel"] = tl;
+</script>
+</body>
+</html>
