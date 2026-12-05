@@ -1,0 +1,53 @@
+name: hyperframes
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "archivo HTML de la composicion"
+        default: "hf/reel.html"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar ffmpeg + fuentes arabes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-color-emoji
+          ffmpeg -version | head -1
+          node --version
+
+      - name: Entorno HyperFrames
+        run: |
+          npx --yes hyperframes@latest info || true
+          npx --yes hyperframes@latest doctor || true
+
+      - name: Lint (no bloquea)
+        continue-on-error: true
+        run: npx --yes hyperframes@latest lint ./hf --verbose || true
+
+      - name: Render
+        run: |
+          mkdir -p renders
+          npx --yes hyperframes@latest render -c "${{ inputs.composition }}" -o renders/hf_reel.mp4
+          ls -la renders/
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 renders/hf_reel.mp4
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hyperframes-render
+          path: render**/
+          retention-days: 14
+          if-no-files-found: warn
