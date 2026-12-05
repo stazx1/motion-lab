@@ -332,7 +332,7 @@ if __name__ == "__main__":
         print("sheet2.png ok")
     else:
         mp4 = os.path.join(out, "reel2.mp4")
-        tl.export(mp4)
+        tl.export(mp4, crf=int(os.environ.get("CRF", "20")))
         print("reel2.mp4 ok")
         if "--all" in sys.argv and os.environ.get("FORMATS", "all") != "mp4":
             mgl.to_webm(mp4, os.path.join(out, "reel2.webm"))
