@@ -1,0 +1,75 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      headline:
+        description: "النص الرئيسي (سطر أول)"
+        default: "هوية تتحرك"
+      subline:
+        description: "السطر الثاني"
+        default: "بسيطة، نظيفة، حيّة"
+      accent:
+        description: "لون التمييز (hex)"
+        default: "#5EEAD4"
+      size:
+        description: "المقاس (مربع)"
+        default: "1080"
+      fps:
+        description: "الإطارات في الثانية"
+        default: "30"
+      formats:
+        description: "mp4 | all"
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow numpy
+          ffmpeg -version | head -1
+          python3 -c "from PIL import Image, features; print('pillow', Image.__version__, 'raqm', features.check('raqm'))"
+
+      - name: Render
+        env:
+          HEADLINE: ${{ inputs.headline }}
+          SUBLINE: ${{ inputs.subline }}
+          ACCENT: ${{ inputs.accent }}
+          SIZE: ${{ inputs.size }}
+          FPS: ${{ inputs.fps }}
+          FORMATS: ${{ inputs.formats }}
+        run: |
+          python3 reel2.py --all
+          ls -la out/
+
+      - name: Publicar en renders/ y artifact
+        run: |
+          git config user.name "motion-bot"
+          git config user.email "motion-bot@users.noreply.github.com"
+          mkdir -p renders
+          for f in out/reel2.mp4 out/reel2.webm out/reel2.gif out/reel2_poster.png; do
+            [ -f "$f" ] && cp "$f" renders/
+          done
+          git add renders
+          git commit -m "render #${{ github.run_number }}: ${{ inputs.headline }}" || echo "sin cambios"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_number }}
+          path: renders/
+          retention-days: 14
