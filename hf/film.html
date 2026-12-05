@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920,height=1080" />
+<title>MALFUFA — الفخامة تبدأ من أول لقمة · 30s</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+/* ============================================================
+   MALFUFA · إعلان سينمائي 30s · 1920×1080 · 60fps
+   كل الحركة مستمرة: كاميرا + ضوء + جسيمات + تدرّج لوني.
+   الصور حقيقية من مرجع العميل (٤ لقطات ماكرو).
+   cream #F7F1E3 · sand #E3D6B6 · olive #72923A
+   amber #F9A61C · red #A41E25 · emerald #1E3324
+   ============================================================ */
+:root{
+  --cream:#F7F1E3; --sand:#E3D6B6;
+  --olive:#72923A; --olive-dk:#4F6A24;
+  --amber:#F9A61C; --gold:#E8B44B; --red:#A41E25;
+  --emerald:#1E3324; --ink:#1F1F1F;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#000; }
+
+@font-face{ font-family:'TajawalX'; src:url('./fonts/Tajawal-ExtraBold.ttf'); font-weight:800; font-display:block; }
+@font-face{ font-family:'TajawalB'; src:url('./fonts/Tajawal-Bold.ttf');      font-weight:700; font-display:block; }
+@font-face{ font-family:'TajawalM'; src:url('./fonts/Tajawal-Medium.ttf');    font-weight:500; font-display:block; }
+
+#stage{
+  position:relative; width:1920px; height:1080px; overflow:hidden;
+  background:#000; isolation:isolate; color:#fff;
+  font-family:'TajawalM', sans-serif;
+}
+
+/* ---------- مسرح الصورة ---------- */
+.scene{ position:absolute; inset:0; overflow:hidden; z-index:2; }
+.cam{ position:absolute; inset:-10%; will-change:transform; transform-style:preserve-3d; }
+.plate{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:block; will-change:transform,filter;
+}
+
+/* ---------- ضوء حجمي ---------- */
+#vol{ position:absolute; inset:0; z-index:6; pointer-events:none; }
+.beam{
+  position:absolute; top:-40%; height:190%; width:26%;
+  background:linear-gradient(to bottom,
+     rgba(249,190,90,0) 0%, rgba(249,190,90,.30) 38%, rgba(255,214,140,.14) 62%, rgba(249,190,90,0) 100%);
+  filter:blur(26px); mix-blend-mode:screen; opacity:0;
+  transform-origin:50% 0%;
+}
+
+/* ---------- جسيمات ---------- */
+#dust{ position:absolute; inset:0; z-index:7; pointer-events:none; }
+.mote{
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, #FFEFC8, #E8B44B 62%, rgba(232,180,75,0) 78%);
+  filter:blur(0.6px);
+}
+.droplet{
+  position:absolute; border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+  background:radial-gradient(circle at 34% 26%, #FFF9E6 0%, #F3D07A 34%, #B27E1F 78%, rgba(178,126,31,0) 88%);
+  box-shadow:0 0 18px rgba(249,190,90,.55), inset -3px -5px 9px rgba(90,60,10,.45);
+}
+
+/* ---------- تدريج لوني ---------- */
+#grade{
+  position:absolute; inset:0; z-index:9; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(10,22,16,.45) 0%, rgba(10,22,16,0) 26%, rgba(10,22,16,0) 72%, rgba(10,22,16,.55) 100%),
+    radial-gradient(ellipse 74% 68% at 50% 46%, rgba(0,0,0,0) 44%, rgba(6,14,10,.62) 100%);
+}
+#warmth{
+  position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.55;
+  background:radial-gradient(ellipse 60% 55% at 46% 40%, rgba(249,166,28,.22) 0%, rgba(164,30,37,0) 72%);
+  mix-blend-mode:overlay;
+}
+#grain{
+  position:absolute; inset:0; width:100%; height:100%; z-index:14;
+  opacity:.10; mix-blend-mode:overlay; pointer-events:none;
+}
+#veil{ position:absolute; inset:0; background:#000; z-index:13; pointer-events:none; }
+
+/* ---------- نصوص ---------- */
+.tx{ position:absolute; left:0; right:0; z-index:12; text-align:center; }
+.tx .big{
+  font-family:'TajawalX',sans-serif; font-weight:800;
+  font-size:104px; line-height:1.2; color:#FFF6E4; white-space:nowrap;
+  text-shadow:0 18px 50px rgba(0,0,0,.55);
+}
+.tx .big em{ font-style:normal; color:var(--gold); }
+.tx .mid{
+  font-family:'TajawalB',sans-serif; font-weight:700;
+  font-size:58px; line-height:1.25; color:#F3EAD6; margin-top:20px; white-space:nowrap;
+  text-shadow:0 12px 34px rgba(0,0,0,.5);
+}
+.hair{
+  height:2px; width:0; margin:26px auto 0;
+  background:linear-gradient(90deg, rgba(232,180,75,0), var(--gold), rgba(232,180,75,0));
+}
+
+/* ---------- لوحة العلامة (المشهد 4) ---------- */
+#sc4bg{
+  position:absolute; inset:0; z-index:2;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 42%, #2C4A31 0%, #17301F 46%, #0B1710 100%);
+}
+#strip{
+  position:absolute; left:0; right:0; top:50%; margin-top:-190px;
+  display:flex; gap:34px; justify-content:center; align-items:center;
+  transform-style:preserve-3d; z-index:5;
+}
+.cardp{
+  width:330px; height:380px; border-radius:26px; overflow:hidden; position:relative;
+  box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 0 0 2px rgba(232,180,75,.35);
+  will-change:transform,opacity; flex:none;
+}
+.cardp img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cardp::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(11,23,16,.10) 0%, rgba(11,23,16,.55) 100%);
+}
+#brandLine{
+  position:absolute; left:0; right:0; bottom:118px; z-index:8; text-align:center;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:46px;
+  color:#F0E3C6; letter-spacing:1px; opacity:0;
+}
+
+/* ---------- النهاية ---------- */
+#end{ position:absolute; inset:0; z-index:10; }
+#endBg{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 44%, #33502F 0%, #1B3324 44%, #090F0B 100%);
+  opacity:0;
+}
+#endGlow{
+  position:absolute; left:50%; top:50%; width:1500px; height:1200px;
+  transform:translate(-50%,-50%) scale(.7); opacity:0;
+  background:radial-gradient(ellipse 50% 46% at 50% 50%,
+      rgba(232,180,75,.34) 0%, rgba(232,180,75,.10) 46%, rgba(232,180,75,0) 76%);
+}
+#logoEnd{ position:absolute; left:50%; top:44%; width:660px; height:auto;
+  transform:translate(-50%,-50%) scale(.9); opacity:0; }
+#headline{ position:absolute; left:0; right:0; top:63%; text-align:center; opacity:0; }
+#headline .h{
+  font-family:'TajawalX',sans-serif; font-weight:800; font-size:76px; color:#FFF6E4;
+  text-shadow:0 16px 44px rgba(0,0,0,.6);
+}
+#headline .h em{ font-style:normal; color:var(--gold); }
+#subline{ position:absolute; left:0; right:0; top:75%; text-align:center;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:52px; color:#EFE1C2; opacity:0; }
+#urlEnd{
+  position:absolute; left:0; right:0; bottom:96px; display:flex; align-items:center;
+  justify-content:center; gap:28px; opacity:0;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:48px; color:var(--gold);
+  direction:ltr; letter-spacing:2px;
+}
+#urlEnd i{ display:block; width:200px; height:2px; background:rgba(232,180,75,.55); }
+#endMark{ position:absolute; left:50%; top:57%; width:78px; transform:translate(-50%,0); opacity:0; }
+</style>
+</head>
+<body>
+
+<div id="stage"
+     data-composition-id="film"
+     data-start="0"
+     data-duration="30"
+     data-width="1920" data-height="1080"
+     data-fps="60"
+     data-motion-blur="on">
+
+  <!-- ================= 1 · 0-5s : الورقة تطفو في ضوء ذهبي ================= -->
+  <section class="scene" id="sc1" data-start="0" data-duration="5">
+    <div class="cam" id="cam1">
+      <img class="plate" id="im1" src="./assets/p3.jpg" alt="" />
+    </div>
+  </section>
+
+  <!-- ================= 2 · 5-11s : الحرفة (ماكرو متتابع) ================= -->
+  <section class="scene" id="sc2" data-start="5" data-duration="6">
+    <div class="cam" id="cam2a"><img class="plate" id="im2a" src="./assets/p1.jpg" alt="" /></div>
+    <div class="cam" id="cam2b"><img class="plate" id="im2b" src="./assets/p4.jpg" alt="" /></div>
+    <div class="cam" id="cam2c"><img class="plate" id="im2c" src="./assets/p2.jpg" alt="" /></div>
+    <div class="cam" id="cam2d"><img class="plate" id="im2d" src="./assets/p3.jpg" alt="" /></div>
+  </section>
+
+  <!-- ================= 3 · 11-18s : الإغراء ================= -->
+  <section class="scene" id="sc3" data-start="11" data-duration="7">
+    <div class="cam" id="cam3a"><img class="plate" id="im3a" src="./assets/p1.jpg" alt="" /></div>
+    <div class="cam" id="cam3b"><img class="plate" id="im3b" src="./assets/p3.jpg" alt="" /></div>
+  </section>
+
+  <!-- ================= 4 · 18-24s : العلامة ================= -->
+  <section class="scene" id="sc4" data-start="18" data-duration="6">
+    <div id="sc4bg"></div>
+    <div id="strip">
+      <div class="cardp" id="c1"><img src="./assets/p1.jpg" alt="" /></div>
+      <div class="cardp" id="c2"><img src="./assets/p4.jpg" alt="" /></div>
+      <div class="cardp" id="c3"><img src="./assets/p3.jpg" alt="" /></div>
+      <div class="cardp" id="c4"><img src="./assets/p2.jpg" alt="" /></div>
+    </div>
+    <div id="brandLine">أصالة المطبخ العربي · تقديم فاخر</div>
+  </section>
+
+  <!-- ================= 5 · 24-30s : النهاية ================= -->
+  <section class="scene" id="sc5" data-start="24" data-duration="6">
+    <div id="end">
+      <div id="endBg"></div>
+      <div id="endGlow"></div>
+      <img id="logoEnd" src="./assets/launch-logo.png" alt="ملفوفة" />
+      <img id="endMark" src="./assets/malfufa-icon.png" alt="" />
+      <div id="headline"><div class="h">ملفوفة... <em>لأن التفاصيل تصنع الفرق</em></div></div>
+      <div id="subline">اكتشفوا مذاق الأصالة</div>
+      <div id="urlEnd"><i></i><span>malfufa.com</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- ================= طبقات عالمية ================= -->
+  <div id="vol">
+    <div class="beam" id="bm1" style="left:12%;"></div>
+    <div class="beam" id="bm2" style="left:44%;"></div>
+    <div class="beam" id="bm3" style="left:72%;"></div>
+  </div>
+
+  <div id="dust"></div>
+  <div id="warmth"></div>
+
+  <!-- نصوص -->
+  <div class="tx" id="t1" style="top:52%;"><div class="big">بعض النكهات... <em>لا تُنسى</em></div></div>
+  <div class="tx" id="t3" style="top:50%;">
+    <div class="big">طعم يجمع <em>الأصالة</em> بالفخامة</div>
+    <div class="hair" id="hr3"></div>
+  </div>
+
+  <div id="grade"></div>
+  <div id="veil"></div>
+
+  <svg id="grain" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <filter id="gF">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gF)"/>
+  </svg>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- عشوائية ثابتة ---------- */
+  var seed = 20261205;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+  /* ---------- جسيمات: غبار ذهبي + قطرات زيت ---------- */
+  var dust = document.getElementById('dust');
+  var motes = [], drops = [];
+  for (var i = 0; i < 28; i++) {
+    var d = document.createElement('div');
+    d.className = 'mote';
+    var s = 3 + rnd() * 7;
+    d.style.width = s + 'px'; d.style.height = s + 'px';
+    d.style.left = (rnd() * 100) + '%';
+    d.style.top = (30 + rnd() * 60) + '%';
+    d.style.opacity = '0';
+    dust.appendChild(d);
+    motes.push({ el: d, depth: 0.4 + rnd() * 1.4, drift: (rnd() - 0.5) * 90 });
+  }
+  for (var j = 0; j < 9; j++) {
+    var q = document.createElement('div');
+    q.className = 'droplet';
+    var w = 16 + rnd() * 22;
+    q.style.width = w + 'px'; q.style.height = (w * 1.18) + 'px';
+    q.style.left = (12 + rnd() * 76) + '%';
+    q.style.top = (18 + rnd() * 50) + '%';
+    q.style.opacity = '0';
+    dust.appendChild(q);
+    drops.push({ el: q, depth: 0.6 + rnd() * 1.1 });
+  }
+
+  var tl = gsap.timeline({ paused: true });
+  gsap.defaults({ ease: 'power2.out' });
+
+  /* ============================================================
+     0-5s · الظلام ثم ضوء ذهبي يكشف الورقة
+     ============================================================ */
+  gsap.set('#sc1', { opacity: 0 });
+  gsap.set('#cam1', { scale: 1.55, x: 60, y: 30, rotation: 0.6 });
+  gsap.set('#im1', { filter: 'brightness(0.35) saturate(1.15)' });
+  gsap.set('#t1', { opacity: 0, y: 40 });
+  gsap.set('.beam', { opacity: 0 });
+
+  tl.to('#sc1', { opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 0.35);
+  tl.to('#im1', { filter: 'brightness(1.02) saturate(1.06)', duration: 2.6, ease: 'sine.inOut' }, 0.5);
+  tl.to('#cam1', { scale: 1.24, x: -30, y: -10, rotation: -0.3, duration: 4.4, ease: 'sine.inOut' }, 0.5);
+  tl.to('#bm1', { opacity: 0.85, duration: 1.2 }, 0.8);
+  tl.to('#bm2', { opacity: 0.6, duration: 1.4 }, 1.05);
+  tl.to('#bm3', { opacity: 0.45, duration: 1.6 }, 1.25);
+  tl.to(['#bm1', '#bm2', '#bm3'], { x: 90, duration: 4.0, ease: 'sine.inOut' }, 1.4);
+
+  tl.to('#t1', { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 2.5);
+  tl.to('#t1', { y: -16, duration: 1.9, ease: 'sine.inOut' }, 3.4);
+  tl.to('#t1', { opacity: 0, y: -50, duration: 0.6, ease: 'power2.in' }, 4.4);
+
+  /* جسيمات المشهد 1 */
+  motes.forEach(function (o, k) {
+    var t0 = 0.8 + k * 0.05;
+    gsap.set(o.el, { opacity: 0, y: 60 * o.depth, x: 0 });
+    tl.to(o.el, { opacity: 0.5 + rnd() * 0.3, duration: 0.9 }, t0);
+    tl.to(o.el, { y: -160 * o.depth, x: o.drift * 0.5, duration: 3.6, ease: 'sine.out' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.9 }, t0 + 2.7);
+  });
+  drops.forEach(function (o, k) {
+    var t0 = 1.5 + k * 0.16;
+    gsap.set(o.el, { opacity: 0, y: -70, scale: 0.8 });
+    tl.to(o.el, { opacity: 0.85, duration: 0.3 }, t0);
+    tl.to(o.el, { y: 210, duration: 2.1, ease: 'power1.in' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.4 }, t0 + 1.8);
+  });
+
+  /* ============================================================
+     5-11s · الحرفة: ٤ ماكرو متتابعة، حركة مستمرة + crossfade
+     ============================================================ */
+  var shots = [
+    { cam: '#cam2a', from: { scale: 1.62, x: 120, y: 90, rotation: 1.2 }, to: { scale: 1.30, x: 40, y: 30, rotation: 0.4 } },
+    { cam: '#cam2b', from: { scale: 1.55, x: -110, y: 80, rotation: -1.0 }, to: { scale: 1.26, x: -30, y: 20, rotation: -0.3 } },
+    { cam: '#cam2c', from: { scale: 1.60, x: 90, y: -80, rotation: 0.9 }, to: { scale: 1.28, x: 30, y: -20, rotation: 0.2 } },
+    { cam: '#cam2d', from: { scale: 1.50, x: -60, y: 60, rotation: -0.8 }, to: { scale: 1.22, x: 0, y: 0, rotation: 0 } }
+  ];
+  gsap.set(['#cam2a', '#cam2b', '#cam2c', '#cam2d'], { opacity: 0 });
+  gsap.set(['#im2a', '#im2b', '#im2c', '#im2d'], { filter: 'brightness(0.92) contrast(1.06) saturate(1.05)' });
+
+  shots.forEach(function (s, k) {
+    var start = 5.05 + k * 1.45;
+    var dur = 1.62;
+    gsap.set(s.cam, s.from);
+    gsap.set(s.cam, { opacity: 0 });
+    tl.to(s.cam, { opacity: 1, duration: 0.42, ease: 'power1.inOut' }, start);
+    tl.to(s.cam, Object.assign({}, s.to, { duration: dur, ease: 'sine.inOut' }), start);
+    if (k < 3) tl.to(s.cam, { opacity: 0, duration: 0.42, ease: 'power1.inOut' }, start + 1.18);
+  });
+  /* نبض ضوء مع القطع */
+  tl.to('#warmth', { opacity: 0.75, duration: 0.5, ease: 'sine.out' }, 5.1);
+  tl.to('#warmth', { opacity: 0.5, duration: 0.6, ease: 'sine.inOut' }, 5.7);
+  tl.to('#warmth', { opacity: 0.8, duration: 0.5, ease: 'sine.out' }, 8.0);
+  tl.to('#warmth', { opacity: 0.55, duration: 0.6, ease: 'sine.inOut' }, 8.6);
+
+  /* غبار خفيف مستمر في المشهد 2 */
+  motes.forEach(function (o, k) {
+    var t0 = 5.2 + (k % 9) * 0.12;
+    tl.to(o.el, { opacity: 0.32, duration: 0.6 }, t0);
+    tl.to(o.el, { y: -90 * o.depth, duration: 2.4, ease: 'sine.out' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.8 }, t0 + 1.7);
+  });
+
+  /* ============================================================
+     11-18s · الإغراء: زاوية منخفضة ثم لقطة علوية
+     ============================================================ */
+  gsap.set('#cam3a', { scale: 1.42, y: 150, x: 0, rotation: 0.5, opacity: 0 });
+  gsap.set('#cam3b', { scale: 1.55, y: 120, x: 0, rotation: -0.6, opacity: 0 });
+  gsap.set('#t3', { opacity: 0, y: 44 });
+  gsap.set('#hr3', { width: 0, opacity: 0 });
+
+  tl.to('#sc1', { opacity: 0, duration: 0.6 }, 10.95);
+  tl.to('#cam3a', { opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 11.0);
+  tl.to('#cam3a', { scale: 1.10, y: 30, rotation: -0.2, duration: 4.2, ease: 'sine.inOut' }, 11.0);
+
+  tl.to('#cam3b', { opacity: 1, duration: 0.75, ease: 'power2.inOut' }, 14.35);
+  tl.to('#cam3b', { scale: 1.18, y: 20, rotation: 0.4, duration: 3.6, ease: 'sine.inOut' }, 14.35);
+  tl.to('#cam3a', { opacity: 0.35, duration: 0.9, ease: 'power2.inOut' }, 14.35);
+
+  tl.to('#t3', { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 12.4);
+  tl.to('#hr3', { width: 760, opacity: 1, duration: 0.9, ease: 'power2.out' }, 13.1);
+  tl.to('#t3', { y: -18, duration: 2.6, ease: 'sine.inOut' }, 13.6);
+  tl.to('#t3', { opacity: 0, y: -46, duration: 0.7, ease: 'power2.in' }, 17.0);
+
+  /* قطرات زيت في مشهد الإغراء */
+  drops.forEach(function (o, k) {
+    var t0 = 11.4 + k * 0.22;
+    gsap.set(o.el, { opacity: 0, y: -50, scale: 0.9 });
+    tl.to(o.el, { opacity: 0.75, duration: 0.35 }, t0);
+    tl.to(o.el, { y: 240, duration: 2.4, ease: 'power1.in' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.5 }, t0 + 2.0);
+  });
+
+  /* ============================================================
+     18-24s · العلامة: بطاقات المنتج تدور في الفضاء
+     ============================================================ */
+  gsap.set('#sc4bg', { opacity: 0, scale: 1.12 });
+  gsap.set('#brandLine', { opacity: 0, y: 26 });
+  var cards = ['#c1', '#c2', '#c3', '#c4'];
+  cards.forEach(function (c, k) {
+    gsap.set(c, {
+      opacity: 0, rotateY: -82, z: -520, y: 40,
+      transformPerspective: 1600, scale: 0.9
+    });
+  });
+
+  tl.to('#sc3', { opacity: 0.15, duration: 0.9, ease: 'power2.inOut' }, 17.75);
+  tl.to('#sc4bg', { opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' }, 18.0);
+  cards.forEach(function (c, k) {
+    tl.to(c, {
+      opacity: 1, rotateY: 0, z: 0, y: 0, scale: 1,
+      duration: 1.0, ease: 'power3.out'
+    }, 18.15 + k * 0.16);
+  });
+  tl.to('#strip', { rotateY: -7, rotateX: 4, rotateZ: 1.5, scale: 1.03, duration: 4.2, ease: 'sine.inOut' }, 19.6);
+  tl.to('#brandLine', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 20.4);
+  tl.to('#brandLine', { y: -10, duration: 2.0, ease: 'sine.inOut' }, 21.4);
+
+  /* لمعة ذهبية تعبر البطاقات */
+  tl.to('#sc4', { filter: 'brightness(1.06)', duration: 0.5 }, 21.9);
+  tl.to('#sc4', { filter: 'brightness(1)', duration: 0.7 }, 22.4);
+
+  /* ============================================================
+     24-30s · النهاية: كشف الشعار
+     ============================================================ */
+  gsap.set('#endBg', { opacity: 0 });
+  gsap.set('#endGlow', { opacity: 0, scale: 0.7 });
+  gsap.set('#logoEnd', { opacity: 0, scale: 0.9, y: 0 });
+  gsap.set('#headline', { opacity: 0, y: 40 });
+  gsap.set('#subline', { opacity: 0, y: 26 });
+  gsap.set('#urlEnd', { opacity: 0, y: 20 });
+  gsap.set('#endMark', { opacity: 0, y: 14, scale: 0.85 });
+
+  tl.to('#sc4', { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 23.55);
+  tl.to('#endBg', { opacity: 1, duration: 1.0, ease: 'power2.out' }, 23.7);
+  tl.to('#endGlow', { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 23.9);
+  tl.to('#logoEnd', { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' }, 24.2);
+  tl.to('#logoEnd', { scale: 1.02, duration: 3.4, ease: 'sine.inOut' }, 25.4);
+  tl.to('#headline', { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 25.35);
+  tl.to('#subline', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 26.35);
+  tl.to('#endMark', { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.7)' }, 26.9);
+  tl.to('#urlEnd', { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' }, 27.5);
+  tl.to('#endGlow', { opacity: 0.75, duration: 1.8, ease: 'sine.inOut' }, 28.2);
+
+  /* ---------- طبقات عالمية ---------- */
+  gsap.set('#veil', { opacity: 1 });
+  tl.to('#veil', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, 0.15);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['film'] = tl;
+})();
+</script>
+</body>
+</html>
