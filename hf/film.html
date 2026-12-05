@@ -46,7 +46,7 @@ html,body{ margin:0; padding:0; background:#000; }
   position:absolute; top:-40%; height:190%; width:26%;
   background:linear-gradient(to bottom,
      rgba(249,190,90,0) 0%, rgba(249,190,90,.30) 38%, rgba(255,214,140,.14) 62%, rgba(249,190,90,0) 100%);
-  filter:blur(26px); mix-blend-mode:screen; opacity:0;
+  filter:blur(64px); mix-blend-mode:screen; opacity:0;
   transform-origin:50% 0%;
 }
 
@@ -103,16 +103,16 @@ html,body{ margin:0; padding:0; background:#000; }
 #sc4bg{
   position:absolute; inset:0; z-index:2;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 42%, #2C4A31 0%, #17301F 46%, #0B1710 100%);
+    radial-gradient(ellipse 62% 54% at 50% 40%, #294730 0%, #14261B 48%, #060D09 100%);
 }
 #strip{
-  position:absolute; left:0; right:0; top:50%; margin-top:-190px;
-  display:flex; gap:34px; justify-content:center; align-items:center;
+  position:absolute; left:0; right:0; top:50%; margin-top:-202px;
+  display:flex; gap:30px; justify-content:center; align-items:center;
   transform-style:preserve-3d; z-index:5;
 }
 .cardp{
-  width:330px; height:380px; border-radius:26px; overflow:hidden; position:relative;
-  box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 0 0 2px rgba(232,180,75,.35);
+  width:352px; height:404px; border-radius:24px; overflow:hidden; position:relative;
+  box-shadow:0 46px 96px rgba(0,0,0,.62), inset 0 0 0 1px rgba(232,180,75,.55), inset 0 1px 0 rgba(255,246,228,.18);
   will-change:transform,opacity; flex:none;
 }
 .cardp img{ width:100%; height:100%; object-fit:cover; display:block; }
@@ -121,9 +121,10 @@ html,body{ margin:0; padding:0; background:#000; }
   background:linear-gradient(180deg, rgba(11,23,16,.10) 0%, rgba(11,23,16,.55) 100%);
 }
 #brandLine{
-  position:absolute; left:0; right:0; bottom:118px; z-index:8; text-align:center;
-  font-family:'TajawalB',sans-serif; font-weight:700; font-size:46px;
-  color:#F0E3C6; letter-spacing:1px; opacity:0;
+  position:absolute; left:0; right:0; bottom:104px; z-index:8; text-align:center;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:44px;
+  color:#F5EAD2; letter-spacing:2px; opacity:0;
+  text-shadow:0 10px 30px rgba(0,0,0,.75);
 }
 
 /* ---------- النهاية ---------- */
@@ -131,24 +132,25 @@ html,body{ margin:0; padding:0; background:#000; }
 #endBg{
   position:absolute; inset:0;
   background:
-    radial-gradient(ellipse 58% 52% at 50% 44%, #33502F 0%, #1B3324 44%, #090F0B 100%);
+    radial-gradient(ellipse 56% 50% at 50% 42%, #1E3B29 0%, #101F17 46%, #040906 100%);
   opacity:0;
 }
 #endGlow{
-  position:absolute; left:50%; top:50%; width:1500px; height:1200px;
+  position:absolute; left:50%; top:44%; width:1700px; height:1100px;
   transform:translate(-50%,-50%) scale(.7); opacity:0;
-  background:radial-gradient(ellipse 50% 46% at 50% 50%,
-      rgba(232,180,75,.34) 0%, rgba(232,180,75,.10) 46%, rgba(232,180,75,0) 76%);
+  background:radial-gradient(ellipse 46% 44% at 50% 50%,
+      rgba(232,180,75,.20) 0%, rgba(232,180,75,.07) 44%, rgba(232,180,75,0) 74%);
 }
-#logoEnd{ position:absolute; left:50%; top:44%; width:660px; height:auto;
-  transform:translate(-50%,-50%) scale(.9); opacity:0; }
-#headline{ position:absolute; left:0; right:0; top:63%; text-align:center; opacity:0; }
+#logoEnd{ position:absolute; left:50%; top:43%; width:700px; height:auto;
+  transform:translate(-50%,-50%) scale(.9); opacity:0;
+  filter:drop-shadow(0 30px 70px rgba(0,0,0,.72)) drop-shadow(0 0 40px rgba(232,180,75,.22)); }
+#headline{ position:absolute; left:0; right:0; top:64.5%; text-align:center; opacity:0; }
 #headline .h{
   font-family:'TajawalX',sans-serif; font-weight:800; font-size:76px; color:#FFF6E4;
   text-shadow:0 16px 44px rgba(0,0,0,.6);
 }
 #headline .h em{ font-style:normal; color:var(--gold); }
-#subline{ position:absolute; left:0; right:0; top:75%; text-align:center;
+#subline{ position:absolute; left:0; right:0; top:76%; text-align:center;
   font-family:'TajawalB',sans-serif; font-weight:700; font-size:52px; color:#EFE1C2; opacity:0; }
 #urlEnd{
   position:absolute; left:0; right:0; bottom:96px; display:flex; align-items:center;
@@ -209,7 +211,6 @@ html,body{ margin:0; padding:0; background:#000; }
       <div id="endBg"></div>
       <div id="endGlow"></div>
       <img id="logoEnd" src="./assets/launch-logo.png" alt="ملفوفة" />
-      <img id="endMark" src="./assets/malfufa-icon.png" alt="" />
       <div id="headline"><div class="h">ملفوفة... <em>لأن التفاصيل تصنع الفرق</em></div></div>
       <div id="subline">اكتشفوا مذاق الأصالة</div>
       <div id="urlEnd"><i></i><span>malfufa.com</span><i></i></div>
@@ -408,6 +409,8 @@ html,body{ margin:0; padding:0; background:#000; }
   tl.to('#strip', { rotateY: -7, rotateX: 4, rotateZ: 1.5, scale: 1.03, duration: 4.2, ease: 'sine.inOut' }, 19.6);
   tl.to('#brandLine', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 20.4);
   tl.to('#brandLine', { y: -10, duration: 2.0, ease: 'sine.inOut' }, 21.4);
+  tl.to('#vol', { opacity: 0.34, duration: 1.4, ease: 'sine.inOut' }, 18.0);
+  tl.to('#vol', { opacity: 0.22, duration: 1.2, ease: 'sine.inOut' }, 23.9);
 
   /* لمعة ذهبية تعبر البطاقات */
   tl.to('#sc4', { filter: 'brightness(1.06)', duration: 0.5 }, 21.9);
@@ -422,7 +425,6 @@ html,body{ margin:0; padding:0; background:#000; }
   gsap.set('#headline', { opacity: 0, y: 40 });
   gsap.set('#subline', { opacity: 0, y: 26 });
   gsap.set('#urlEnd', { opacity: 0, y: 20 });
-  gsap.set('#endMark', { opacity: 0, y: 14, scale: 0.85 });
 
   tl.to('#sc4', { opacity: 0, duration: 0.85, ease: 'power2.inOut' }, 23.55);
   tl.to('#endBg', { opacity: 1, duration: 1.0, ease: 'power2.out' }, 23.7);
@@ -431,7 +433,6 @@ html,body{ margin:0; padding:0; background:#000; }
   tl.to('#logoEnd', { scale: 1.02, duration: 3.4, ease: 'sine.inOut' }, 25.4);
   tl.to('#headline', { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 25.35);
   tl.to('#subline', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 26.35);
-  tl.to('#endMark', { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.7)' }, 26.9);
   tl.to('#urlEnd', { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' }, 27.5);
   tl.to('#endGlow', { opacity: 0.75, duration: 1.8, ease: 'sine.inOut' }, 28.2);
 
