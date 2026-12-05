@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920,height=1080" />
+<title>MALFUFA — حكاية تنلف · 30s</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+/* ============================================================
+   MALFUFA · «حكاية تنلف» · 30s · 1920×1080 · 60fps
+   6 planos con cámara continua, foco vivo y luz que respira.
+   Paleta: esmeralda #1E3B29 · oro #E8B44B · crema #F7EEDB
+   ============================================================ */
+:root{
+  --cream:#F7EEDB; --sand:#E8D9B8;
+  --gold:#E8B44B; --gold-hi:#FFD98A;
+  --emerald:#1E3B29; --emerald-dk:#0A1610;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#000; }
+
+@font-face{ font-family:'TajawalX'; src:url('./fonts/Tajawal-ExtraBold.ttf'); font-weight:800; font-display:block; }
+@font-face{ font-family:'TajawalB'; src:url('./fonts/Tajawal-Bold.ttf');      font-weight:700; font-display:block; }
+@font-face{ font-family:'TajawalM'; src:url('./fonts/Tajawal-Medium.ttf');    font-weight:500; font-display:block; }
+
+#stage{
+  position:relative; width:1920px; height:1080px; overflow:hidden;
+  background:#000; isolation:isolate; color:#fff;
+  font-family:'TajawalM', sans-serif;
+}
+
+/* ---------- planos ---------- */
+.scene{ position:absolute; inset:0; overflow:hidden; z-index:2; }
+.cam{ position:absolute; inset:-12%; will-change:transform,filter; }
+.pl{
+  position:absolute; left:50%; top:50%; width:124%; height:auto;
+  transform:translate(-50%,-50%); display:block; will-change:transform;
+}
+
+/* ---------- luz volumétrica ---------- */
+#vol{ position:absolute; inset:0; z-index:6; pointer-events:none; }
+.beam{
+  position:absolute; top:-45%; height:200%; width:24%;
+  background:linear-gradient(to bottom,
+     rgba(255,214,140,0) 0%, rgba(255,214,140,.26) 40%, rgba(255,230,180,.12) 66%, rgba(255,214,140,0) 100%);
+  filter:blur(58px); mix-blend-mode:screen; opacity:0;
+  transform-origin:50% 0%;
+}
+
+/* ---------- partículas ---------- */
+#dust{ position:absolute; inset:0; z-index:7; pointer-events:none; }
+.mote{
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, #FFF6DA, #E8B44B 62%, rgba(232,180,75,0) 80%);
+  filter:blur(0.5px);
+}
+.droplet{
+  position:absolute; border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+  background:radial-gradient(circle at 34% 26%, #FFFDF2 0%, #F6D98E 36%, #B07C1C 80%, rgba(176,124,28,0) 90%);
+  box-shadow:0 0 16px rgba(249,190,90,.5), inset -3px -5px 9px rgba(90,60,10,.4);
+}
+
+/* ---------- grade ---------- */
+#grade{
+  position:absolute; inset:0; z-index:9; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(8,18,13,.42) 0%, rgba(8,18,13,0) 24%, rgba(8,18,13,0) 70%, rgba(8,18,13,.55) 100%),
+    radial-gradient(ellipse 76% 70% at 50% 46%, rgba(0,0,0,0) 42%, rgba(5,12,8,.66) 100%);
+}
+#warmth{
+  position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.42;
+  background:radial-gradient(ellipse 58% 54% at 42% 38%, rgba(249,170,40,.24) 0%, rgba(164,30,37,0) 74%);
+  mix-blend-mode:overlay;
+}
+#grain{
+  position:absolute; inset:0; width:100%; height:100%; z-index:14;
+  opacity:.085; mix-blend-mode:overlay; pointer-events:none;
+}
+#veil{ position:absolute; inset:0; background:#000; z-index:13; pointer-events:none; }
+#flash{ position:absolute; inset:0; z-index:12; pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,231,178,.85) 0%, rgba(255,231,178,0) 72%);
+  mix-blend-mode:screen; }
+
+/* ---------- texto de campaña ---------- */
+#brandTag{
+  position:absolute; left:0; right:0; top:80.5%; z-index:11; text-align:center; opacity:0;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:46px; letter-spacing:1px;
+  color:#F6E8CB; text-shadow:0 10px 34px rgba(0,0,0,.55);
+}
+#brandTag em{ font-style:normal; color:var(--gold); }
+#brandTag .rule{ display:block; width:220px; height:1px; margin:18px auto 0;
+  background:linear-gradient(90deg, rgba(232,180,75,0), rgba(232,180,75,.85), rgba(232,180,75,0)); }
+
+/* ---------- final ---------- */
+#end{ position:absolute; inset:0; z-index:10; }
+#endBg{
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 58% 52% at 50% 42%, #22452F 0%, #0F2119 48%, #040906 100%);
+  opacity:1;
+}
+#endGlow{
+  position:absolute; left:50%; top:40%; width:1700px; height:1100px;
+  transform:translate(-50%,-50%) scale(.7); opacity:0;
+  background:radial-gradient(ellipse 46% 44% at 50% 50%,
+      rgba(232,180,75,.22) 0%, rgba(232,180,75,.07) 44%, rgba(232,180,75,0) 74%);
+}
+#endCol{
+  position:absolute; inset:0; z-index:11;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+#logoEnd{ position:relative; width:520px; height:auto; opacity:0;
+  filter:drop-shadow(0 30px 70px rgba(0,0,0,.72)) drop-shadow(0 0 40px rgba(232,180,75,.20)); }
+#headline{ position:relative; margin-top:50px; text-align:center; opacity:0; }
+#headline .h{
+  font-family:'TajawalX',sans-serif; font-weight:800; font-size:70px; color:#FFF6E4;
+  text-shadow:0 16px 44px rgba(0,0,0,.6); white-space:nowrap;
+}
+#headline .h em{ font-style:normal; color:var(--gold); }
+#urlEnd{
+  position:relative; margin-top:54px; display:flex; align-items:center;
+  justify-content:center; gap:26px; opacity:0;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:46px; color:var(--gold);
+  direction:ltr; letter-spacing:2px;
+}
+#urlEnd i{ display:block; width:180px; height:1px; background:rgba(232,180,75,.5); }
+</style>
+</head>
+<body>
+
+<div id="stage"
+     data-composition-id="film2"
+     data-start="0"
+     data-duration="30"
+     data-width="1920" data-height="1080"
+     data-fps="60"
+     data-motion-blur="on">
+
+  <!-- 1 · 0–5.4 : الورقة في ضوء ذهبي -->
+  <section class="scene" id="sc1" data-start="0" data-duration="5.4">
+    <div class="cam" id="cam1"><img class="pl" id="im1" src="./plates/leaf.jpg" alt="" /></div>
+  </section>
+
+  <!-- 2 · 5.4–9.15 : اللفّة الأولى (ماكرو) -->
+  <section class="scene" id="sc2" data-start="5.4" data-duration="3.75">
+    <div class="cam" id="cam2"><img class="pl" id="im2" src="./plates/roll.jpg" alt="" /></div>
+  </section>
+
+  <!-- 3 · 9.15–13.45 : الصحن -->
+  <section class="scene" id="sc3" data-start="9.15" data-duration="4.3">
+    <div class="cam" id="cam3"><img class="pl" id="im3" src="./plates/dish.jpg" alt="" /></div>
+  </section>
+
+  <!-- 4 · 13.45–18.15 : الورقة المصفوفة (الملمس) -->
+  <section class="scene" id="sc4" data-start="13.45" data-duration="4.7">
+    <div class="cam" id="cam4"><img class="pl" id="im4" src="./plates/leaf_cream.jpg" alt="" /></div>
+  </section>
+
+  <!-- 5 · 18.15–24.55 : المنتج -->
+  <section class="scene" id="sc5" data-start="18.15" data-duration="6.4">
+    <div class="cam" id="cam5"><img class="pl" id="im5" src="./plates/jars.jpg" alt="" /></div>
+  </section>
+
+  <!-- 6 · 24.55–30 : النهاية -->
+  <section class="scene" id="sc6" data-start="24.55" data-duration="5.45">
+    <div id="end">
+      <div id="endBg"></div>
+      <div id="endGlow"></div>
+      <div id="endCol">
+        <img id="logoEnd" src="./assets/launch-logo.png" alt="ملفوفة" />
+        <div id="headline"><div class="h">حكاية تنلف... <em>ولذّة ما تنسى</em></div></div>
+        <div id="urlEnd"><i></i><span>malfufa.com</span><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- capas globales -->
+  <div id="vol">
+    <div class="beam" id="bm1" style="left:8%;"></div>
+    <div class="beam" id="bm2" style="left:46%;"></div>
+    <div class="beam" id="bm3" style="left:73%;"></div>
+  </div>
+
+  <div id="dust"></div>
+  <div id="warmth"></div>
+
+  <div id="brandTag"><em>حكاية تنلف</em><span class="rule"></span></div>
+
+  <div id="grade"></div>
+  <div id="flash"></div>
+  <div id="veil"></div>
+
+  <svg id="grain" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <filter id="gF">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gF)"/>
+  </svg>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var seed = 20261205;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+  /* ---------- partículas ---------- */
+  var dust = document.getElementById('dust');
+  var motes = [], drops = [];
+  for (var i = 0; i < 30; i++) {
+    var d = document.createElement('div');
+    d.className = 'mote';
+    var s = 3 + rnd() * 7;
+    d.style.width = s + 'px'; d.style.height = s + 'px';
+    d.style.left = (rnd() * 100) + '%';
+    d.style.top = (30 + rnd() * 60) + '%';
+    d.style.opacity = '0';
+    dust.appendChild(d);
+    motes.push({ el: d, depth: 0.4 + rnd() * 1.5, drift: (rnd() - 0.5) * 90 });
+  }
+  for (var j = 0; j < 8; j++) {
+    var q = document.createElement('div');
+    q.className = 'droplet';
+    var w = 14 + rnd() * 20;
+    q.style.width = w + 'px'; q.style.height = (w * 1.2) + 'px';
+    q.style.left = (10 + rnd() * 80) + '%';
+    q.style.top = (16 + rnd() * 52) + '%';
+    q.style.opacity = '0';
+    dust.appendChild(q);
+    drops.push({ el: q, depth: 0.6 + rnd() * 1.1 });
+  }
+
+  var tl = gsap.timeline({ paused: true });
+  gsap.defaults({ ease: 'power2.out' });
+
+  /* ---------- 1 · la hoja ---------- */
+  gsap.set('#sc2,#sc3,#sc4,#sc5,#sc6', { opacity: 0 });
+  gsap.set('#cam1', { scale: 1.20, x: 40, y: 24, rotation: 0.4 });
+  gsap.set('#im1', { filter: 'brightness(0.30) saturate(1.1) blur(7px)' });
+  gsap.set('.beam', { opacity: 0 });
+  gsap.set('#brandTag', { opacity: 0, y: 26 });
+
+  tl.to('#im1', { filter: 'brightness(1.0) saturate(1.05) blur(0px)', duration: 2.8, ease: 'sine.inOut' }, 0.25);
+  tl.to('#cam1', { scale: 1.055, x: -24, y: -8, rotation: -0.2, duration: 5.1, ease: 'sine.inOut' }, 0.3);
+  tl.to('#bm1', { opacity: 0.8, duration: 1.3 }, 0.7);
+  tl.to('#bm2', { opacity: 0.55, duration: 1.5 }, 0.95);
+  tl.to('#bm3', { opacity: 0.4, duration: 1.7 }, 1.15);
+  tl.to(['#bm1', '#bm2', '#bm3'], { x: 80, duration: 4.6, ease: 'sine.inOut' }, 1.3);
+
+  motes.forEach(function (o, k) {
+    var t0 = 0.7 + k * 0.05;
+    gsap.set(o.el, { opacity: 0, y: 60 * o.depth, x: 0 });
+    tl.to(o.el, { opacity: 0.42 + rnd() * 0.3, duration: 0.9 }, t0);
+    tl.to(o.el, { y: -170 * o.depth, x: o.drift * 0.5, duration: 3.8, ease: 'sine.out' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.9 }, t0 + 2.9);
+  });
+  drops.forEach(function (o, k) {
+    var t0 = 1.3 + k * 0.2;
+    gsap.set(o.el, { opacity: 0, y: -60, scale: 0.8 });
+    tl.to(o.el, { opacity: 0.8, duration: 0.3 }, t0);
+    tl.to(o.el, { y: 210, duration: 2.2, ease: 'power1.in' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.4 }, t0 + 1.9);
+  });
+
+  /* ---------- cortes con foco ---------- */
+  var CUTS = [5.4, 9.15, 13.45, 18.15];
+  CUTS.forEach(function (c) {
+    tl.to('#flash', { opacity: 0.55, duration: 0.12, ease: 'power2.out' }, c - 0.10);
+    tl.to('#flash', { opacity: 0, duration: 0.55, ease: 'power2.inOut' }, c + 0.02);
+  });
+
+  /* ---------- 2 · el rollo ---------- */
+  gsap.set('#cam2', { scale: 1.32, x: -70, y: 40, rotation: -0.8 });
+  gsap.set('#im2', { filter: 'brightness(1.0) blur(8px)' });
+  tl.to('#sc2', { opacity: 1, duration: 0.55, ease: 'power2.inOut' }, 5.3);
+  tl.to('#im2', { filter: 'brightness(1.0) blur(0px)', duration: 0.9, ease: 'power2.out' }, 5.32);
+  tl.to('#cam2', { scale: 1.10, x: 46, y: -18, rotation: 0.25, duration: 3.9, ease: 'sine.inOut' }, 5.3);
+
+  /* ---------- 3 · el plato ---------- */
+  gsap.set('#cam3', { scale: 1.18, x: 0, y: 86, rotation: 0.5 });
+  gsap.set('#im3', { filter: 'brightness(0.96) blur(7px)' });
+  tl.to('#sc3', { opacity: 1, duration: 0.55, ease: 'power2.inOut' }, 9.05);
+  tl.to('#im3', { filter: 'brightness(1.02) blur(0px)', duration: 0.85, ease: 'power2.out' }, 9.08);
+  tl.to('#cam3', { scale: 1.045, x: -30, y: -22, rotation: -0.25, duration: 4.5, ease: 'sine.inOut' }, 9.05);
+  tl.to('#warmth', { opacity: 0.62, duration: 0.9, ease: 'sine.out' }, 10.4);
+  tl.to('#warmth', { opacity: 0.42, duration: 1.2, ease: 'sine.inOut' }, 11.4);
+
+  /* ---------- 4 · la hoja otra vez (materia) ---------- */
+  gsap.set('#cam4', { scale: 1.26, x: 64, y: -26, rotation: -0.6 });
+  gsap.set('#im4', { filter: 'brightness(0.98) blur(7px)' });
+  tl.to('#sc4', { opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 13.35);
+  tl.to('#im4', { filter: 'brightness(1.02) blur(0px)', duration: 0.85, ease: 'power2.out' }, 13.37);
+  tl.to('#cam4', { scale: 1.06, x: -34, y: 22, rotation: 0.3, duration: 5.0, ease: 'sine.inOut' }, 13.35);
+
+  /* ---------- 5 · el producto ---------- */
+  gsap.set('#cam5', { scale: 1.16, y: 42, rotation: 0.35, transformPerspective: 2200, rotateY: -6 });
+  gsap.set('#im5', { filter: 'brightness(0.96) blur(6px)' });
+  tl.to('#sc5', { opacity: 1, duration: 0.55, ease: 'power2.inOut' }, 18.05);
+  tl.to('#im5', { filter: 'brightness(1.02) blur(0px)', duration: 0.9, ease: 'power2.out' }, 18.07);
+  tl.to('#cam5', { scale: 1.045, y: -14, rotateY: 4, rotation: -0.2, duration: 6.6, ease: 'sine.inOut' }, 18.05);
+
+  tl.to('#brandTag', { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 19.6);
+  tl.to('#brandTag', { y: -12, duration: 3.4, ease: 'sine.inOut' }, 20.6);
+  tl.to('#brandTag', { opacity: 0, y: -40, duration: 0.6, ease: 'power2.in' }, 23.6);
+
+  tl.to('#vol', { opacity: 0.42, duration: 1.4, ease: 'sine.inOut' }, 18.1);
+
+  /* ---------- 6 · final ---------- */
+  gsap.set('#sc6', { opacity: 0 });
+  gsap.set('#endGlow', { opacity: 0, scale: 0.7 });
+  gsap.set('#logoEnd', { opacity: 0, scale: 0.9 });
+  gsap.set('#headline', { opacity: 0, y: 40 });
+  gsap.set('#urlEnd', { opacity: 0, y: 22 });
+
+  tl.to('#sc5', { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, 24.35);
+  tl.to('#sc6', { opacity: 1, duration: 0.85, ease: 'power2.out' }, 24.45);
+  tl.to('#endGlow', { opacity: 1, scale: 1, duration: 1.7, ease: 'power2.out' }, 24.55);
+  tl.to('#logoEnd', { opacity: 1, scale: 1, duration: 1.15, ease: 'power3.out' }, 24.85);
+  tl.to('#logoEnd', { scale: 1.018, duration: 3.2, ease: 'sine.inOut' }, 26.1);
+  tl.to('#headline', { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out' }, 26.0);
+  tl.to('#urlEnd', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 27.35);
+  tl.to('#endGlow', { opacity: 0.76, duration: 1.6, ease: 'sine.inOut' }, 28.0);
+
+  /* ---------- global ---------- */
+  gsap.set('#veil', { opacity: 1 });
+  tl.to('#veil', { opacity: 0, duration: 1.15, ease: 'power2.inOut' }, 0.12);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['film2'] = tl;
+})();
+</script>
+</body>
+</html>
