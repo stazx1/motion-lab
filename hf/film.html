@@ -136,30 +136,33 @@ html,body{ margin:0; padding:0; background:#000; }
   opacity:0;
 }
 #endGlow{
-  position:absolute; left:50%; top:44%; width:1700px; height:1100px;
+  position:absolute; left:50%; top:41%; width:1700px; height:1100px;
   transform:translate(-50%,-50%) scale(.7); opacity:0;
   background:radial-gradient(ellipse 46% 44% at 50% 50%,
       rgba(232,180,75,.20) 0%, rgba(232,180,75,.07) 44%, rgba(232,180,75,0) 74%);
 }
-#logoEnd{ position:absolute; left:50%; top:43%; width:700px; height:auto;
-  transform:translate(-50%,-50%) scale(.9); opacity:0;
+#endCol{
+  position:absolute; inset:0; z-index:11;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding-bottom:6px;
+}
+#logoEnd{ position:relative; width:560px; height:auto; opacity:0;
   filter:drop-shadow(0 30px 70px rgba(0,0,0,.72)) drop-shadow(0 0 40px rgba(232,180,75,.22)); }
-#headline{ position:absolute; left:0; right:0; top:64.5%; text-align:center; opacity:0; }
+#headline{ position:relative; margin-top:56px; text-align:center; opacity:0; }
 #headline .h{
-  font-family:'TajawalX',sans-serif; font-weight:800; font-size:76px; color:#FFF6E4;
-  text-shadow:0 16px 44px rgba(0,0,0,.6);
+  font-family:'TajawalX',sans-serif; font-weight:800; font-size:72px; color:#FFF6E4;
+  text-shadow:0 16px 44px rgba(0,0,0,.6); white-space:nowrap;
 }
 #headline .h em{ font-style:normal; color:var(--gold); }
-#subline{ position:absolute; left:0; right:0; top:76%; text-align:center;
-  font-family:'TajawalB',sans-serif; font-weight:700; font-size:52px; color:#EFE1C2; opacity:0; }
+#subline{ position:relative; margin-top:24px; text-align:center;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:50px; color:#EFE1C2; opacity:0; }
 #urlEnd{
-  position:absolute; left:0; right:0; bottom:96px; display:flex; align-items:center;
+  position:relative; margin-top:62px; display:flex; align-items:center;
   justify-content:center; gap:28px; opacity:0;
   font-family:'TajawalB',sans-serif; font-weight:700; font-size:48px; color:var(--gold);
   direction:ltr; letter-spacing:2px;
 }
-#urlEnd i{ display:block; width:200px; height:2px; background:rgba(232,180,75,.55); }
-#endMark{ position:absolute; left:50%; top:57%; width:78px; transform:translate(-50%,0); opacity:0; }
+#urlEnd i{ display:block; width:190px; height:1px; background:rgba(232,180,75,.5); }
 </style>
 </head>
 <body>
@@ -210,10 +213,12 @@ html,body{ margin:0; padding:0; background:#000; }
     <div id="end">
       <div id="endBg"></div>
       <div id="endGlow"></div>
-      <img id="logoEnd" src="./assets/launch-logo.png" alt="ملفوفة" />
-      <div id="headline"><div class="h">ملفوفة... <em>لأن التفاصيل تصنع الفرق</em></div></div>
-      <div id="subline">اكتشفوا مذاق الأصالة</div>
-      <div id="urlEnd"><i></i><span>malfufa.com</span><i></i></div>
+      <div id="endCol">
+        <img id="logoEnd" src="./assets/launch-logo.png" alt="ملفوفة" />
+        <div id="headline"><div class="h">ملفوفة... <em>لأن التفاصيل تصنع الفرق</em></div></div>
+        <div id="subline">اكتشفوا مذاق الأصالة</div>
+        <div id="urlEnd"><i></i><span>malfufa.com</span><i></i></div>
+      </div>
     </div>
   </section>
 
