@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920,height=1080" />
+<title>ملفوفة — إعلان الإطلاق 12s</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+/* ============================================================
+   MALFUFA · إعلان إطلاق 12s · 1920×1080 · 60fps
+   كل النصوص والصور من malfufa.com حرفيًا
+   cream #F7F1E3 · sand #E3D6B6 · olive #72923A
+   amber #F9A61C · red #A41E25 · ink #1F1F1F
+   ============================================================ */
+:root{
+  --cream:#F7F1E3;
+  --sand:#E3D6B6;
+  --olive:#72923A;
+  --olive-dk:#55702A;
+  --amber:#F9A61C;
+  --red:#A41E25;
+  --ink:#1F1F1F;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:var(--cream); }
+
+#stage{
+  position:relative; width:1920px; height:1080px; overflow:hidden;
+  background:var(--cream); isolation:isolate;
+  font-family:'TajawalM', sans-serif; color:var(--ink);
+}
+
+@font-face{ font-family:'TajawalX'; src:url('./fonts/Tajawal-ExtraBold.ttf'); font-weight:800; font-display:block; }
+@font-face{ font-family:'TajawalB'; src:url('./fonts/Tajawal-Bold.ttf');      font-weight:700; font-display:block; }
+@font-face{ font-family:'TajawalM'; src:url('./fonts/Tajawal-Medium.ttf');    font-weight:500; font-display:block; }
+
+/* ---------------- fondo ---------------- */
+#bgWarm{
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.65) 0%, rgba(247,241,227,0) 55%),
+             radial-gradient(ellipse at 50% 120%, rgba(227,214,182,.75) 0%, rgba(247,241,227,0) 60%);
+}
+.vine{ position:absolute; inset:-4%; width:108%; height:108%; filter:blur(0.4px); }
+.vine path, .vine circle{ fill:none; stroke:#E3D6B6; stroke-width:2.6; stroke-linecap:round; }
+#paper{ position:absolute; inset:0; width:100%; height:100%; opacity:.13; mix-blend-mode:multiply; pointer-events:none; }
+
+/* ---------------- escenas ---------------- */
+.clip{ position:absolute; inset:0; overflow:hidden; }
+.center{ position:absolute; inset:0; display:grid; place-items:center; }
+.col{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.persp{ perspective:1500px; perspective-origin:50% 50%; }
+
+/* ---------------- 3D: celda del contador ---------------- */
+.cards{ display:flex; gap:30px; transform-style:preserve-3d; }
+.card3d{
+  position:relative; width:206px; height:238px;
+  transform-style:preserve-3d; will-change:transform;
+}
+.card3d .face{
+  position:absolute; inset:0; border-radius:26px;
+  backface-visibility:hidden; overflow:hidden;
+}
+.card3d .front{
+  background:linear-gradient(160deg, #7FA246 0%, #72923A 42%, #628233 100%);
+  box-shadow:0 26px 50px rgba(60,50,20,.22), inset 0 2px 0 rgba(255,255,255,.28);
+  display:flex; flex-direction:column;
+}
+.card3d .side{
+  width:24px; left:100%; top:10px; bottom:10px;
+  transform-origin:left center; transform:rotateY(90deg);
+  background:linear-gradient(90deg, #55702A, #46601F);
+  border-radius:0 12px 12px 0;
+}
+.card3d .top{
+  height:24px; top:auto; bottom:100%; left:10px; right:10px; inset:auto;
+  transform-origin:center bottom; transform:rotateX(90deg);
+  background:linear-gradient(180deg, #93B75A, #7FA246);
+  border-radius:12px 12px 0 0;
+}
+.num{
+  flex:1; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.strip{ position:absolute; left:0; right:0; top:0; }
+.strip span{
+  display:block; height:132px; line-height:132px; text-align:center;
+  font-family:'TajawalX', sans-serif; font-weight:800;
+  font-size:118px; color:#fff; letter-spacing:0;
+}
+.lbl{
+  height:66px; background:#fff; color:var(--olive);
+  font-family:'TajawalB', sans-serif; font-weight:700; font-size:28px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* ---------------- 3D: formulario ---------------- */
+.form{
+  display:flex; align-items:stretch; direction:rtl;
+  filter:drop-shadow(0 18px 30px rgba(60,50,20,.16));
+  transform-style:preserve-3d;
+}
+.form .inp{
+  width:520px; background:#fff; border-radius:0 44px 44px 0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'TajawalB', sans-serif; font-weight:700; font-size:38px;
+  color:#C9C2B3; padding:30px 0;
+}
+.form .btn{
+  background:var(--olive); color:#fff; border-radius:44px 0 0 44px;
+  font-family:'TajawalB', sans-serif; font-weight:700; font-size:38px;
+  padding:30px 62px; display:flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 -8px 0 rgba(0,0,0,.12);
+}
+
+/* ---------------- tarjeta de marca ---------------- */
+.brandCard{
+  background:#fff; border-radius:60px; padding:76px 120px 70px;
+  box-shadow:0 40px 90px rgba(60,50,20,.18), inset 0 2px 0 #fff;
+  display:flex; flex-direction:column; align-items:center;
+  transform-style:preserve-3d;
+}
+.cardLogo{ width:520px; height:auto; display:block; }
+.cardRule{ height:3px; width:0; margin-top:40px; border-radius:2px;
+  background:linear-gradient(90deg, rgba(114,146,58,0), #72923A, rgba(114,146,58,0)); }
+.cardSub{ font-family:'TajawalB',sans-serif; font-weight:700; font-size:34px;
+  color:var(--olive-dk); margin-top:26px; opacity:0; }
+
+/* ---------------- tipografía ---------------- */
+.h1{
+  font-family:'TajawalX', sans-serif; font-weight:800;
+  font-size:128px; line-height:1.12; color:var(--olive); white-space:nowrap;
+}
+.h2{
+  font-family:'TajawalB', sans-serif; font-weight:700;
+  font-size:72px; color:var(--ink); white-space:nowrap;
+}
+.h3{
+  font-family:'TajawalB', sans-serif; font-weight:700;
+  font-size:56px; color:var(--olive-dk); white-space:nowrap;
+}
+.dot{ display:inline-block; width:18px; height:18px; border-radius:50%;
+  background:var(--red); margin-inline-start:10px; vertical-align:middle; }
+
+/* ---------------- pie ---------------- */
+.footer{
+  position:absolute; left:0; right:0; bottom:58px;
+  display:flex; align-items:center; justify-content:center; gap:42px;
+  font-family:'TajawalM', sans-serif; font-weight:500; font-size:26px;
+  color:rgba(85,112,42,.75);
+}
+.wa{
+  display:inline-flex; align-items:center; gap:14px;
+  background:var(--amber); color:#3A2A05;
+  font-family:'TajawalB', sans-serif; font-weight:700; font-size:28px;
+  padding:16px 34px 20px; border-radius:40px;
+  box-shadow:0 14px 26px rgba(249,166,28,.35);
+}
+</style>
+</head>
+<body>
+
+<div id="stage"
+     data-composition-id="launch"
+     data-start="0"
+     data-duration="12"
+     data-width="1920" data-height="1080"
+     data-fps="60"
+     data-motion-blur="on">
+
+  <div id="bgWarm"></div>
+  <svg class="vine" id="vine" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <path d="M-60 140 C 180 40, 360 260, 600 150 S 1010 20, 1240 160 S 1560 300, 1700 180"/>
+    <path d="M-80 230 C 200 120, 380 360, 640 240 S 1040 110, 1260 260 S 1580 380, 1720 270"/>
+    <path d="M-40 760 C 220 660, 420 900, 700 780 S 1080 640, 1320 790 S 1580 900, 1700 800"/>
+    <path d="M-60 860 C 200 760, 440 1000, 720 880 S 1100 740, 1340 890 S 1600 1000, 1720 900"/>
+    <path d="M120 0 C 60 160, 260 260, 180 420 S 40 640, 160 820 S 300 980, 220 1060"/>
+    <path d="M1460 -20 C 1540 140, 1340 260, 1420 420 S 1560 640, 1440 820 S 1300 980, 1380 1060"/>
+    <path d="M360 520 C 300 420, 440 360, 400 300 M 1240 520 C 1300 420, 1160 360, 1200 300" stroke-width="1.9"/>
+    <circle cx="260" cy="560" r="70"/><circle cx="260" cy="560" r="40"/>
+    <circle cx="1340" cy="440" r="80"/><circle cx="1340" cy="440" r="46"/>
+    <path d="M520 60 c 40 30, 80 -30, 120 0 s 80 -30, 120 0 M 900 950 c 40 30, 80 -30, 120 0 s 80 -30, 120 0" stroke-width="1.9"/>
+  </svg>
+
+  <!-- ======= 1 · الشعار (0-2) ======= -->
+  <section id="s1" class="clip" data-start="0" data-duration="2">
+    <div class="center persp">
+      <img id="logo1" src="./assets/launch-logo.png" alt="ملفوفة"
+           style="width:600px;height:auto;display:block;" />
+    </div>
+  </section>
+
+  <!-- ======= 2 · العبارة (2-4) ======= -->
+  <section id="s2" class="clip" data-start="2" data-duration="2">
+    <div class="center persp">
+      <div class="col" id="blk2">
+        <div class="h1" id="h1a">السعادة تاخذ وقت</div>
+        <div class="h2" id="h2a" style="margin-top:22px;color:#55702A;">ترقبونا<span class="dot"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 3 · العد التنازلي (4-6) ======= -->
+  <section id="s3" class="clip" data-start="4" data-duration="2">
+    <div class="center persp">
+      <div class="cards" id="cards">
+        <div class="card3d"><div class="front face">
+          <div class="num"><div class="strip" id="st1"><span>٣</span><span>٢</span><span>١</span><span>٠</span></div></div>
+          <div class="lbl">اليوم</div></div><div class="side face"></div><div class="top face"></div></div>
+
+        <div class="card3d"><div class="front face">
+          <div class="num"><div class="strip" id="st2"><span>٩</span><span>٦</span><span>٣</span><span>٠</span></div></div>
+          <div class="lbl">ساعة</div></div><div class="side face"></div><div class="top face"></div></div>
+
+        <div class="card3d"><div class="front face">
+          <div class="num"><div class="strip" id="st3"><span>٥</span><span>٤</span><span>٢</span><span>٠</span></div></div>
+          <div class="lbl">دقيقة</div></div><div class="side face"></div><div class="top face"></div></div>
+
+        <div class="card3d"><div class="front face">
+          <div class="num"><div class="strip" id="st4"><span>٩</span><span>٧</span><span>٤</span><span>٠</span></div></div>
+          <div class="lbl">ثانية</div></div><div class="side face"></div><div class="top face"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 4 · النموذج (6-8) ======= -->
+  <section id="s4" class="clip" data-start="6" data-duration="2">
+    <div class="center persp">
+      <div class="col" id="blk4">
+        <div class="h3" id="h3a" style="margin-bottom:44px;">أبلغني عند الإفتتاح</div>
+        <div class="form" id="form">
+          <div class="inp">٠٥xxxxxxxx</div>
+          <div class="btn" id="btn">راسلنا</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 5 · الهوية (8-10) ======= -->
+  <section id="s5" class="clip" data-start="8" data-duration="2">
+    <div class="center persp">
+      <div class="brandCard" id="brandCard">
+        <img class="cardLogo" id="cardLogo" src="./assets/launch-logo.png" alt="ملفوفة" />
+        <div class="cardRule" id="cardRule"></div>
+        <div class="cardSub" id="cardSub">مطبخ عربي أصيل</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 6 · الخاتمة (10-12) ======= -->
+  <section id="s6" class="clip" data-start="10" data-duration="2">
+    <div class="center persp">
+      <div class="col" id="blk6">
+        <div class="h2" id="h6" style="font-size:86px;">ترقبونا<span class="dot"></span></div>
+        <div style="margin-top:44px;" id="waBox">
+          <span class="wa">واتساب · ٩٦٦٥٣٢٢٧٧٣٩٦</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer" id="foot">
+      <img src="./assets/malfufa-icon.png" alt="" style="width:44px;height:44px;border-radius:12px;" />
+      <span>© 2026 ملفوفة</span>
+    </div>
+  </section>
+
+  <svg id="paper" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <filter id="paperF">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paperF)"/>
+  </svg>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- enredadera: se dibuja ---------- */
+  var paths = gsap.utils.toArray('#vine path, #vine circle');
+  paths.forEach(function (p) {
+    var len = 2600;
+    try { len = Math.ceil(p.getTotalLength()) + 2; } catch (e) {}
+    p.style.strokeDasharray = len + ' ' + (len + 2);
+    p.style.strokeDashoffset = len;
+  });
+
+  var tl = gsap.timeline({ paused: true });
+  gsap.defaults({ ease: 'power2.out' });
+
+  tl.to(paths, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.06 }, 0.05);
+  tl.to('#vine', { opacity: 0.7, duration: 1.2 }, 1.4);
+  tl.to('#vine', { scale: 1.02, duration: 6.0, ease: 'sine.inOut' }, 2.0);
+
+  /* ================= 1 · الشعار ================= */
+  gsap.set('#logo1', {
+    opacity: 0, scale: 0.86, rotateY: -26, rotateX: 14,
+    transformPerspective: 1200, y: 24
+  });
+  tl.to('#logo1', {
+    opacity: 1, scale: 1, rotateY: 0, rotateX: 0, y: 0,
+    duration: 0.9, ease: 'back.out(1.25)'
+  }, 0.3);
+  tl.to('#logo1', {
+    rotateY: 7, rotateX: -4, scale: 1.04, duration: 1.0, ease: 'sine.inOut'
+  }, 1.2);
+  tl.to('#s1', { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 1.7);
+
+  /* ================= 2 · العبارة ================= */
+  gsap.set('#h1a', { opacity: 0, y: 46, rotateX: 22, transformPerspective: 900 });
+  gsap.set('#h2a', { opacity: 0, y: 34 });
+
+  tl.to('#h1a', { opacity: 1, y: 0, rotateX: 0, duration: 0.85, ease: 'expo.out' }, 2.02);
+  tl.to('#h2a', { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 2.42);
+  tl.to('#blk2', { y: -18, duration: 1.5, ease: 'sine.inOut' }, 2.9);
+  tl.to('#s2', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 3.72);
+
+  /* ================= 3 · العد التنازلي ================= */
+  var cardEls = gsap.utils.toArray('.card3d');
+  cardEls.forEach(function (c, i) {
+    gsap.set(c, { opacity: 0, rotateY: -104, z: -220, scale: 0.9, transformPerspective: 1300 });
+    tl.to(c, {
+      opacity: 1, rotateY: 0, z: 0, scale: 1,
+      duration: 0.85, ease: 'back.out(1.3)'
+    }, 4.02 + i * 0.075);
+  });
+  tl.fromTo('#st1', { y: 0 }, { y: -396, duration: 1.15, ease: 'steps(3)' }, 4.28);
+  tl.fromTo('#st2', { y: 0 }, { y: -396, duration: 1.05, ease: 'steps(3)' }, 4.4);
+  tl.fromTo('#st3', { y: 0 }, { y: -396, duration: 0.95, ease: 'steps(3)' }, 4.52);
+  tl.fromTo('#st4', { y: 0 }, { y: -396, duration: 0.85, ease: 'steps(3)' }, 4.64);
+  tl.to('#cards', { rotateY: 8, rotateX: -4, scale: 1.04, duration: 1.3, ease: 'sine.inOut' }, 5.1);
+  tl.to('#s3', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 5.72);
+
+  /* ================= 4 · النموذج ================= */
+  gsap.set('#blk4', { opacity: 0, y: 50 });
+  gsap.set('#form', { rotateX: 46, z: -160, transformPerspective: 1100 });
+  gsap.set('#btn', { z: 0 });
+
+  tl.to('#blk4', { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 6.02);
+  tl.to('#form', { rotateX: 0, z: 0, duration: 0.85, ease: 'back.out(1.35)' }, 6.12);
+  tl.to('#btn', { z: -14, scale: 0.97, duration: 0.14, ease: 'power2.in' }, 7.12);
+  tl.to('#btn', { z: 0, scale: 1, duration: 0.3, ease: 'back.out(3)' }, 7.26);
+  tl.to('#blk4', { y: -16, duration: 1.2, ease: 'sine.inOut' }, 7.3);
+  tl.to('#s4', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 7.72);
+
+  /* ================= 5 · الهوية ================= */
+  gsap.set('#brandCard', { opacity: 0, y: 70, rotateY: 16, rotateX: 8, transformPerspective: 1300 });
+  gsap.set('#cardLogo', { opacity: 0, scale: 0.94 });
+  gsap.set('#cardSub', { opacity: 0, y: 12 });
+
+  tl.to('#brandCard', {
+    opacity: 1, y: 0, rotateY: 0, rotateX: 0,
+    duration: 0.9, ease: 'back.out(1.2)'
+  }, 8.02);
+  tl.to('#cardLogo', { opacity: 1, scale: 1, duration: 0.6 }, 8.28);
+  tl.to('#cardRule', { width: 400, duration: 0.6, ease: 'expo.out' }, 8.72);
+  tl.to('#cardSub', { opacity: 1, y: 0, duration: 0.55 }, 8.92);
+  tl.to('#brandCard', { rotateY: -5, y: -14, duration: 1.5, ease: 'sine.inOut' }, 9.2);
+  tl.to('#s5', { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 9.7);
+
+  /* ================= 6 · الخاتمة ================= */
+  gsap.set('#blk6', { opacity: 0, y: 46 });
+  gsap.set('#waBox', { opacity: 0, y: 26, scale: 0.92 });
+  gsap.set('#foot', { opacity: 0, y: 20 });
+
+  tl.to('#blk6', { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 10.02);
+  tl.to('#waBox', { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, 10.62);
+  tl.to('#foot', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 11.15);
+  tl.to('#blk6', { y: -12, duration: 1.0, ease: 'sine.inOut' }, 11.0);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['launch'] = tl;
+})();
+</script>
+</body>
+</html>
