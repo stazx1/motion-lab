@@ -3,158 +3,190 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=1920,height=1080" />
-<title>ملفوفة — إعلان الإطلاق 12s</title>
+<title>MALFUFA — إعلان الإطلاق 12s</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <style>
 /* ============================================================
-   MALFUFA · إعلان إطلاق 12s · 1920×1080 · 60fps
-   كل النصوص والصور من malfufa.com حرفيًا
+   MALFUFA · إعلان الإطلاق · 12s · 1920×1080 · 60fps
+   نصوص وصور من malfufa.com حرفيًا
    cream #F7F1E3 · sand #E3D6B6 · olive #72923A
    amber #F9A61C · red #A41E25 · ink #1F1F1F
    ============================================================ */
 :root{
-  --cream:#F7F1E3;
-  --sand:#E3D6B6;
-  --olive:#72923A;
-  --olive-dk:#55702A;
-  --amber:#F9A61C;
-  --red:#A41E25;
-  --ink:#1F1F1F;
+  --cream:#F7F1E3; --sand:#E3D6B6;
+  --olive:#72923A; --olive-dk:#4F6A24; --olive-lt:#93B75A;
+  --amber:#F9A61C; --red:#A41E25; --ink:#1F1F1F;
 }
 *{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; background:var(--cream); }
-
-#stage{
-  position:relative; width:1920px; height:1080px; overflow:hidden;
-  background:var(--cream); isolation:isolate;
-  font-family:'TajawalM', sans-serif; color:var(--ink);
-}
 
 @font-face{ font-family:'TajawalX'; src:url('./fonts/Tajawal-ExtraBold.ttf'); font-weight:800; font-display:block; }
 @font-face{ font-family:'TajawalB'; src:url('./fonts/Tajawal-Bold.ttf');      font-weight:700; font-display:block; }
 @font-face{ font-family:'TajawalM'; src:url('./fonts/Tajawal-Medium.ttf');    font-weight:500; font-display:block; }
 
-/* ---------------- fondo ---------------- */
-#bgWarm{
-  position:absolute; inset:0;
-  background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.65) 0%, rgba(247,241,227,0) 55%),
-             radial-gradient(ellipse at 50% 120%, rgba(227,214,182,.75) 0%, rgba(247,241,227,0) 60%);
+#stage{
+  position:relative; width:1920px; height:1080px; overflow:hidden;
+  background:var(--cream); isolation:isolate; color:var(--ink);
+  font-family:'TajawalM', sans-serif;
 }
-.vine{ position:absolute; inset:-4%; width:108%; height:108%; filter:blur(0.4px); }
-.vine path, .vine circle{ fill:none; stroke:#E3D6B6; stroke-width:2.6; stroke-linecap:round; }
-#paper{ position:absolute; inset:0; width:100%; height:100%; opacity:.13; mix-blend-mode:multiply; pointer-events:none; }
 
-/* ---------------- escenas ---------------- */
-.clip{ position:absolute; inset:0; overflow:hidden; }
+/* ---------------- خلفية ---------------- */
+#bgWarm{
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 44%, rgba(255,255,255,.92) 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(ellipse 90% 70% at 50% 118%, rgba(227,214,182,.9) 0%, rgba(247,241,227,0) 66%);
+}
+.vine{ position:absolute; inset:-5%; width:110%; height:110%; z-index:1; }
+.vine path, .vine circle{ fill:none; stroke:#E3D6B6; stroke-width:3.2; stroke-linecap:round; }
+#paper{ position:absolute; inset:0; width:100%; height:100%; opacity:.14;
+  mix-blend-mode:multiply; pointer-events:none; z-index:40; }
+
+/* ---------------- طبقات ---------------- */
+.clip{ position:absolute; inset:0; overflow:hidden; z-index:10; }
 .center{ position:absolute; inset:0; display:grid; place-items:center; }
 .col{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.persp{ perspective:1500px; perspective-origin:50% 50%; }
+.persp{ perspective:1900px; perspective-origin:50% 46%; }
 
-/* ---------------- 3D: celda del contador ---------------- */
-.cards{ display:flex; gap:30px; transform-style:preserve-3d; }
+/* ---------------- مكعب الأيقونة (3D حقيقي) ---------------- */
+#cubeWrap{
+  position:absolute; top:92px; inset-inline-start:104px; width:150px; height:150px;
+  perspective:900px; z-index:30;
+}
+#cube{ position:absolute; inset:0; transform-style:preserve-3d; }
+#cube .f{
+  position:absolute; width:150px; height:150px; border-radius:26px;
+  background:linear-gradient(150deg,#FDB944,#F9A61C 55%,#E08E0B);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);
+  backface-visibility:visible;
+}
+#cube .f.back{ background:linear-gradient(150deg,#E08E0B,#C97C06); }
+#cube .f img{ width:100%; height:100%; border-radius:26px; display:block; }
+#cube .front{ transform:translateZ(75px); }
+#cube .back { transform:rotateY(180deg) translateZ(75px); }
+#cube .right{ transform:rotateY(90deg)  translateZ(75px); }
+#cube .left { transform:rotateY(-90deg) translateZ(75px); }
+#cube .top  { transform:rotateX(90deg)  translateZ(75px); }
+#cube .bot  { transform:rotateX(-90deg) translateZ(75px); }
+
+/* ---------------- الشعار ---------------- */
+.logoBox{ position:relative; overflow:hidden; border-radius:10px; }
+.logoImg{ display:block; }
+#shine{
+  position:absolute; top:-30%; bottom:-30%; width:34%;
+  left:-60%; pointer-events:none;
+  background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 48%, rgba(255,255,255,0) 100%);
+  mix-blend-mode:overlay; transform:rotate(9deg);
+}
+
+/* ---------------- النصوص ---------------- */
+.h1{ font-family:'TajawalX',sans-serif; font-weight:800; font-size:158px; line-height:1.1;
+  color:var(--olive); white-space:nowrap; letter-spacing:-1px; }
+.h2{ font-family:'TajawalB',sans-serif; font-weight:700; font-size:92px; line-height:1.16;
+  color:var(--olive-dk); white-space:nowrap; }
+.h3{ font-family:'TajawalX',sans-serif; font-weight:800; font-size:76px; line-height:1.16;
+  color:var(--ink); white-space:nowrap; }
+.sub{ font-family:'TajawalM',sans-serif; font-weight:500; font-size:34px; color:#8A8574;
+  letter-spacing:6px; text-transform:lowercase; }
+.dot{ display:inline-block; width:20px; height:20px; border-radius:50%;
+  background:var(--red); margin-inline-start:14px; vertical-align:middle; }
+.rule{ height:4px; border-radius:3px;
+  background:linear-gradient(90deg, rgba(114,146,58,0), var(--olive), rgba(114,146,58,0)); }
+
+/* ---------------- كروت العدّاد 3D ---------------- */
+.cards{ display:flex; gap:46px; transform-style:preserve-3d; align-items:flex-end; }
 .card3d{
-  position:relative; width:206px; height:238px;
-  transform-style:preserve-3d; will-change:transform;
+  position:relative; width:270px; height:342px; transform-style:preserve-3d;
+  will-change:transform;
 }
-.card3d .face{
-  position:absolute; inset:0; border-radius:26px;
-  backface-visibility:hidden; overflow:hidden;
+.cf{ position:absolute; }
+.cf.front, .cf.back{
+  inset:0; border-radius:34px; overflow:hidden; backface-visibility:hidden;
 }
-.card3d .front{
-  background:linear-gradient(160deg, #7FA246 0%, #72923A 42%, #628233 100%);
-  box-shadow:0 26px 50px rgba(60,50,20,.22), inset 0 2px 0 rgba(255,255,255,.28);
+.cf.front{
+  transform:translateZ(26px);
+  background:linear-gradient(162deg,#8BB44F 0%, #72923A 46%, #5C7A2D 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.34), inset 0 -26px 40px rgba(50,66,22,.34),
+             0 30px 60px rgba(60,50,20,.20);
   display:flex; flex-direction:column;
 }
-.card3d .side{
-  width:24px; left:100%; top:10px; bottom:10px;
-  transform-origin:left center; transform:rotateY(90deg);
-  background:linear-gradient(90deg, #55702A, #46601F);
-  border-radius:0 12px 12px 0;
-}
-.card3d .top{
-  height:24px; top:auto; bottom:100%; left:10px; right:10px; inset:auto;
-  transform-origin:center bottom; transform:rotateX(90deg);
-  background:linear-gradient(180deg, #93B75A, #7FA246);
-  border-radius:12px 12px 0 0;
-}
-.num{
-  flex:1; display:flex; align-items:center; justify-content:center;
-  position:relative; overflow:hidden;
-}
-.strip{ position:absolute; left:0; right:0; top:0; }
+.cf.back{ transform:rotateY(180deg) translateZ(26px); background:#3F5520; }
+.cf.right{ top:0; width:52px; height:342px; left:50%; margin-left:-26px;
+  transform:translateX(135px) rotateY(90deg);
+  background:linear-gradient(90deg,#4E6A24,#3B5218); border-radius:12px; }
+.cf.left{ top:0; width:52px; height:342px; left:50%; margin-left:-26px;
+  transform:translateX(-135px) rotateY(-90deg);
+  background:linear-gradient(90deg,#3B5218,#4E6A24); border-radius:12px; }
+.cf.top{ left:0; width:270px; height:52px; top:50%; margin-top:-26px;
+  transform:translateY(-171px) rotateX(90deg);
+  background:linear-gradient(180deg,#A6CB66,#84A94A); border-radius:12px; }
+.cf.bot{ left:0; width:270px; height:52px; top:50%; margin-top:-26px;
+  transform:translateY(171px) rotateX(-90deg);
+  background:linear-gradient(180deg,#3B5218,#2E4112); border-radius:12px; }
+
+.num{ flex:1; position:relative; overflow:hidden; }
+.strip{ position:absolute; left:0; right:0; top:0; will-change:transform; }
 .strip span{
-  display:block; height:132px; line-height:132px; text-align:center;
-  font-family:'TajawalX', sans-serif; font-weight:800;
-  font-size:118px; color:#fff; letter-spacing:0;
+  display:block; height:258px; line-height:258px; text-align:center;
+  font-family:'TajawalX',sans-serif; font-weight:800; font-size:172px; color:#fff;
 }
 .lbl{
-  height:66px; background:#fff; color:var(--olive);
-  font-family:'TajawalB', sans-serif; font-weight:700; font-size:28px;
+  height:84px; background:#FFFBEF; color:var(--olive-dk);
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:34px;
   display:flex; align-items:center; justify-content:center;
+  padding-top:2px;
+}
+/* لمعة زجاجية على وجه الكرت */
+.gloss{
+  position:absolute; top:-40%; height:180%; width:70%; left:-90%; pointer-events:none;
+  background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.30) 50%, rgba(255,255,255,0) 100%);
+  transform:rotate(14deg);
 }
 
-/* ---------------- 3D: formulario ---------------- */
+/* ---------------- النموذج ---------------- */
 .form{
-  display:flex; align-items:stretch; direction:rtl;
-  filter:drop-shadow(0 18px 30px rgba(60,50,20,.16));
-  transform-style:preserve-3d;
+  display:flex; align-items:stretch; direction:rtl; transform-style:preserve-3d;
+  filter:drop-shadow(0 26px 44px rgba(60,50,20,.20));
 }
 .form .inp{
-  width:520px; background:#fff; border-radius:0 44px 44px 0;
+  width:620px; background:#fff; border-radius:0 56px 56px 0;
   display:flex; align-items:center; justify-content:center;
-  font-family:'TajawalB', sans-serif; font-weight:700; font-size:38px;
-  color:#C9C2B3; padding:30px 0;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:44px;
+  color:#CFC8B8; padding:38px 0 42px; letter-spacing:2px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.9);
 }
 .form .btn{
-  background:var(--olive); color:#fff; border-radius:44px 0 0 44px;
-  font-family:'TajawalB', sans-serif; font-weight:700; font-size:38px;
-  padding:30px 62px; display:flex; align-items:center; justify-content:center;
-  box-shadow:inset 0 -8px 0 rgba(0,0,0,.12);
+  background:linear-gradient(170deg,#83A94A,#72923A 55%,#5E7C2E); color:#fff;
+  border-radius:56px 0 0 56px; font-family:'TajawalB',sans-serif; font-weight:700;
+  font-size:46px; padding:38px 74px 42px; display:flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.30), inset 0 -10px 0 rgba(0,0,0,.16);
 }
 
-/* ---------------- tarjeta de marca ---------------- */
+/* ---------------- بطاقة الهوية ---------------- */
 .brandCard{
-  background:#fff; border-radius:60px; padding:76px 120px 70px;
-  box-shadow:0 40px 90px rgba(60,50,20,.18), inset 0 2px 0 #fff;
+  position:relative; background:#fff; border-radius:64px;
+  padding:84px 132px 76px; transform-style:preserve-3d;
+  box-shadow:0 50px 110px rgba(60,50,20,.20), inset 0 3px 0 #fff;
   display:flex; flex-direction:column; align-items:center;
-  transform-style:preserve-3d;
 }
-.cardLogo{ width:520px; height:auto; display:block; }
-.cardRule{ height:3px; width:0; margin-top:40px; border-radius:2px;
-  background:linear-gradient(90deg, rgba(114,146,58,0), #72923A, rgba(114,146,58,0)); }
-.cardSub{ font-family:'TajawalB',sans-serif; font-weight:700; font-size:34px;
-  color:var(--olive-dk); margin-top:26px; opacity:0; }
 
-/* ---------------- tipografía ---------------- */
-.h1{
-  font-family:'TajawalX', sans-serif; font-weight:800;
-  font-size:128px; line-height:1.12; color:var(--olive); white-space:nowrap;
-}
-.h2{
-  font-family:'TajawalB', sans-serif; font-weight:700;
-  font-size:72px; color:var(--ink); white-space:nowrap;
-}
-.h3{
-  font-family:'TajawalB', sans-serif; font-weight:700;
-  font-size:56px; color:var(--olive-dk); white-space:nowrap;
-}
-.dot{ display:inline-block; width:18px; height:18px; border-radius:50%;
-  background:var(--red); margin-inline-start:10px; vertical-align:middle; }
-
-/* ---------------- pie ---------------- */
-.footer{
-  position:absolute; left:0; right:0; bottom:58px;
-  display:flex; align-items:center; justify-content:center; gap:42px;
-  font-family:'TajawalM', sans-serif; font-weight:500; font-size:26px;
-  color:rgba(85,112,42,.75);
-}
+/* ---------------- الخاتمة ---------------- */
+.endLogo{ width:400px; height:auto; display:block; }
 .wa{
-  display:inline-flex; align-items:center; gap:14px;
-  background:var(--amber); color:#3A2A05;
-  font-family:'TajawalB', sans-serif; font-weight:700; font-size:28px;
-  padding:16px 34px 20px; border-radius:40px;
-  box-shadow:0 14px 26px rgba(249,166,28,.35);
+  display:inline-flex; align-items:center; gap:16px;
+  background:linear-gradient(170deg,#FDB944,#F9A61C 60%,#E9960D); color:#40290A;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:40px;
+  padding:22px 52px 26px; border-radius:52px; direction:ltr;
+  box-shadow:0 22px 40px rgba(249,166,28,.38), inset 0 3px 0 rgba(255,255,255,.45);
 }
+.url{ font-family:'TajawalM',sans-serif; font-weight:500; font-size:40px;
+  color:var(--olive-dk); letter-spacing:3px; direction:ltr; }
+.footer{
+  position:absolute; left:0; right:0; bottom:56px; z-index:20;
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  font-family:'TajawalM',sans-serif; font-weight:500; font-size:28px; color:rgba(79,106,36,.7);
+}
+.footer img{ width:46px; height:46px; border-radius:13px; display:block; }
 </style>
 </head>
 <body>
@@ -168,6 +200,7 @@ html,body{ margin:0; padding:0; background:var(--cream); }
      data-motion-blur="on">
 
   <div id="bgWarm"></div>
+
   <svg class="vine" id="vine" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
     <path d="M-60 140 C 180 40, 360 260, 600 150 S 1010 20, 1240 160 S 1560 300, 1700 180"/>
     <path d="M-80 230 C 200 120, 380 360, 640 240 S 1040 110, 1260 260 S 1580 380, 1720 270"/>
@@ -175,89 +208,149 @@ html,body{ margin:0; padding:0; background:var(--cream); }
     <path d="M-60 860 C 200 760, 440 1000, 720 880 S 1100 740, 1340 890 S 1600 1000, 1720 900"/>
     <path d="M120 0 C 60 160, 260 260, 180 420 S 40 640, 160 820 S 300 980, 220 1060"/>
     <path d="M1460 -20 C 1540 140, 1340 260, 1420 420 S 1560 640, 1440 820 S 1300 980, 1380 1060"/>
-    <path d="M360 520 C 300 420, 440 360, 400 300 M 1240 520 C 1300 420, 1160 360, 1200 300" stroke-width="1.9"/>
-    <circle cx="260" cy="560" r="70"/><circle cx="260" cy="560" r="40"/>
-    <circle cx="1340" cy="440" r="80"/><circle cx="1340" cy="440" r="46"/>
-    <path d="M520 60 c 40 30, 80 -30, 120 0 s 80 -30, 120 0 M 900 950 c 40 30, 80 -30, 120 0 s 80 -30, 120 0" stroke-width="1.9"/>
+    <path d="M400 470 C 330 380, 470 320, 420 250 M 1220 470 C 1290 380, 1150 320, 1200 250"
+          stroke-width="2.3"/>
+    <circle cx="268" cy="556" r="86"/><circle cx="268" cy="556" r="50"/>
+    <circle cx="1352" cy="418" r="96"/><circle cx="1352" cy="418" r="56"/>
+    <path d="M520 60 c 44 34, 88 -34, 132 0 s 88 -34, 132 0 M 880 952 c 44 34, 88 -34, 132 0 s 88 -34, 132 0"
+          stroke-width="2.3"/>
   </svg>
 
-  <!-- ======= 1 · الشعار (0-2) ======= -->
+  <!-- مكعب الأيقونة -->
+  <div id="cubeWrap">
+    <div id="cube">
+      <div class="f front"><img src="./assets/malfufa-icon.png" alt="" /></div>
+      <div class="f back"></div>
+      <div class="f right"></div>
+      <div class="f left"></div>
+      <div class="f top"></div>
+      <div class="f bot"></div>
+    </div>
+  </div>
+
+  <!-- ===== 1 · الشعار (0-2) ===== -->
   <section id="s1" class="clip" data-start="0" data-duration="2">
     <div class="center persp">
-      <img id="logo1" src="./assets/launch-logo.png" alt="ملفوفة"
-           style="width:600px;height:auto;display:block;" />
+      <div class="col">
+        <div class="logoBox" id="logoBox">
+          <img class="logoImg" id="logo1" src="./assets/launch-logo.png" alt="ملفوفة"
+               style="width:760px;height:auto;" />
+          <div id="shine"></div>
+        </div>
+        <div class="rule" id="rule1" style="width:0;margin-top:34px;"></div>
+        <div class="sub" id="sub1" style="margin-top:26px;opacity:0;">malfufa.com</div>
+      </div>
     </div>
   </section>
 
-  <!-- ======= 2 · العبارة (2-4) ======= -->
+  <!-- ===== 2 · العبارة (2-4) ===== -->
   <section id="s2" class="clip" data-start="2" data-duration="2">
     <div class="center persp">
       <div class="col" id="blk2">
         <div class="h1" id="h1a">السعادة تاخذ وقت</div>
-        <div class="h2" id="h2a" style="margin-top:22px;color:#55702A;">ترقبونا<span class="dot"></span></div>
+        <div class="h2" id="h2a" style="margin-top:26px;">ترقبونا<span class="dot"></span></div>
+        <div class="rule" id="rule2" style="width:0;margin-top:40px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- ======= 3 · العد التنازلي (4-6) ======= -->
+  <!-- ===== 3 · العدّاد (4-6) ===== -->
   <section id="s3" class="clip" data-start="4" data-duration="2">
     <div class="center persp">
       <div class="cards" id="cards">
-        <div class="card3d"><div class="front face">
-          <div class="num"><div class="strip" id="st1"><span>٣</span><span>٢</span><span>١</span><span>٠</span></div></div>
-          <div class="lbl">اليوم</div></div><div class="side face"></div><div class="top face"></div></div>
 
-        <div class="card3d"><div class="front face">
-          <div class="num"><div class="strip" id="st2"><span>٩</span><span>٦</span><span>٣</span><span>٠</span></div></div>
-          <div class="lbl">ساعة</div></div><div class="side face"></div><div class="top face"></div></div>
+        <div class="card3d">
+          <div class="cf front">
+            <div class="num"><div class="strip" id="st1">
+              <span>٩</span><span>٧</span><span>٥</span><span>٣</span><span>٢</span><span>١</span><span>٠</span>
+            </div></div>
+            <div class="lbl">اليوم</div>
+            <div class="gloss" id="gl1"></div>
+          </div>
+          <div class="cf back"></div><div class="cf right"></div><div class="cf left"></div>
+          <div class="cf top"></div><div class="cf bot"></div>
+        </div>
 
-        <div class="card3d"><div class="front face">
-          <div class="num"><div class="strip" id="st3"><span>٥</span><span>٤</span><span>٢</span><span>٠</span></div></div>
-          <div class="lbl">دقيقة</div></div><div class="side face"></div><div class="top face"></div></div>
+        <div class="card3d">
+          <div class="cf front">
+            <div class="num"><div class="strip" id="st2">
+              <span>٩</span><span>٧</span><span>٥</span><span>٣</span><span>٢</span><span>١</span><span>٠</span>
+            </div></div>
+            <div class="lbl">ساعة</div>
+            <div class="gloss" id="gl2"></div>
+          </div>
+          <div class="cf back"></div><div class="cf right"></div><div class="cf left"></div>
+          <div class="cf top"></div><div class="cf bot"></div>
+        </div>
 
-        <div class="card3d"><div class="front face">
-          <div class="num"><div class="strip" id="st4"><span>٩</span><span>٧</span><span>٤</span><span>٠</span></div></div>
-          <div class="lbl">ثانية</div></div><div class="side face"></div><div class="top face"></div></div>
+        <div class="card3d">
+          <div class="cf front">
+            <div class="num"><div class="strip" id="st3">
+              <span>٩</span><span>٧</span><span>٥</span><span>٣</span><span>٢</span><span>١</span><span>٠</span>
+            </div></div>
+            <div class="lbl">دقيقة</div>
+            <div class="gloss" id="gl3"></div>
+          </div>
+          <div class="cf back"></div><div class="cf right"></div><div class="cf left"></div>
+          <div class="cf top"></div><div class="cf bot"></div>
+        </div>
+
+        <div class="card3d">
+          <div class="cf front">
+            <div class="num"><div class="strip" id="st4">
+              <span>٩</span><span>٧</span><span>٥</span><span>٣</span><span>٢</span><span>١</span><span>٠</span>
+            </div></div>
+            <div class="lbl">ثانية</div>
+            <div class="gloss" id="gl4"></div>
+          </div>
+          <div class="cf back"></div><div class="cf right"></div><div class="cf left"></div>
+          <div class="cf top"></div><div class="cf bot"></div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ======= 4 · النموذج (6-8) ======= -->
+  <!-- ===== 4 · النموذج (6-8) ===== -->
   <section id="s4" class="clip" data-start="6" data-duration="2">
     <div class="center persp">
       <div class="col" id="blk4">
-        <div class="h3" id="h3a" style="margin-bottom:44px;">أبلغني عند الإفتتاح</div>
-        <div class="form" id="form">
-          <div class="inp">٠٥xxxxxxxx</div>
+        <div class="h3" id="h3a">أبلغني عند الإفتتاح</div>
+        <div class="form" id="form" style="margin-top:64px;">
+          <div class="inp">966XXXXXXXX</div>
           <div class="btn" id="btn">راسلنا</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======= 5 · الهوية (8-10) ======= -->
+  <!-- ===== 5 · الهوية (8-10) ===== -->
   <section id="s5" class="clip" data-start="8" data-duration="2">
     <div class="center persp">
       <div class="brandCard" id="brandCard">
-        <img class="cardLogo" id="cardLogo" src="./assets/launch-logo.png" alt="ملفوفة" />
-        <div class="cardRule" id="cardRule"></div>
-        <div class="cardSub" id="cardSub">مطبخ عربي أصيل</div>
+        <img class="cardLogo" id="cardLogo" src="./assets/launch-logo.png" alt="ملفوفة"
+             style="width:640px;height:auto;display:block;" />
+        <div class="rule" id="cardRule" style="width:0;margin-top:44px;"></div>
+        <div class="sub" id="cardSub"
+             style="margin-top:30px;opacity:0;font-size:38px;letter-spacing:2px;">مطبخ عربي أصيل</div>
       </div>
     </div>
   </section>
 
-  <!-- ======= 6 · الخاتمة (10-12) ======= -->
+  <!-- ===== 6 · الخاتمة (10-12) ===== -->
   <section id="s6" class="clip" data-start="10" data-duration="2">
     <div class="center persp">
       <div class="col" id="blk6">
-        <div class="h2" id="h6" style="font-size:86px;">ترقبونا<span class="dot"></span></div>
-        <div style="margin-top:44px;" id="waBox">
-          <span class="wa">واتساب · ٩٦٦٥٣٢٢٧٧٣٩٦</span>
+        <img class="endLogo" id="endLogo" src="./assets/launch-logo.png" alt="ملفوفة" />
+        <div class="h2" id="h6" style="margin-top:26px;font-size:104px;">ترقبونا<span class="dot"></span></div>
+        <div class="url" id="url6" style="margin-top:34px;opacity:0;">malfufa.com</div>
+        <div id="waBox" style="margin-top:44px;opacity:0;">
+          <span class="wa">WhatsApp · 966 53 227 7396</span>
         </div>
       </div>
     </div>
     <div class="footer" id="foot">
-      <img src="./assets/malfufa-icon.png" alt="" style="width:44px;height:44px;border-radius:12px;" />
+      <img src="./assets/malfufa-icon.png" alt="" />
       <span>© 2026 ملفوفة</span>
     </div>
   </section>
@@ -275,97 +368,110 @@ html,body{ margin:0; padding:0; background:var(--cream); }
 (function () {
   'use strict';
 
-  /* ---------- enredadera: se dibuja ---------- */
+  /* ---------- الأغصان: تُرسم ---------- */
   var paths = gsap.utils.toArray('#vine path, #vine circle');
   paths.forEach(function (p) {
-    var len = 2600;
+    var len = 3000;
     try { len = Math.ceil(p.getTotalLength()) + 2; } catch (e) {}
-    p.style.strokeDasharray = len + ' ' + (len + 2);
+    p.style.strokeDasharray = len + ' ' + (len + 3);
     p.style.strokeDashoffset = len;
   });
 
   var tl = gsap.timeline({ paused: true });
   gsap.defaults({ ease: 'power2.out' });
 
-  tl.to(paths, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.06 }, 0.05);
-  tl.to('#vine', { opacity: 0.7, duration: 1.2 }, 1.4);
-  tl.to('#vine', { scale: 1.02, duration: 6.0, ease: 'sine.inOut' }, 2.0);
+  tl.to(paths, { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut', stagger: 0.055 }, 0.05);
+  tl.to('#vine', { opacity: 0.78, duration: 1.1 }, 1.5);
+  tl.to('#vine', { scale: 1.018, duration: 7.0, ease: 'sine.inOut' }, 1.8);
+
+  /* ---------- مكعب 3D ---------- */
+  gsap.set('#cubeWrap', { opacity: 0, scale: 0.6, x: -40, y: -30 });
+  gsap.set('#cube', { rotateX: -18, rotateY: -28 });
+  tl.to('#cubeWrap', { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: 'back.out(1.7)' }, 0.45);
+  tl.to('#cubeWrap', { y: -14, duration: 6.0, ease: 'sine.inOut' }, 1.2);
+  tl.to('#cube', { rotateY: 332, rotateX: 342, duration: 11.2, ease: 'none' }, 0.6);
 
   /* ================= 1 · الشعار ================= */
-  gsap.set('#logo1', {
-    opacity: 0, scale: 0.86, rotateY: -26, rotateX: 14,
-    transformPerspective: 1200, y: 24
-  });
-  tl.to('#logo1', {
-    opacity: 1, scale: 1, rotateY: 0, rotateX: 0, y: 0,
-    duration: 0.9, ease: 'back.out(1.25)'
-  }, 0.3);
-  tl.to('#logo1', {
-    rotateY: 7, rotateX: -4, scale: 1.04, duration: 1.0, ease: 'sine.inOut'
-  }, 1.2);
-  tl.to('#s1', { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 1.7);
+  gsap.set('#logo1',  { opacity: 0, scale: 0.88, y: 26 });
+  gsap.set('#logoBox',{ rotateY: -22, rotateX: 12, transformPerspective: 1500 });
+  gsap.set('#sub1',   { opacity: 0, y: 20 });
+  gsap.set('#shine',  { left: '-60%' });
+
+  tl.to('#logo1',  { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: 'back.out(1.30)' }, 0.32);
+  tl.to('#logoBox',{ rotateY: 0, rotateX: 0, duration: 0.95, ease: 'back.out(1.20)' }, 0.32);
+  tl.to('#logoBox',{ rotateY: 5, rotateX: -3, scale: 1.025, duration: 1.0, ease: 'sine.inOut' }, 1.25);
+  tl.to('#shine',  { left: '128%', duration: 0.85, ease: 'power2.inOut' }, 1.22);
+  tl.to('#rule1',  { width: 560, duration: 0.65, ease: 'expo.out' }, 1.05);
+  tl.to('#sub1',   { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 1.22);
+  tl.to('#s1',     { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 1.7);
 
   /* ================= 2 · العبارة ================= */
-  gsap.set('#h1a', { opacity: 0, y: 46, rotateX: 22, transformPerspective: 900 });
-  gsap.set('#h2a', { opacity: 0, y: 34 });
+  gsap.set('#h1a', { opacity: 0, y: 70, rotateX: 26, transformPerspective: 1100 });
+  gsap.set('#h2a', { opacity: 0, y: 46 });
 
-  tl.to('#h1a', { opacity: 1, y: 0, rotateX: 0, duration: 0.85, ease: 'expo.out' }, 2.02);
-  tl.to('#h2a', { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 2.42);
-  tl.to('#blk2', { y: -18, duration: 1.5, ease: 'sine.inOut' }, 2.9);
-  tl.to('#s2', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 3.72);
+  tl.to('#h1a',  { opacity: 1, y: 0, rotateX: 0, duration: 0.95, ease: 'expo.out' }, 2.04);
+  tl.to('#h2a',  { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 2.46);
+  tl.to('#rule2',{ width: 900, duration: 0.8, ease: 'expo.out' }, 2.7);
+  tl.to('#blk2', { y: -24, scale: 1.012, duration: 1.2, ease: 'sine.inOut' }, 2.9);
+  tl.to('#s2',   { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 3.7);
 
-  /* ================= 3 · العد التنازلي ================= */
-  var cardEls = gsap.utils.toArray('.card3d');
-  cardEls.forEach(function (c, i) {
-    gsap.set(c, { opacity: 0, rotateY: -104, z: -220, scale: 0.9, transformPerspective: 1300 });
+  /* ================= 3 · العدّاد ================= */
+  var cards = gsap.utils.toArray('.card3d');
+  cards.forEach(function (c, i) {
+    gsap.set(c, { opacity: 0, rotateY: -96, z: -300, y: 60, transformPerspective: 1700 });
     tl.to(c, {
-      opacity: 1, rotateY: 0, z: 0, scale: 1,
-      duration: 0.85, ease: 'back.out(1.3)'
-    }, 4.02 + i * 0.075);
+      opacity: 1, rotateY: 0, z: 0, y: 0,
+      duration: 0.9, ease: 'back.out(1.35)'
+    }, 4.02 + i * 0.085);
   });
-  tl.fromTo('#st1', { y: 0 }, { y: -396, duration: 1.15, ease: 'steps(3)' }, 4.28);
-  tl.fromTo('#st2', { y: 0 }, { y: -396, duration: 1.05, ease: 'steps(3)' }, 4.4);
-  tl.fromTo('#st3', { y: 0 }, { y: -396, duration: 0.95, ease: 'steps(3)' }, 4.52);
-  tl.fromTo('#st4', { y: 0 }, { y: -396, duration: 0.85, ease: 'steps(3)' }, 4.64);
-  tl.to('#cards', { rotateY: 8, rotateX: -4, scale: 1.04, duration: 1.3, ease: 'sine.inOut' }, 5.1);
-  tl.to('#s3', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 5.72);
+  /* تدوير الأرقام snap */
+  ['#st1', '#st2', '#st3', '#st4'].forEach(function (id, i) {
+    tl.fromTo(id, { y: 0 }, { y: -258 * 6, duration: 1.25 - i * 0.06, ease: 'steps(6)' }, 4.55 + i * 0.07);
+  });
+  /* لمعة تعبر الكروت */
+  ['#gl1', '#gl2', '#gl3', '#gl4'].forEach(function (id, i) {
+    gsap.set(id, { left: '-90%' });
+    tl.to(id, { left: '120%', duration: 0.6, ease: 'power2.inOut' }, 4.7 + i * 0.08);
+  });
+  tl.to('#cards', { rotateY: 11, rotateX: -6, scale: 1.05, duration: 1.35, ease: 'sine.inOut' }, 4.95);
+  tl.to('#s3',    { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 5.7);
 
   /* ================= 4 · النموذج ================= */
-  gsap.set('#blk4', { opacity: 0, y: 50 });
-  gsap.set('#form', { rotateX: 46, z: -160, transformPerspective: 1100 });
-  gsap.set('#btn', { z: 0 });
+  gsap.set('#blk4', { opacity: 0, y: 64 });
+  gsap.set('#form', { rotateX: 52, z: -220, transformPerspective: 1300 });
+  gsap.set('#btn',  { z: 0, scale: 1 });
 
-  tl.to('#blk4', { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 6.02);
-  tl.to('#form', { rotateX: 0, z: 0, duration: 0.85, ease: 'back.out(1.35)' }, 6.12);
-  tl.to('#btn', { z: -14, scale: 0.97, duration: 0.14, ease: 'power2.in' }, 7.12);
-  tl.to('#btn', { z: 0, scale: 1, duration: 0.3, ease: 'back.out(3)' }, 7.26);
-  tl.to('#blk4', { y: -16, duration: 1.2, ease: 'sine.inOut' }, 7.3);
-  tl.to('#s4', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 7.72);
+  tl.to('#blk4', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 6.03);
+  tl.to('#form', { rotateX: 0, z: 0, duration: 0.95, ease: 'back.out(1.35)' }, 6.14);
+  tl.to('#btn',  { z: -18, scale: 0.965, duration: 0.16, ease: 'power2.in' }, 7.18);
+  tl.to('#btn',  { z: 0, scale: 1, duration: 0.34, ease: 'back.out(3)' }, 7.34);
+  tl.to('#blk4', { y: -18, duration: 1.15, ease: 'sine.inOut' }, 7.4);
+  tl.to('#s4',   { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 7.7);
 
   /* ================= 5 · الهوية ================= */
-  gsap.set('#brandCard', { opacity: 0, y: 70, rotateY: 16, rotateX: 8, transformPerspective: 1300 });
-  gsap.set('#cardLogo', { opacity: 0, scale: 0.94 });
-  gsap.set('#cardSub', { opacity: 0, y: 12 });
+  gsap.set('#brandCard', { opacity: 0, y: 90, rotateY: 18, rotateX: 10, transformPerspective: 1600 });
+  gsap.set('#cardLogo',  { opacity: 0, scale: 0.94 });
+  gsap.set('#cardSub',   { opacity: 0, y: 14 });
 
-  tl.to('#brandCard', {
-    opacity: 1, y: 0, rotateY: 0, rotateX: 0,
-    duration: 0.9, ease: 'back.out(1.2)'
-  }, 8.02);
-  tl.to('#cardLogo', { opacity: 1, scale: 1, duration: 0.6 }, 8.28);
-  tl.to('#cardRule', { width: 400, duration: 0.6, ease: 'expo.out' }, 8.72);
-  tl.to('#cardSub', { opacity: 1, y: 0, duration: 0.55 }, 8.92);
-  tl.to('#brandCard', { rotateY: -5, y: -14, duration: 1.5, ease: 'sine.inOut' }, 9.2);
-  tl.to('#s5', { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 9.7);
+  tl.to('#brandCard', { opacity: 1, y: 0, rotateY: 0, rotateX: 0, duration: 0.95, ease: 'back.out(1.2)' }, 8.03);
+  tl.to('#cardLogo',  { opacity: 1, scale: 1, duration: 0.65, ease: 'power2.out' }, 8.3);
+  tl.to('#cardRule',  { width: 620, duration: 0.7, ease: 'expo.out' }, 8.72);
+  tl.to('#cardSub',   { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 8.94);
+  tl.to('#brandCard', { rotateY: -7, rotateX: 3, y: -18, duration: 1.5, ease: 'sine.inOut' }, 9.18);
+  tl.to('#s5',        { opacity: 0, duration: 0.32, ease: 'power1.inOut' }, 9.68);
 
   /* ================= 6 · الخاتمة ================= */
-  gsap.set('#blk6', { opacity: 0, y: 46 });
-  gsap.set('#waBox', { opacity: 0, y: 26, scale: 0.92 });
-  gsap.set('#foot', { opacity: 0, y: 20 });
+  gsap.set('#endLogo', { opacity: 0, scale: 0.9, y: 30 });
+  gsap.set('#h6',  { opacity: 0, y: 46 });
+  gsap.set('#waBox', { opacity: 0, y: 34, scale: 0.9 });
+  gsap.set('#foot',  { opacity: 0, y: 22 });
 
-  tl.to('#blk6', { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 10.02);
-  tl.to('#waBox', { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, 10.62);
-  tl.to('#foot', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 11.15);
-  tl.to('#blk6', { y: -12, duration: 1.0, ease: 'sine.inOut' }, 11.0);
+  tl.to('#endLogo', { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'back.out(1.4)' }, 10.03);
+  tl.to('#h6',  { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 10.34);
+  tl.to('#url6',{ opacity: 1, duration: 0.6, ease: 'power2.out' }, 10.88);
+  tl.to('#waBox', { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.7)' }, 11.12);
+  tl.to('#foot',  { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 11.38);
+  tl.to('#blk6',  { y: -14, duration: 1.1, ease: 'sine.inOut' }, 11.0);
 
   window.__timelines = window.__timelines || {};
   window.__timelines['launch'] = tl;
