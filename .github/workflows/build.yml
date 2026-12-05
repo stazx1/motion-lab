@@ -136,11 +136,11 @@ jobs:
       - name: "concatenar shards"
         run: |
           n=${{ inputs.shards }}
+          mkdir -p renders
           : > list.txt
           for i in $(seq 0 $((n-1))); do echo "file '$PWD/parts/shard-$i/shard_$i.mp4'" >> list.txt; done
           cat list.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy renders/film.mp4
-          mkdir -p renders
           ls -la renders/
 
       - name: "verificar 30.000s / 1920x1080 / 60fps / 1800 frames"
