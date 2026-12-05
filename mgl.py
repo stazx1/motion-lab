@@ -472,13 +472,13 @@ class Timeline:
         for i in range(n):
             yield i, self.frame(i / self.fps)
 
-    def export(self, path, post=True, out_dir=None):
+    def export(self, path, post=True, out_dir=None, crf=20):
         out_dir = out_dir or os.path.dirname(path) or "."
         total = int(round(self.dur * self.fps))
         cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo",
                "-pix_fmt", "rgb24", "-s", f"{self.w}x{self.h}",
                "-r", str(self.fps), "-i", "-",
-               "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+               "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
                "-pix_fmt", "yuv420p", "-movflags", "+faststart", path]
         cmd = resolve("ffmpeg") + cmd[1:]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -502,7 +502,7 @@ def to_webm(mp4, out, crf=32):
                     "-an", out], check=True)
 
 
-def to_gif(mp4, out, fps=24, width=720, colors=192):
+def to_gif(mp4, out, fps=20, width=600, colors=128):
     vf = (f"fps={fps},scale={width}:-1:flags=lanczos,split[a][b];"
           f"[a]palettegen=max_colors={colors}:stats_mode=diff[p];"
           f"[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle")
