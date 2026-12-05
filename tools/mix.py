@@ -23,11 +23,11 @@ N = int(SR * DUR)
 
 # frase -> segundo de entrada (alineado con hf/film.html)
 CUES = [
-    ("l1.wav", 1.15),
-    ("l2.wav", 6.05),
-    ("l3.wav", 11.55),
-    ("l4.wav", 15.35),
-    ("l5.wav", 24.45),
+    ("l1.wav", 1.10),
+    ("l2.wav", 5.75),
+    ("l3.wav", 13.60),
+    ("l4.wav", 18.60),
+    ("l5.wav", 24.75),
 ]
 
 
@@ -94,7 +94,7 @@ def main():
         x = read_wav(p)
         # normalize each line to the same perceived level
         rms = np.sqrt(np.mean(x ** 2)) + 1e-9
-        x = x * (10 ** (-19.0 / 20.0) / rms)
+        x = x * (10 ** (-15.5 / 20.0) / rms)
         x = np.clip(x, -1.0, 1.0)
         place(vo, x, t0)
         report.append((name, t0, t0 + len(x) / SR))
@@ -138,12 +138,13 @@ def main():
         voice[:, c] = reverb(voice[:, c])
 
     # ---- ducking: la musica baja mientras habla la voz ----
-    ve = env_of(voice[:, 0] + voice[:, 1]) * 2.4
-    ve = np.clip(ve, 0, 1)
-    duck = 1.0 - 0.62 * smooth(ve, 260)
-    duck = np.clip(duck, 0.30, 1.0)
+    ve = env_of(voice[:, 0] + voice[:, 1])
+    ref = np.percentile(ve[ve > 1e-4], 92) + 1e-9
+    ve = np.clip(ve / ref, 0, 1)
+    duck = 1.0 - 0.74 * smooth(ve, 300)
+    duck = np.clip(duck, 0.22, 1.0)
     music_d = music * duck[:, None]
-    music_d *= 0.92
+    music_d *= 0.86
 
     mix = music_d + voice
     # limiter suave
@@ -174,7 +175,10 @@ def main():
            "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
            "-movflags", "+faststart", "-shortest", out]
     print(" ".join(cmd))
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True)
+    except PermissionError:
+        print("ffmpeg no se puede lanzar desde python; corre el comando de arriba")
     print("OK ->", out, os.path.getsize(out) // 1024, "KB")
 
 
