@@ -64,7 +64,7 @@ jobs:
           for f in out/reel2.mp4 out/reel2.webm out/reel2.gif out/reel2_poster.png; do
             [ -f "$f" ] && cp "$f" renders/
           done
-          git add renders
+          git add -f renders
           git commit -m "render #${{ github.run_number }}: ${{ inputs.headline }}" || echo "sin cambios"
           git push
 
