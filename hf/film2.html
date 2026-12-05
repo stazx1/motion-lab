@@ -32,7 +32,7 @@ html,body{ margin:0; padding:0; background:#000; }
 /* ---------- planos ---------- */
 .scene{ position:absolute; inset:0; overflow:hidden; z-index:2; }
 .cam{ position:absolute; inset:-12%; will-change:transform,filter; }
-#cam5{ inset:0; }
+#cam5{ inset:-8%; }
 .pl{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; object-position:50% 50%; display:block;
@@ -65,8 +65,8 @@ html,body{ margin:0; padding:0; background:#000; }
 #grade{
   position:absolute; inset:0; z-index:9; pointer-events:none;
   background:
-    linear-gradient(180deg, rgba(8,18,13,.30) 0%, rgba(8,18,13,0) 26%, rgba(8,18,13,0) 72%, rgba(8,18,13,.44) 100%),
-    radial-gradient(ellipse 78% 72% at 50% 46%, rgba(0,0,0,0) 46%, rgba(5,12,8,.40) 100%);
+    linear-gradient(180deg, rgba(16,12,7,.26) 0%, rgba(16,12,7,0) 26%, rgba(16,12,7,0) 72%, rgba(16,12,7,.40) 100%),
+    radial-gradient(ellipse 80% 74% at 50% 46%, rgba(0,0,0,0) 48%, rgba(14,10,5,.34) 100%);
 }
 #warmth{
   position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.42;
@@ -301,11 +301,11 @@ html,body{ margin:0; padding:0; background:#000; }
   tl.to('#cam4', { scale: 1.06, x: -34, y: 22, rotation: 0.3, duration: 5.0, ease: 'sine.inOut' }, 13.35);
 
   /* ---------- 5 · el producto ---------- */
-  gsap.set('#cam5', { scale: 1.0, y: 10, rotation: 0.3, transformPerspective: 2600, rotateY: -5 });
+  gsap.set('#cam5', { scale: 1.02, y: 6, rotation: 0.3, transformPerspective: 2600, rotateY: -5 });
   gsap.set('#im5', { filter: 'brightness(0.96) blur(6px)' });
   tl.to('#sc5', { opacity: 1, duration: 0.55, ease: 'power2.inOut' }, 18.05);
   tl.to('#im5', { filter: 'brightness(1.02) blur(0px)', duration: 0.9, ease: 'power2.out' }, 18.07);
-  tl.to('#cam5', { scale: 0.972, y: -12, rotateY: 4, rotation: -0.18, duration: 6.6, ease: 'sine.inOut' }, 18.05);
+  tl.to('#cam5', { scale: 0.955, y: -10, rotateY: 4, rotation: -0.18, duration: 6.6, ease: 'sine.inOut' }, 18.05);
 
   tl.to('#brandScrim', { opacity: 1, duration: 1.0, ease: 'power2.out' }, 19.4);
   tl.to('#brandTag', { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 19.6);
