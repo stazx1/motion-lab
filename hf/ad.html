@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920,height=1080" />
+<title>MALFUFA — إعلان 12 ثانية بهوية الموقع</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+/* ============================================================
+   MALFUFA · إعلان 12s · 1920×1080 · 60fps
+   هوية malfufa.com: كريمي #F7F1E3 · كرمشي #E3D6B6
+   زيتوني #72923A · نبيتي #A41E25 · Tajawal
+   ============================================================ */
+:root{
+  --g:#72923A;
+  --g-dk:#55702A;
+  --g-lt:#8FB553;
+  --cream:#F7F1E3;
+  --sand:#E3D6B6;
+  --ink:#1F1F1F;
+  --red:#A41E25;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#F7F1E3; }
+
+#stage{
+  position:relative; width:1920px; height:1080px;
+  overflow:hidden; background:var(--cream); isolation:isolate;
+  font-family:'TajawalM', sans-serif; color:var(--ink);
+}
+
+@font-face{ font-family:'TajawalX'; src:url('./fonts/Tajawal-ExtraBold.ttf'); font-weight:800; font-display:block; }
+@font-face{ font-family:'TajawalB'; src:url('./fonts/Tajawal-Bold.ttf');      font-weight:700; font-display:block; }
+@font-face{ font-family:'TajawalM'; src:url('./fonts/Tajawal-Medium.ttf');    font-weight:500; font-display:block; }
+
+/* ---------------- fondo: enredadera del sitio ---------------- */
+#bgWarm{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(247,241,227,0) 30%, rgba(227,214,182,.55) 100%);
+}
+.vine{
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.vine path, .vine circle{
+  fill:none; stroke:#E3D6B6; stroke-width:2.6; stroke-linecap:round;
+}
+#paper{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:.16; mix-blend-mode:multiply; pointer-events:none;
+}
+
+/* ---------------- escenas ---------------- */
+.clip{ position:absolute; inset:0; overflow:hidden; }
+.center{ position:absolute; inset:0; display:grid; place-items:center; }
+.col{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.persp{ perspective:1600px; perspective-origin:50% 50%; }
+
+/* píldora de texto (motivo del botón del sitio) */
+.pill{
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--g); color:#fff; font-family:'TajawalB', sans-serif;
+  font-weight:700; font-size:30px; line-height:1;
+  padding:18px 42px 22px; border-radius:40px;
+  box-shadow:0 12px 26px rgba(60,50,20,.16);
+}
+.pill.light{ background:#fff; color:var(--g); box-shadow:0 12px 26px rgba(60,50,20,.10); }
+
+/* ---------------- dolma ilustrada ---------------- */
+.dolma{ display:block; width:100%; height:auto; }
+
+/* ---------------- gotas ---------------- */
+.drops{ position:absolute; inset:0; pointer-events:none; }
+.drop{
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #B7D47C 0%, #8FB553 38%, #72923A 100%);
+  box-shadow:inset -3px -4px 8px rgba(60,80,25,.35), 0 6px 14px rgba(60,50,20,.14);
+}
+
+/* ---------------- escena 3 : desplegado ---------------- */
+.rig3{ position:relative; width:1150px; height:345px; perspective:1400px; transform-style:preserve-3d; }
+.half{ position:absolute; left:0; width:1150px; overflow:hidden; }
+.hTop{ top:0;    height:173px; transform-origin:bottom center; }
+.hBot{ top:171px; height:174px; transform-origin:top center; }
+.hBot .dolma{ position:absolute; left:0; bottom:0; }
+
+.riceMound{
+  position:absolute; left:50%; top:50%; width:820px; height:220px;
+  margin-left:-410px; margin-top:-110px; border-radius:50% / 46%;
+  overflow:hidden; opacity:0; background:#FFFCF3;
+  box-shadow:inset 0 -22px 40px rgba(180,160,120,.35), 0 10px 30px rgba(60,50,20,.10);
+}
+.riceBed{ position:absolute; inset:0; }
+.grain{
+  position:absolute; border-radius:50%;
+  background:linear-gradient(150deg, #ffffff 0%, #F7F1E3 45%, #E8DCC0 100%);
+  box-shadow:inset -1.5px -1.5px 3px rgba(180,160,120,.55);
+}
+.herb{
+  position:absolute; border-radius:58% 42% 55% 45%;
+  background:linear-gradient(150deg, #8FB553, #55702A 80%);
+}
+.pepper{
+  position:absolute; border-radius:50%;
+  background:linear-gradient(150deg, #C6403C, #A41E25 78%);
+}
+
+/* ---------------- escena 4 : roseta ---------------- */
+.rosette{ position:absolute; left:50%; top:50%; width:0; height:0; }
+.leafSlot{ position:absolute; left:0; top:0; width:0; height:0; }
+.leafFly{ position:absolute; left:-250px; top:-250px; width:500px; height:500px; }
+.leaf{ display:block; width:100%; height:100%; }
+.plate{
+  position:absolute; left:50%; top:50%; width:900px; height:900px;
+  margin-left:-450px; margin-top:-450px; border-radius:50%;
+  background:radial-gradient(circle, #FFFDF7 0%, #FBF5E7 58%, #EFE4CC 100%);
+  box-shadow:0 30px 80px rgba(60,50,20,.12), inset 0 0 0 18px rgba(227,214,182,.35);
+}
+
+/* ---------------- escena 5 : tarjeta de marca ---------------- */
+.brandCard{
+  background:#FFFFFF; border-radius:56px;
+  padding:70px 110px 64px;
+  box-shadow:0 34px 90px rgba(60,50,20,.16), 0 2px 0 rgba(255,255,255,.9) inset;
+  display:flex; flex-direction:column; align-items:center;
+}
+.cardLogo{ width:520px; height:auto; display:block; }
+.cardRule{
+  height:2px; width:0; margin-top:36px;
+  background:linear-gradient(90deg, rgba(114,146,58,0), #72923A, rgba(114,146,58,0));
+}
+.cardSub{
+  font-family:'TajawalM', sans-serif; font-weight:500;
+  font-size:32px; color:var(--g-dk); margin-top:26px; opacity:0;
+}
+
+/* ---------------- escena 6 : شعار ---------------- */
+.slogan{
+  font-family:'TajawalX', sans-serif; font-weight:800;
+  font-size:158px; line-height:1.18; color:var(--g); white-space:nowrap;
+}
+.slogan em{ font-style:normal; color:var(--red); }
+.subline{
+  font-family:'TajawalB', sans-serif; font-weight:700;
+  font-size:56px; color:#3A3A31; margin-top:34px; white-space:nowrap; opacity:0;
+}
+.endBar{
+  position:absolute; left:50%; bottom:66px; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:16px; opacity:0;
+}
+.endRule{ width:0; height:2px; background:linear-gradient(90deg, rgba(114,146,58,0), #72923A, rgba(114,146,58,0)); }
+.endLogo{ width:190px; height:auto; display:block; opacity:0; }
+
+/* círculos decorativos del sitio */
+.deco{ position:absolute; border-radius:50%; border:2.6px solid #E3D6B6; }
+.decoFill{ position:absolute; border-radius:50%; background:rgba(227,214,182,.32); }
+</style>
+</head>
+<body>
+
+<div id="stage"
+     data-composition-id="ad"
+     data-start="0"
+     data-duration="12"
+     data-width="1920" data-height="1080"
+     data-fps="60"
+     data-motion-blur="on">
+
+  <div id="bgWarm"></div>
+  <svg class="vine" id="vine" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <path d="M-60 140 C 180 40, 360 260, 600 150 S 1010 20, 1240 160 S 1560 300, 1700 180"/>
+    <path d="M-80 230 C 200 120, 380 360, 640 240 S 1040 110, 1260 260 S 1580 380, 1720 270"/>
+    <path d="M-40 760 C 220 660, 420 900, 700 780 S 1080 640, 1320 790 S 1580 900, 1700 800"/>
+    <path d="M-60 860 C 200 760, 440 1000, 720 880 S 1100 740, 1340 890 S 1600 1000, 1720 900"/>
+    <path d="M120 0 C 60 160, 260 260, 180 420 S 40 640, 160 820 S 300 980, 220 1060"/>
+    <path d="M1460 -20 C 1540 140, 1340 260, 1420 420 S 1560 640, 1440 820 S 1300 980, 1380 1060"/>
+    <path d="M360 520 C 300 420, 440 360, 400 300 M 1240 520 C 1300 420, 1160 360, 1200 300" stroke-width="1.9"/>
+    <circle cx="260" cy="560" r="70"/><circle cx="260" cy="560" r="40"/>
+    <circle cx="1340" cy="440" r="80"/><circle cx="1340" cy="440" r="46"/>
+    <path d="M520 60 c 40 30, 80 -30, 120 0 s 80 -30, 120 0 M 900 950 c 40 30, 80 -30, 120 0 s 80 -30, 120 0" stroke-width="1.9"/>
+  </svg>
+
+  <div class="decoFill" id="decoA" style="left:74px;top:96px;width:180px;height:180px;"></div>
+  <div class="deco"     id="decoB" style="right:96px;bottom:110px;width:150px;height:150px;"></div>
+
+  <!-- ===== 1 · الشعار (0-2) ===== -->
+  <section id="s1" class="clip" data-start="0" data-duration="2">
+    <div class="center col">
+      <img class="logoImg" id="logo1" src="./assets/launch-logo.png" alt="ملفوفة"
+           style="width:560px;height:auto;display:block;" />
+      <div class="hook" id="hook"
+           style="font-family:'TajawalX',sans-serif;font-weight:800;font-size:76px;color:#72923A;margin-top:26px;">
+        السعادة تاخذ وقت
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2 · الورقة (2-4) ===== -->
+  <section id="s2" class="clip" data-start="2" data-duration="2">
+    <div class="drops" id="drops2"></div>
+    <div class="center persp">
+      <div id="hero2" style="width:1150px"><div id="d2"></div></div>
+    </div>
+    <div class="center" style="align-items:end;padding-bottom:96px;">
+      <div class="pill" id="pill2">ورق عنب ملفوف بإتقان</div>
+    </div>
+  </section>
+
+  <!-- ===== 3 · الحشوة (4-6) ===== -->
+  <section id="s3" class="clip" data-start="4" data-duration="2">
+    <div class="center persp">
+      <div class="rig3" id="rig3">
+        <div class="riceMound" id="riceMound">
+          <div class="riceBed" id="riceBed"></div>
+        </div>
+        <div class="half hTop" id="peelTop"><div id="d3a"></div></div>
+        <div class="half hBot" id="peelBot"><div id="d3b"></div></div>
+      </div>
+    </div>
+    <div class="center" style="align-items:end;padding-bottom:96px;">
+      <div class="pill light" id="pill3">حشوة أرز طازجة</div>
+    </div>
+  </section>
+
+  <!-- ===== 4 · الطبق الدائري (6-8) ===== -->
+  <section id="s4" class="clip" data-start="6" data-duration="2">
+    <div class="plate" id="plate"></div>
+    <div class="rosette" id="rosette"></div>
+    <div class="center" style="align-items:end;padding-bottom:96px;">
+      <div class="pill" id="pill4">جودة في كل لفّة</div>
+    </div>
+  </section>
+
+  <!-- ===== 5 · الهوية (8-10) ===== -->
+  <section id="s5" class="clip" data-start="8" data-duration="2">
+    <div class="center">
+      <div class="brandCard" id="brandCard">
+        <img class="cardLogo" id="cardLogo" src="./assets/launch-logo.png" alt="ملفوفة" />
+        <div class="cardRule" id="cardRule"></div>
+        <div class="cardSub" id="cardSub">مطبخ عربي أصيل</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6 · الشعار النهائي (10-12) ===== -->
+  <section id="s6" class="clip" data-start="10" data-duration="2">
+    <div class="center col">
+      <div class="slogan" id="slogan">لحظة <em>سعادة</em></div>
+      <div class="subline" id="subline">أشهى المأكولات العربية الأصيلة</div>
+    </div>
+    <div class="endBar" id="endBar">
+      <div class="endRule" id="endRule"></div>
+      <img class="endLogo" id="endLogo" src="./assets/launch-logo.png" alt="ملفوفة" />
+    </div>
+  </section>
+
+  <svg id="paper" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <filter id="paperF">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paperF)"/>
+  </svg>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var seed = 20261205;
+  function rnd() {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  }
+
+  /* ============ dolma enrollada, estilo ilustración ============ */
+  function dolmaSvg(id) {
+    return [
+      '<svg class="dolma" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid meet">',
+        '<defs>',
+          '<linearGradient id="sk' + id + '" x1="0" y1="0" x2="0" y2="1">',
+            '<stop offset="0"    stop-color="#4E6B26"/>',
+            '<stop offset="0.14" stop-color="#6D9136"/>',
+            '<stop offset="0.34" stop-color="#8FB553"/>',
+            '<stop offset="0.50" stop-color="#7FA246"/>',
+            '<stop offset="0.70" stop-color="#5E7F2F"/>',
+            '<stop offset="0.88" stop-color="#43591F"/>',
+            '<stop offset="1"    stop-color="#31421A"/>',
+          '</linearGradient>',
+        '</defs>',
+        '<path d="M 62,182 C 150,94 330,48 620,42 C 872,36 1054,92 1140,178 C 1050,266 850,320 620,316 C 330,312 148,264 62,182 Z" fill="url(#sk' + id + ')"/>',
+        '<path d="M 104,176 C 340,148 780,148 1098,180" fill="none" stroke="#43591F" stroke-opacity="0.55" stroke-width="4"/>',
+        '<g stroke="#E3D6B6" stroke-opacity="0.55" stroke-width="3.2" fill="none" stroke-linecap="round">',
+          '<path d="M 190,118 C 400,84 720,82 1010,116"/>',
+          '<path d="M 176,158 C 420,130 760,130 1040,156"/>',
+          '<path d="M 200,206 C 430,216 760,218 1030,204"/>',
+          '<path d="M 246,246 C 442,272 720,274 976,246"/>',
+          '<path d="M 254,92  C 430,62  690,60  936,90"/>',
+        '</g>',
+        '<ellipse cx="430" cy="104" rx="300" ry="46" fill="#FFFFFF" opacity="0.10"/>',
+        '<ellipse cx="84"   cy="180" rx="30" ry="114" fill="#3E5420"/>',
+        '<ellipse cx="1114" cy="180" rx="27" ry="104" fill="#33461B"/>',
+        '<g stroke="#E3D6B6" stroke-opacity="0.75" stroke-width="2.6" fill="none">',
+          '<ellipse cx="84" cy="180" rx="22" ry="98"/>',
+          '<ellipse cx="84" cy="180" rx="13" ry="68"/>',
+          '<ellipse cx="84" cy="180" rx="6"  ry="40"/>',
+        '</g>',
+      '</svg>'
+    ].join('');
+  }
+
+  document.getElementById('d2').innerHTML  = dolmaSvg(1);
+  document.getElementById('d3a').innerHTML = dolmaSvg(2);
+  document.getElementById('d3b').innerHTML = dolmaSvg(3);
+
+  /* ============ hoja de parra plana ============ */
+  function leafOutline(R, lobes) {
+    var N = 420, pts = [], i, a, lobe, serr, r;
+    for (i = 0; i < N; i++) {
+      a = (i / N) * Math.PI * 2 - Math.PI / 2;
+      lobe = Math.pow(Math.abs(Math.cos(a * lobes / 2)), 0.55);
+      serr = 1 + 0.05 * Math.sin(a * 61) + 0.03 * Math.sin(a * 113 + 2.1);
+      r = R * (0.55 + 0.45 * lobe) * serr;
+      pts.push((Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r * 0.96).toFixed(1));
+    }
+    return 'M' + pts.join(' L') + ' Z';
+  }
+
+  function leafSvg(id) {
+    var outline = leafOutline(250, 5);
+    var veins = '', k, ang, x, y;
+    for (k = 0; k < 5; k++) {
+      ang = (-90 + k * 72) * Math.PI / 180;
+      x = Math.cos(ang) * 200;
+      y = Math.sin(ang) * 192;
+      veins += '<path d="M 0,0 Q ' + (x * 0.5).toFixed(1) + ',' + (y * 0.5).toFixed(1) + ' ' + x.toFixed(1) + ',' + y.toFixed(1) + '"/>';
+    }
+    return [
+      '<svg class="leaf" viewBox="-300 -300 600 600">',
+        '<defs>',
+          '<radialGradient id="lf' + id + '" cx="0.45" cy="0.34" r="0.8">',
+            '<stop offset="0"    stop-color="#9CC05E"/>',
+            '<stop offset="0.42" stop-color="#7FA246"/>',
+            '<stop offset="0.78" stop-color="#5E7F2F"/>',
+            '<stop offset="1"    stop-color="#3E5420"/>',
+          '</radialGradient>',
+        '</defs>',
+        '<path d="' + outline + '" fill="url(#lf' + id + ')"/>',
+        '<g stroke="#E3D6B6" stroke-opacity="0.6" stroke-width="4" fill="none" stroke-linecap="round">' + veins + '</g>',
+        '<path d="M 0,190 C 0,215 6,235 14,250" stroke="#3E5420" stroke-width="9" fill="none" stroke-linecap="round"/>',
+      '</svg>'
+    ].join('');
+  }
+
+  /* gotas */
+  var dropHost = document.getElementById('drops2');
+  var dropData = [];
+  for (var i = 0; i < 9; i++) {
+    var d = document.createElement('div');
+    d.className = 'drop';
+    var sz = 22 + rnd() * 44;
+    d.style.width = sz + 'px';
+    d.style.height = sz * 0.96 + 'px';
+    d.style.left = (16 + rnd() * 68) + '%';
+    d.style.top = (22 + rnd() * 56) + '%';
+    d.style.opacity = '0';
+    dropHost.appendChild(d);
+    dropData.push({ el: d, depth: 0.5 + rnd() * 0.9 });
+  }
+
+  /* roseta */
+  var rosette = document.getElementById('rosette');
+  var leaves = [], NF = 7, RADIUS = 310;
+  for (var j = 0; j < NF; j++) {
+    var slot = document.createElement('div');
+    slot.className = 'leafSlot';
+    slot.style.transform = 'rotate(' + (360 / NF) * j + 'deg) translateY(-' + RADIUS + 'px)';
+    var fly = document.createElement('div');
+    fly.className = 'leafFly';
+    fly.innerHTML = leafSvg(j + 10);
+    slot.appendChild(fly);
+    rosette.appendChild(slot);
+    leaves.push(fly);
+  }
+
+  /* حشوة الأرز */
+  var bed = document.getElementById('riceBed');
+  for (var g = 0; g < 340; g++) {
+    var s = document.createElement('div');
+    var kind = rnd();
+    s.className = kind < 0.11 ? 'herb' : (kind < 0.18 ? 'pepper' : 'grain');
+    var w, h;
+    if (s.className === 'grain') { w = 16 + rnd() * 8; h = 10 + rnd() * 5; }
+    else if (s.className === 'herb') { w = 14 + rnd() * 10; h = 11 + rnd() * 8; }
+    else { w = 11 + rnd() * 7; h = 9 + rnd() * 5; }
+    var ang = rnd() * Math.PI * 2, rad = Math.sqrt(rnd()) * 0.5;
+    s.style.width = w + 'px';
+    s.style.height = h + 'px';
+    s.style.left = ((0.5 + Math.cos(ang) * rad) * 100) + '%';
+    s.style.top = ((0.5 + Math.sin(ang) * rad * 0.76) * 100) + '%';
+    s.style.transform = 'translate(-50%,-50%) rotate(' + (rnd() * 180).toFixed(0) + 'deg)';
+    bed.appendChild(s);
+  }
+
+  /* ============ dibujar la enredadera ============ */
+  var vinePaths = gsap.utils.toArray('#vine path, #vine circle');
+  vinePaths.forEach(function (p) {
+    var len = 2600;
+    try { len = Math.ceil(p.getTotalLength()) + 2; } catch (e) {}
+    p.style.strokeDasharray = len + ' ' + (len + 2);
+    p.style.strokeDashoffset = len;
+  });
+
+  /* ============================================================
+     TIMELINE 12.000 s
+     ============================================================ */
+  var tl = gsap.timeline({ paused: true });
+  gsap.defaults({ ease: 'power2.out' });
+
+  /* enredadera: se dibuja al inicio y respira después */
+  tl.to(vinePaths, {
+    strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut', stagger: 0.07
+  }, 0.1);
+  tl.to('#vine', { opacity: 0.55, duration: 1.0 }, 1.2);
+  tl.to('#vine', { opacity: 0.9, scale: 1.02, duration: 3.0, ease: 'sine.inOut' }, 6.0);
+
+  /* ornamentos */
+  gsap.set('#decoA', { opacity: 0, scale: 0.7 });
+  gsap.set('#decoB', { opacity: 0, scale: 0.8 });
+  tl.to('#decoA', { opacity: 0.55, scale: 1, duration: 1.2, ease: 'back.out(1.4)' }, 0.5);
+  tl.to('#decoB', { opacity: 0.7,  scale: 1, duration: 1.2, ease: 'back.out(1.4)' }, 0.75);
+  tl.to('#decoA', { y: -18, duration: 5.0, ease: 'sine.inOut' }, 1.5);
+  tl.to('#decoB', { y: 22, x: -14, duration: 5.5, ease: 'sine.inOut' }, 1.5);
+
+  /* ---------- 1 · الشعار ---------- */
+  gsap.set('#logo1', { opacity: 0, scale: 1.16, rotation: -3, y: 12 });
+  gsap.set('#hook',  { opacity: 0, y: 34 });
+
+  tl.to('#logo1', {
+    opacity: 1, scale: 1, rotation: 0, y: 0,
+    duration: 0.8, ease: 'back.out(1.35)'
+  }, 0.35);
+  tl.to('#logo1', { scale: 1.03, duration: 1.1, ease: 'sine.inOut' }, 1.25);
+  tl.to('#hook', { opacity: 1, y: 0, duration: 0.75, ease: 'expo.out' }, 1.05);
+  tl.to('#s1 .col', { y: -26, scale: 1.02, duration: 1.8, ease: 'sine.inOut' }, 1.3);
+  tl.to('#s1', { opacity: 0, duration: 0.26, ease: 'power1.inOut' }, 1.74);
+
+  /* ---------- 2 · الورقة ---------- */
+  gsap.set('#hero2', { opacity: 0, y: 90, scale: 0.94, rotation: -5 });
+  gsap.set('#pill2', { opacity: 0, y: 24, scale: 0.94 });
+
+  tl.to('#hero2', { opacity: 1, y: 0, scale: 1, rotation: -2, duration: 0.85, ease: 'expo.out' }, 2.02);
+  tl.to('#hero2', { rotation: 2, y: -16, duration: 1.9, ease: 'sine.inOut' }, 2.75);
+
+  dropData.forEach(function (o, idx) {
+    var t0 = 2.2 + idx * 0.09;
+    gsap.set(o.el, { opacity: 0, y: 40 * o.depth, x: 0 });
+    tl.to(o.el, { opacity: 0.95, duration: 0.5 }, t0);
+    tl.to(o.el, { y: -120 * o.depth, x: (idx % 2 ? 1 : -1) * 26, duration: 1.7, ease: 'sine.out' }, t0);
+    tl.to(o.el, { opacity: 0, duration: 0.5 }, t0 + 1.3);
+  });
+
+  tl.to('#pill2', { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 2.6);
+  tl.to('#s2', { opacity: 0, duration: 0.26, ease: 'power1.inOut' }, 3.74);
+
+  /* ---------- 3 · الحشوة ---------- */
+  gsap.set('#rig3', { opacity: 0, scale: 0.96 });
+  gsap.set('#riceMound', { opacity: 0, scale: 0.9 });
+  gsap.set('#pill3', { opacity: 0, y: 24, scale: 0.94 });
+
+  tl.to('#rig3', { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, 4.0);
+  tl.to('#riceMound', { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 4.4);
+  tl.to('#peelTop', { rotateX: -104, y: -24, duration: 1.0, ease: 'power3.inOut' }, 4.45);
+  tl.to('#peelBot', { rotateX: 98,  y: 22,  duration: 1.0, ease: 'power3.inOut' }, 4.45);
+  tl.to('#rig3', { scale: 1.12, duration: 1.5, ease: 'sine.inOut' }, 4.5);
+  tl.to('#pill3', { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 4.9);
+  tl.to('#s3', { opacity: 0, duration: 0.26, ease: 'power1.inOut' }, 5.74);
+
+  /* ---------- 4 · الطبق ---------- */
+  gsap.set('#plate', { opacity: 0, scale: 0.88 });
+  gsap.set('#pill4', { opacity: 0, y: 24, scale: 0.94 });
+
+  tl.to('#plate', { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.2)' }, 6.0);
+  leaves.forEach(function (el, idx) {
+    var t0 = 6.05 + idx * 0.05;
+    gsap.set(el, {
+      y: -820 - idx * 50, x: (idx % 2 ? 1 : -1) * 60,
+      rotation: (idx % 2 ? 1 : -1) * 22, scale: 0.6, opacity: 0
+    });
+    tl.to(el, { opacity: 1, duration: 0.18 }, t0);
+    tl.to(el, { y: 0, x: 0, rotation: 0, scale: 0.88, duration: 0.8, ease: 'expo.out' }, t0);
+  });
+  tl.to('#rosette', { rotation: 10, scale: 1.06, duration: 1.9, ease: 'sine.inOut' }, 6.25);
+  tl.to('#pill4', { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 6.85);
+  tl.to('#s4', { opacity: 0, duration: 0.26, ease: 'power1.inOut' }, 7.74);
+
+  /* ---------- 5 · الهوية ---------- */
+  gsap.set('#brandCard', { opacity: 0, y: 60, scale: 0.94 });
+  gsap.set('#cardLogo', { opacity: 0, scale: 0.96 });
+  gsap.set('#cardSub', { opacity: 0, y: 12 });
+
+  tl.to('#brandCard', { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.25)' }, 8.05);
+  tl.to('#cardLogo', { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 8.3);
+  tl.to('#cardRule', { width: 380, duration: 0.6, ease: 'expo.out' }, 8.75);
+  tl.to('#cardSub', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 8.95);
+  tl.to('#brandCard', { scale: 1.02, y: -12, duration: 1.6, ease: 'sine.inOut' }, 9.2);
+  tl.to('#s5', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 9.72);
+
+  /* ---------- 6 · الشعار النهائي ---------- */
+  gsap.set('#slogan', { opacity: 0, y: 60, scale: 0.95 });
+  gsap.set('#subline', { opacity: 0, y: 34 });
+  gsap.set('#endBar', { opacity: 0, y: 18 });
+
+  tl.to('#slogan', { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'expo.out' }, 10.02);
+  tl.to('#slogan', { scale: 1.014, duration: 1.0, ease: 'sine.inOut' }, 10.95);
+  tl.to('#subline', { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, 10.72);
+  tl.to('#endBar', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 11.28);
+  tl.to('#endRule', { width: 200, duration: 0.5, ease: 'expo.out' }, 11.32);
+  tl.to('#endLogo', { opacity: 1, duration: 0.45, ease: 'power2.out' }, 11.42);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['ad'] = tl;
+})();
+</script>
+</body>
+</html>
