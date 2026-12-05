@@ -11,14 +11,14 @@
    Todo lo editable está en :root y en los textos marcados.
    ============================================================ */
 :root{
-  --em-1:#04120c;          /* fondo profundo      */
-  --em-2:#0b3a2a;          /* esmeralda media     */
-  --em-3:#1c7a52;          /* esmeralda viva      */
-  --em-4:#3ddb9a;          /* rim light           */
-  --gold-1:#7a5a25;
-  --gold-2:#e6c67f;
-  --gold-3:#fff6db;
-  --cream:#f7f1e3;
+  /* paleta real de malfufa.com */
+  --olive:#72963F;         /* verde del logotipo  */
+  --olive-lt:#A7C46A;
+  --olive-dk:#2C4419;
+  --red:#A41E25;           /* puntos del logotipo */
+  --cream:#F7F1E3;
+  --sand:#E3D6B6;
+  --dark:#14140E;
 }
 
 *{ box-sizing:border-box; }
@@ -48,12 +48,12 @@ html,body{ margin:0; padding:0; background:#000; }
 
 #emGlow{
   left:50%; top:56%; width:1500px; height:1200px; margin-left:-750px; margin-top:-600px;
-  background:radial-gradient(closest-side, rgba(28,122,82,.55), rgba(11,58,42,.35) 45%, rgba(0,0,0,0) 78%);
+  background:radial-gradient(closest-side, rgba(114,150,63,.50), rgba(44,68,25,.34) 45%, rgba(0,0,0,0) 78%);
   filter:blur(40px); opacity:0;
 }
 #goldGlow{
   left:52%; top:42%; width:1200px; height:900px; margin-left:-600px; margin-top:-450px;
-  background:radial-gradient(closest-side, rgba(230,198,127,.30), rgba(160,120,50,.10) 50%, rgba(0,0,0,0) 78%);
+  background:radial-gradient(closest-side, rgba(247,241,227,.24), rgba(167,196,106,.12) 50%, rgba(0,0,0,0) 78%);
   filter:blur(60px); opacity:0;
 }
 #bgVignette{
@@ -77,7 +77,7 @@ html,body{ margin:0; padding:0; background:#000; }
 .lightRim{
   position:absolute; left:50%; top:53%; width:1000px; height:360px;
   margin-left:-500px; margin-top:-180px;
-  background:radial-gradient(closest-side, rgba(61,219,154,.50), rgba(20,120,85,.28) 52%, rgba(0,0,0,0) 80%);
+  background:radial-gradient(closest-side, rgba(167,196,106,.48), rgba(72,98,40,.26) 52%, rgba(0,0,0,0) 80%);
   filter:blur(44px);
 }
 .rim2{ transform:rotate(-8deg); }
@@ -95,7 +95,7 @@ html,body{ margin:0; padding:0; background:#000; }
 }
 .floorGlow{
   position:absolute; left:50%; bottom:16%; width:760px; height:120px; margin-left:-380px;
-  background:radial-gradient(closest-side, rgba(61,219,154,.26), rgba(0,0,0,0) 72%);
+  background:radial-gradient(closest-side, rgba(114,150,63,.26), rgba(0,0,0,0) 72%);
   filter:blur(26px);
 }
 
@@ -111,7 +111,7 @@ html,body{ margin:0; padding:0; background:#000; }
       rgba(255,255,255,.34) 32%, rgba(255,255,255,.10) 47%, rgba(0,0,0,.32) 67%,
       rgba(0,0,0,.80) 88%, rgba(0,0,0,.96) 100%),
     radial-gradient(140% 120% at 34% 24%,
-      #328f58 0%, #1d6743 38%, #0d3524 72%, #051a11 100%);
+      #6a9b3a 0%, #3f6b23 38%, #1d3312 72%, #0a1507 100%);
   box-shadow:
     inset 0 1px 2px rgba(255,255,255,.22),
     inset 0 -18px 40px rgba(0,0,0,.75),
@@ -142,7 +142,7 @@ html,body{ margin:0; padding:0; background:#000; }
   background:
     radial-gradient(closest-side, rgba(0,0,0,.86), rgba(0,0,0,.22) 72%, rgba(0,0,0,0) 100%),
     repeating-radial-gradient(circle at 50% 50%,
-      #2a6f47 0 2px, #10331f 2px 4px, #1c5233 4px 6px);
+      #3f6b23 0 2px, #16260c 2px 4px, #2b4a18 4px 6px);
   box-shadow:inset 0 0 14px rgba(0,0,0,.85);
 }
 .c-l{ left:-16px; }
@@ -193,8 +193,8 @@ html,body{ margin:0; padding:0; background:#000; }
 .riceGlow{
   position:absolute; inset:0; opacity:0;
   background:
-    radial-gradient(ellipse at 58% 18%, rgba(255,214,140,.55), rgba(255,190,110,0) 62%),
-    radial-gradient(ellipse at 20% 70%, rgba(120,255,196,.18), rgba(0,0,0,0) 60%);
+    radial-gradient(ellipse at 58% 18%, rgba(255,236,196,.55), rgba(255,214,150,0) 62%),
+    radial-gradient(ellipse at 20% 70%, rgba(167,196,106,.22), rgba(0,0,0,0) 60%);
   mix-blend-mode:screen;
 }
 .steam{
@@ -212,40 +212,28 @@ html,body{ margin:0; padding:0; background:#000; }
 .emBg{
   position:absolute; inset:0;
   background:
-    radial-gradient(ellipse at 50% 46%, rgba(20,96,68,.60) 0%, rgba(8,44,32,.75) 46%, rgba(3,14,10,.96) 82%),
-    #04100b;
+    radial-gradient(ellipse at 50% 46%, rgba(62,86,34,.62) 0%, rgba(24,34,14,.82) 46%, rgba(8,10,5,.97) 84%),
+    #0A0C07;
 }
-.wordBox{ position:relative; }
-.wordmark, .wordGlow{
-  font-family:'Grotesk', sans-serif; font-weight:700; direction:ltr;
-  font-size:186px; line-height:1; white-space:nowrap;
-  letter-spacing:.14em; padding-left:.14em;
+.logoBox{ position:relative; width:820px; display:flex; align-items:center; justify-content:center; }
+.logoImg{
+  position:relative; width:100%; height:auto; display:block; opacity:0;
+  filter:drop-shadow(0 20px 70px rgba(114,150,63,.35)) drop-shadow(0 0 110px rgba(247,241,227,.10));
 }
-.wordmark{
-  background:linear-gradient(100deg,
-    #7a5a25 0%, #d8b877 18%, #e6c67f 30%, #fff6db 46%,
-    #f0d9a4 56%, #b08a44 72%, #f2dda8 88%, #8a6a2f 100%);
-  background-size:260% 100%; background-position:0% 50%;
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 10px 40px rgba(230,198,127,.18));
-}
-.wordGlow{
-  position:absolute; left:0; top:0; color:#e6c67f;
-  filter:blur(34px); opacity:.0; pointer-events:none;
-}
-.brandAr{
-  font-family:'TajawalB', sans-serif; font-weight:700;
-  font-size:54px; color:#e6c67f; letter-spacing:0; opacity:0;
-  margin-bottom:6px;
+.logoGlow{
+  position:absolute; left:50%; top:52%; width:900px; height:560px;
+  margin-left:-450px; margin-top:-280px; opacity:0;
+  background:radial-gradient(closest-side, rgba(247,241,227,.22), rgba(114,150,63,.20) 46%, rgba(0,0,0,0) 78%);
+  filter:blur(46px);
 }
 .hair{
-  height:2px; width:0; margin-top:30px;
-  background:linear-gradient(90deg, rgba(230,198,127,0), #e6c67f 18%, #fff6db 50%, #e6c67f 82%, rgba(230,198,127,0));
+  height:2px; width:0; margin-top:38px;
+  background:linear-gradient(90deg, rgba(114,150,63,0), #A7C46A 18%, #F7F1E3 50%, #A7C46A 82%, rgba(114,150,63,0));
 }
 .tagline{
-  font-family:'Grotesk', sans-serif; font-weight:700; direction:ltr;
-  font-size:22px; letter-spacing:.52em; color:rgba(230,198,127,.72);
-  margin-top:26px; opacity:0; padding-left:.52em; white-space:nowrap;
+  font-family:'TajawalM', sans-serif; font-weight:500;
+  font-size:30px; color:rgba(247,241,227,.72);
+  margin-top:26px; opacity:0; white-space:nowrap; letter-spacing:0;
 }
 .dust{ position:absolute; border-radius:50%;
   background:radial-gradient(circle, rgba(255,240,200,.95), rgba(230,198,127,0) 70%); }
@@ -254,10 +242,10 @@ html,body{ margin:0; padding:0; background:#000; }
 .slogan{
   font-family:'TajawalX', sans-serif; font-weight:800;
   font-size:172px; line-height:1.1; color:var(--cream);
-  text-shadow:0 14px 60px rgba(0,0,0,.85), 0 0 90px rgba(230,198,127,.16);
+  text-shadow:0 14px 60px rgba(0,0,0,.85), 0 0 90px rgba(167,196,106,.14);
   white-space:nowrap;
 }
-.slogan em{ font-style:normal; color:#f2dda8; }
+.slogan em{ font-style:normal; color:#A7C46A; }
 .subline{
   font-family:'TajawalM', sans-serif; font-weight:500;
   font-size:62px; color:rgba(240,234,218,.80);
@@ -267,12 +255,7 @@ html,body{ margin:0; padding:0; background:#000; }
   position:absolute; left:50%; bottom:76px; transform:translateX(-50%);
   display:flex; flex-direction:column; align-items:center; gap:16px; opacity:0;
 }
-.endWord{
-  font-family:'Grotesk', sans-serif; font-weight:700; direction:ltr;
-  font-size:40px; letter-spacing:.42em; padding-left:.42em;
-  background:linear-gradient(100deg,#a8823c,#f2dda8 45%,#fff6db 55%,#c39c52);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
+.endLogo{ width:210px; height:auto; display:block; opacity:0; }
 .endRule{
   width:190px; height:1.5px;
   background:linear-gradient(90deg, rgba(230,198,127,0), #e6c67f, rgba(230,198,127,0));
@@ -337,18 +320,17 @@ html,body{ margin:0; padding:0; background:#000; }
     <div class="ring" id="ring4"></div>
   </section>
 
-  <!-- ========== ESCENA 5 · identidad dorada ========== -->
+  <!-- ========== ESCENA 5 · identidad de marca ========== -->
   <section id="s5" class="clip" data-start="8" data-duration="2">
     <div class="emBg" id="emBg5"></div>
     <div class="dust" id="dust5" style="position:absolute;inset:0;"></div>
     <div class="center col">
-      <div class="brandAr" id="brandAr">ملفوفة</div>
-      <div class="wordBox">
-        <div class="wordGlow" id="wordGlow">MALFUFA</div>
-        <div class="wordmark" id="wordmark">MALFUFA</div>
+      <div class="logoBox" id="logoBox">
+        <div class="logoGlow" id="logoGlow"></div>
+        <img class="logoImg" id="logoImg" src="./assets/launch-logo.png" alt="ملفوفة" />
       </div>
       <div class="hair" id="hair"></div>
-      <div class="tagline" id="tag5">AUTHENTIC ARABIC CUISINE</div>
+      <div class="tagline" id="tag5">مطبخ عربي أصيل</div>
     </div>
   </section>
 
@@ -361,7 +343,7 @@ html,body{ margin:0; padding:0; background:#000; }
     </div>
     <div class="endBar" id="endBar">
       <div class="endRule" id="endRule"></div>
-      <div class="endWord" id="endWord">MALFUFA</div>
+      <img class="endLogo" id="endLogo" src="./assets/launch-logo.png" alt="ملفوفة" />
     </div>
   </section>
 
@@ -592,27 +574,21 @@ html,body{ margin:0; padding:0; background:#000; }
   tl.to('#s4', { opacity: 0, duration: 0.26, ease: 'power1.inOut' }, 7.74);
 
   /* ================= ESCENA 5 (8 → 10) ================= */
-  gsap.set('#brandAr', { opacity: 0, y: -18, filter: 'blur(8px)' });
-  gsap.set('#wordmark', { opacity: 0, y: 44, scale: 0.97, letterSpacing: '0.34em', filter: 'blur(14px)' });
-  gsap.set('#wordGlow', { opacity: 0 });
+  gsap.set('#logoImg', { opacity: 0, scale: 0.94, clipPath: 'inset(0% 0% 0% 100%)' });
+  gsap.set('#logoGlow', { opacity: 0, scale: 0.9 });
   gsap.set('#hair', { width: 0, opacity: 0 });
   gsap.set('#tag5', { opacity: 0, y: 14 });
   gsap.set('.dust', { opacity: 0 });
 
-  tl.to('#wordmark', {
-    opacity: 1, y: 0, scale: 1, letterSpacing: '0.14em', filter: 'blur(0px)',
-    duration: 0.85, ease: 'expo.out'
-  }, 8.16);
-  tl.to('#wordGlow', { opacity: 0.55, duration: 0.9, ease: 'sine.out' }, 8.5);
-  tl.to('#wordGlow', { opacity: 0.32, duration: 1.0 }, 9.3);
+  tl.to('#logoImg', {
+    opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)',
+    duration: 0.95, ease: 'expo.out'
+  }, 8.12);
+  tl.to('#logoGlow', { opacity: 0.85, scale: 1.05, duration: 0.9, ease: 'sine.out' }, 8.2);
+  tl.to('#logoGlow', { opacity: 0.45, duration: 1.1, ease: 'sine.inOut' }, 9.2);
 
-  tl.to('#brandAr', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out' }, 8.42);
-  tl.to('#hair', { width: 620, opacity: 1, duration: 0.75, ease: 'expo.out' }, 8.95);
-  tl.to('#tag5', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 9.12);
-
-  tl.fromTo('#wordmark',
-    { backgroundPosition: '0% 50%' },
-    { backgroundPosition: '100% 50%', duration: 1.7, ease: 'sine.inOut' }, 8.4);
+  tl.to('#hair', { width: 640, opacity: 1, duration: 0.75, ease: 'expo.out' }, 8.85);
+  tl.to('#tag5', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 9.02);
 
   dust.forEach(function (d, idx) {
     gsap.set(d.el, { opacity: 0, y: 30 });
@@ -640,6 +616,7 @@ html,body{ margin:0; padding:0; background:#000; }
   }, 10.78);
 
   tl.to('#endBar', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 11.3);
+  tl.to('#endLogo', { opacity: 1, duration: 0.5, ease: 'power2.out' }, 11.42);
   tl.to('#endRule', { width: 190, duration: 0.55, ease: 'expo.out' }, 11.35);
 
   /* cierre exacto en 12.000 */
