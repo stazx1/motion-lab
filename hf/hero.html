@@ -57,18 +57,18 @@ html,body{ margin:0; padding:0; background:#20180F; }
 
 /* ---------------- ضوء نافذة ---------------- */
 #sweep{
-  position:absolute; top:-30%; bottom:-30%; width:52%; left:-70%;
-  pointer-events:none; mix-blend-mode:soft-light; z-index:6;
+  position:absolute; top:-30%; bottom:-30%; width:42%; left:-60%;
+  pointer-events:none; mix-blend-mode:overlay; z-index:6;
   background:linear-gradient(102deg,
       rgba(255,235,196,0) 0%,
-      rgba(255,238,205,.85) 46%,
-      rgba(255,245,225,.55) 58%,
+      rgba(255,238,205,.38) 46%,
+      rgba(255,245,225,.22) 60%,
       rgba(255,235,196,0) 100%);
   transform:rotate(6deg);
 }
 #warm{
   position:absolute; inset:0; z-index:5; pointer-events:none;
-  background:radial-gradient(ellipse 70% 60% at 42% 40%, rgba(249,166,28,.16) 0%, rgba(164,30,37,0) 70%);
+  background:radial-gradient(ellipse 70% 60% at 42% 40%, rgba(249,166,28,.10) 0%, rgba(164,30,37,0) 70%);
   mix-blend-mode:overlay;
 }
 #vignette{
@@ -86,40 +86,41 @@ html,body{ margin:0; padding:0; background:#20180F; }
 
 /* ---------------- سكريم النص ---------------- */
 #scrim{
-  position:absolute; left:0; right:0; bottom:0; height:54%; z-index:9;
+  position:absolute; left:0; right:0; bottom:0; height:44%; z-index:9;
   pointer-events:none; opacity:0;
   background:linear-gradient(to top,
-      rgba(247,241,227,.95) 0%,
-      rgba(247,241,227,.84) 42%,
-      rgba(247,241,227,.30) 76%,
+      rgba(247,241,227,1) 0%,
+      rgba(247,241,227,.99) 26%,
+      rgba(247,241,227,.78) 56%,
+      rgba(247,241,227,.28) 82%,
       rgba(247,241,227,0) 100%);
 }
 
 /* ---------------- النص ---------------- */
 .tBlock{ position:absolute; left:0; right:0; z-index:12; text-align:center; }
-#tWrap{ bottom:150px; }
+#tWrap{ bottom:78px; }
 .l1{
-  font-family:'TajawalX',sans-serif; font-weight:800; font-size:132px; line-height:1.18;
+  font-family:'TajawalX',sans-serif; font-weight:800; font-size:98px; line-height:1.16;
   color:var(--olive); white-space:nowrap;
 }
 .l1 em{ font-style:normal; color:var(--red); }
 .l2{
-  font-family:'TajawalB',sans-serif; font-weight:700; font-size:74px; line-height:1.2;
-  color:#3A3428; margin-top:18px; white-space:nowrap;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:58px; line-height:1.2;
+  color:#3A3428; margin-top:14px; white-space:nowrap;
 }
 .l2 b{ font-weight:700; color:var(--red); }
 .swoosh{
-  height:16px; width:0; margin:30px auto 0; border-radius:12px;
+  height:11px; width:0; margin:24px auto 0; border-radius:10px;
   background:linear-gradient(90deg, rgba(249,166,28,0), var(--amber) 32%, #C2632A 68%, rgba(164,30,37,0));
   opacity:.95;
 }
 
 /* ---------------- الخاتمة ---------------- */
 #glow{
-  position:absolute; left:50%; top:50%; width:1500px; height:1100px;
+  position:absolute; left:50%; top:50%; width:2000px; height:1320px;
   transform:translate(-50%,-50%) scale(.6); z-index:10; opacity:0; pointer-events:none;
   background:radial-gradient(ellipse 50% 46% at 50% 50%,
-      rgba(247,241,227,.99) 0%, rgba(247,241,227,.96) 48%, rgba(247,241,227,0) 76%);
+      rgba(247,241,227,.99) 0%, rgba(247,241,227,.95) 54%, rgba(247,241,227,.55) 74%, rgba(247,241,227,0) 86%);
 }
 #endBlock{
   position:absolute; left:0; right:0; top:0; bottom:0; z-index:13;
@@ -221,12 +222,12 @@ html,body{ margin:0; padding:0; background:#20180F; }
   /* ============================================================
      0-3s · لقطة قريبة، تقريب بطيء، بخار، ضوء نافذة
      ============================================================ */
-  gsap.set('#world', { scale: 1.40, x: 52, y: 34 });
+  gsap.set('#world', { scale: 1.24, x: 40, y: 26 });
   gsap.set('#sweep', { left: '-70%' });
   gsap.set('#warm',  { opacity: 0 });
   gsap.set('#glow',  { opacity: 0 });
 
-  tl.to('#world', { scale: 1.31, x: 34, y: 22, duration: 3.0, ease: 'power1.inOut' }, 0);
+  tl.to('#world', { scale: 1.18, x: 26, y: 16, duration: 3.0, ease: 'power1.inOut' }, 0);
   tl.to('#warm',  { opacity: 1, duration: 2.4, ease: 'sine.inOut' }, 0.2);
   tl.to('#sweep', { left: '116%', duration: 3.2, ease: 'sine.inOut' }, 0.45);
 
@@ -244,7 +245,7 @@ html,body{ margin:0; padding:0; background:#20180F; }
   /* ============================================================
      3-6s · انزلاق جانبي + تغيّر عمق الوضوح + لمعة زيت
      ============================================================ */
-  tl.to('#world', { scale: 1.23, x: -74, y: -4, duration: 3.0, ease: 'power2.inOut' }, 3.0);
+  tl.to('#world', { scale: 1.12, x: -58, y: -2, duration: 3.0, ease: 'power2.inOut' }, 3.0);
   tl.to('#stage', { '--m1': '44%', '--m2': '72%', duration: 2.6, ease: 'power2.inOut' }, 3.1);
   tl.to('#sweep', { left: '-60%', duration: 0.01 }, 5.9);
   tl.to('#sweep', { left: '104%', duration: 2.6, ease: 'sine.inOut' }, 6.0);
@@ -252,7 +253,7 @@ html,body{ margin:0; padding:0; background:#20180F; }
   /* ============================================================
      6-9s · تراجع الكاميرا + دفء + النص
      ============================================================ */
-  tl.to('#world', { scale: 1.05, x: 0, y: -42, duration: 3.0, ease: 'power2.inOut' }, 6.0);
+  tl.to('#world', { scale: 1.02, x: 0, y: -30, duration: 3.0, ease: 'power2.inOut' }, 6.0);
   tl.to('#stage', { '--m1': '68%', '--m2': '99%', duration: 2.8, ease: 'power2.inOut' }, 6.0);
   tl.to('#vignette', { opacity: 0.72, duration: 2.4, ease: 'sine.inOut' }, 6.0);
   tl.to('#scrim', { opacity: 1, duration: 1.5, ease: 'power2.out' }, 6.15);
@@ -263,7 +264,7 @@ html,body{ margin:0; padding:0; background:#20180F; }
 
   tl.to('#l1', { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out' }, 6.45);
   tl.to('#l2', { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 7.35);
-  tl.to('#swoosh', { width: 520, opacity: 0.95, duration: 0.9, ease: 'power2.out' }, 7.55);
+  tl.to('#swoosh', { width: 430, opacity: 0.95, duration: 0.9, ease: 'power2.out' }, 7.55);
   tl.to('.tBlock', { y: -18, duration: 1.6, ease: 'sine.inOut' }, 7.9);
 
   /* ============================================================
@@ -278,7 +279,7 @@ html,body{ margin:0; padding:0; background:#20180F; }
   tl.to('#sweep', { left: '-60%', duration: 0.01 }, 9.3);
   tl.to('#sweep', { left: '104%', duration: 2.2, ease: 'sine.inOut' }, 9.4);
   tl.to('#scrim', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, 9.0);
-  tl.to('#world', { scale: 1.08, x: 0, y: -34, duration: 3.0, ease: 'sine.inOut' }, 9.0);
+  tl.to('#world', { scale: 1.045, x: 0, y: -24, duration: 3.0, ease: 'sine.inOut' }, 9.0);
   tl.to('.tBlock', { opacity: 0, y: -40, duration: 0.55, ease: 'power2.in' }, 9.0);
   tl.to('#tWrap', { opacity: 0, duration: 0.4 }, 9.0);
 
