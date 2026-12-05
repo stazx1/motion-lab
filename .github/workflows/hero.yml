@@ -1,0 +1,118 @@
+name: hero
+
+# MALFUFA · ad 12s 1920x1080 60fps - la foto es la protagonista
+# pasos cortos + verificacion que bloquea la publicacion
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "draft | looks | delivery"
+        default: "looks"
+      composition:
+        description: "archivo de la composicion"
+        default: "hf/hero.html"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "1 · herramientas"
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+          node --version
+
+      - name: "2 · archivos de la composicion"
+        run: |
+          ls -la hf/ hf/assets/ | head -40
+          test -f hf/assets/hero.jpg && echo "hero.jpg OK" || echo "FALTA hero.jpg"
+          test -f hf/assets/launch-logo.png && echo "logo OK" || echo "FALTA logo"
+
+      - name: "3 · render 1920x1080 60fps"
+        run: |
+          mkdir -p renders
+          time npx --yes hyperframes@latest render \
+            -c "${{ inputs.composition }}" \
+            -o renders/hero.mp4 \
+            --fps 60 \
+            --quality "${{ inputs.quality }}"
+          ls -la renders/
+
+      - name: "4 · verificar especificaciones"
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          p = subprocess.run(["ffprobe","-v","error","-print_format","json",
+                              "-count_frames",
+                              "-show_format","-show_streams","renders/hero.mp4"],
+                             capture_output=True, text=True)
+          d = json.loads(p.stdout)
+          v = [s for s in d["streams"] if s["codec_type"] == "video"][0]
+          dur = float(d["format"]["duration"])
+          w, h = int(v["width"]), int(v["height"])
+          num, den = v["r_frame_rate"].split("/")
+          fps = float(num) / float(den)
+          frames = int(v.get("nb_read_frames") or 0)
+          print(f"duracion={dur:.3f}s  {w}x{h}  {fps:.2f}fps  frames={frames}")
+          errs = []
+          if abs(dur - 12.0) > 0.05: errs.append(f"duracion {dur:.3f} != 12.000")
+          if (w, h) != (1920, 1080): errs.append(f"resolucion {w}x{h}")
+          if abs(fps - 60.0) > 0.01: errs.append(f"fps {fps:.2f}")
+          if frames and frames != 720: errs.append(f"frames {frames} != 720")
+          if errs:
+              print("FALLO:", "; ".join(errs)); sys.exit(1)
+          print("ESPECIFICACIONES OK")
+          EOF
+
+      - name: "5 · fotogramas de control (1s, 4s, 8s, 11s)"
+        run: |
+          mkdir -p renders/frames
+          for t in 1 4 8 11; do
+            ffmpeg -y -loglevel error -ss $t -i renders/hero.mp4 -frames:v 1 \
+              renders/frames/hero_${t}s.png
+          done
+          ls -la renders/frames/
+          python3 -c "
+          from PIL import Image
+          import os
+          for f in sorted(os.listdir('renders/frames')):
+              im = Image.open('renders/frames/'+f); print(f, im.size, im.mode)
+          " 2>/dev/null || echo "PIL no disponible (solo listado)"
+
+      - name: "6 · poster + webm"
+        run: |
+          ffmpeg -y -loglevel error -i renders/hero.mp4 -frames:v 1 renders/hero_poster.png
+          ffmpeg -y -loglevel error -i renders/hero.mp4 -c:v libvpx-vp9 -b:v 0 -crf 34 \
+            -an renders/hero.webm
+          ls -la renders/
+
+      - name: "7 · publicar (solo si todo paso)"
+        run: |
+          git config user.name  "motion-lab bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f renders/hero.mp4 renders/hero.webm renders/hero_poster.png renders/frames/
+          git commit -m "render: hero 12s 1080p60 [skip ci]" || echo "sin cambios"
+          git push || echo "push rechazado (otra corrida publico primero)"
+
+      - name: "8 · artefacto"
+        uses: actions/upload-artifact@v4
+        with:
+          name: malfufa-hero
+          path: |
+            renders/hero.mp4
+            renders/hero.webm
+            renders/hero_poster.png
+            renders/frames/
+          retention-days: 14
