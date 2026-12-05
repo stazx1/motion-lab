@@ -1,0 +1,196 @@
+name: build
+
+# MALFUFA · pipeline rapido: stills + render en 4 shards en paralelo + ensamblado.
+# Disparo por REST:
+#   gh api -X POST repos/stazx1/motion-lab/actions/workflows/build.yml/dispatches \
+#     -f ref=main -f 'inputs[quality]=delivery'
+#
+# 30s a 60fps = 1800 fotogramas. 4 shards de 7.5s => ~3 min en vez de ~10.
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "composicion"
+        default: "hf/film.html"
+      quality:
+        description: "draft | looks | delivery"
+        default: "delivery"
+      shards:
+        description: "numero de partes (1, 2, 3, 4, 6)"
+        default: "4"
+      times:
+        description: "fotogramas fijos de control"
+        default: "2 5 8 13 16 20 24.5 26 29"
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------- stills
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "cache npm"
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-stills-${{ hashFiles('tools/stills.mjs') }}
+
+      - name: "chrome (cacheado)"
+        uses: actions/cache@v4
+        id: pw
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-1
+
+      - name: "instalar"
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm i playwright@1 --no-audit --no-fund
+          [ -d ~/.cache/ms-playwright ] || npx playwright install --with-deps chromium
+
+      - name: "fotogramas"
+        run: node tools/stills.mjs "${{ inputs.composition }}" ${{ inputs.times }}
+
+      - name: "hoja de contacto"
+        run: |
+          ffmpeg -y -loglevel error -pattern_type glob -i 'preview/still_*.png' \
+            -filter_complex "scale=640:-1,tile=3x3:padding=6:color=0x111111" \
+            -frames:v 1 preview/sheet.png || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: malfufa-stills
+          path: preview/
+          retention-days: 14
+
+  # ---------------------------------------------------------------- shards
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "ffmpeg"
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null
+
+      - name: "caches"
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/hyperframes
+          key: hf-${{ hashFiles('hf/**', 'package.json') }}
+
+      - name: "render shard ${{ matrix.i }}"
+        run: |
+          S=$(python3 -c "
+          i=${{ matrix.i }}; n=${{ inputs.shards }}; d=30.0/n
+          print('%.4f %.4f' % (i*d, (i+1)*d))")
+          set -- $S
+          echo "shard ${{ matrix.i }}: $1 -> $2"
+          mkdir -p renders
+          npx --yes hyperframes@latest render \
+            -c "${{ inputs.composition }}" \
+            -o renders/shard_${{ matrix.i }}.mp4 \
+            --fps 60 \
+            --quality "${{ inputs.quality }}" \
+            --start "$1" --end "$2"
+          ls -la renders/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.i }}
+          path: renders/shard_${{ matrix.i }}.mp4
+          retention-days: 3
+
+  # ---------------------------------------------------------------- ensamblar
+  assemble:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "ffmpeg"
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+
+      - name: "concatenar shards"
+        run: |
+          n=${{ inputs.shards }}
+          : > list.txt
+          for i in $(seq 0 $((n-1))); do echo "file '$PWD/parts/shard-$i/shard_$i.mp4'" >> list.txt; done
+          cat list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy renders/film.mp4
+          mkdir -p renders
+          ls -la renders/
+
+      - name: "verificar 30.000s / 1920x1080 / 60fps / 1800 frames"
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          p = subprocess.run(["ffprobe","-v","error","-print_format","json","-count_frames",
+                              "-show_format","-show_streams","renders/film.mp4"],
+                             capture_output=True, text=True)
+          d = json.loads(p.stdout)
+          v = [s for s in d["streams"] if s["codec_type"] == "video"][0]
+          dur = float(d["format"]["duration"]); w, h = int(v["width"]), int(v["height"])
+          n, den = v["r_frame_rate"].split("/"); fps = float(n)/float(den)
+          frames = int(v.get("nb_read_frames") or 0)
+          print(f"duracion={dur:.3f}s  {w}x{h}  {fps:.2f}fps  frames={frames}")
+          errs = []
+          if abs(dur - 30.0) > 0.06: errs.append(f"duracion {dur:.3f} != 30.000")
+          if (w,h) != (1920,1080): errs.append(f"resolucion {w}x{h}")
+          if abs(fps - 60.0) > 0.01: errs.append(f"fps {fps:.2f}")
+          if frames and frames != 1800: errs.append(f"frames {frames} != 1800")
+          if errs: print("FALLO:", "; ".join(errs)); sys.exit(1)
+          print("ESPECIFICACIONES OK")
+          EOF
+
+      - name: "audio (score + voz si existen)"
+        run: |
+          if [ -f audio/mix.wav ]; then
+            ffmpeg -y -loglevel error -i renders/film.mp4 -i audio/mix.wav \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 \
+              -movflags +faststart -shortest renders/film_audio.mp4
+            echo "audio: mix.wav"
+          elif [ -f audio/score.m4a ]; then
+            ffmpeg -y -loglevel error -i renders/film.mp4 -i audio/score.m4a \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 \
+              -movflags +faststart -shortest renders/film_audio.mp4
+            echo "audio: score.m4a (sin voz)"
+          else
+            echo "sin audio"
+          fi
+          ls -la renders/
+
+      - name: "fotogramas de control"
+        run: |
+          mkdir -p renders/frames
+          for t in 2 8 13 20 27; do
+            ffmpeg -y -loglevel error -ss $t -i renders/film.mp4 -frames:v 1 renders/frames/film_${t}s.png
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: malfufa-film
+          path: renders/
+          retention-days: 14
