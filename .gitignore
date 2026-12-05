@@ -1,9 +1,4 @@
+node_modules/
+frames/
 out/
-.cache/
-*.mp4
-*.webm
-*.gif
-sheet*.png
-t.png
-t.ass
-__pycache__/
+renders/
