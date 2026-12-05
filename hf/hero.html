@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920,height=1080" />
+<title>MALFUFA — طعم البيت يرجع · 12s</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+/* ============================================================
+   MALFUFA · إعلان تشويقي 12s · 1920×1080 · 60fps
+   الصورة هي البطل: حركة كاميرا + ضوء + بخار على صورة واحدة.
+   cream #F7F1E3 · sand #E3D6B6 · olive #72923A
+   amber #F9A61C · red #A41E25
+   ============================================================ */
+:root{
+  --cream:#F7F1E3; --sand:#E3D6B6;
+  --olive:#72923A; --olive-dk:#4F6A24;
+  --amber:#F9A61C; --red:#A41E25; --ink:#1F1F1F;
+  --m1:30%; --m2:60%;   /* radio de foco (DOF) */
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#20180F; }
+
+@font-face{ font-family:'TajawalX'; src:url('./fonts/Tajawal-ExtraBold.ttf'); font-weight:800; font-display:block; }
+@font-face{ font-family:'TajawalB'; src:url('./fonts/Tajawal-Bold.ttf');      font-weight:700; font-display:block; }
+@font-face{ font-family:'TajawalM'; src:url('./fonts/Tajawal-Medium.ttf');    font-weight:500; font-display:block; }
+
+#stage{
+  position:relative; width:1920px; height:1080px; overflow:hidden;
+  background:#2A2118; isolation:isolate;
+  font-family:'TajawalM', sans-serif; color:var(--ink);
+}
+
+/* ---------------- الصورة: كاميرا ---------------- */
+#cam{
+  position:absolute; inset:0; overflow:hidden;
+  perspective:2400px; perspective-origin:50% 50%;
+}
+#world{
+  position:absolute; inset:-8%; transform-style:preserve-3d;
+  will-change:transform;
+}
+#photoBg, #photoFg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:block;
+}
+#photoBg{
+  filter:blur(18px) saturate(1.06) brightness(0.94);
+  transform:scale(1.10);
+}
+#photoFg{
+  filter:saturate(1.04) contrast(1.02);
+  -webkit-mask-image:radial-gradient(circle at 50% 48%, #000 0 var(--m1), transparent var(--m2));
+  mask-image:radial-gradient(circle at 50% 48%, #000 0 var(--m1), transparent var(--m2));
+  will-change:mask-image;
+}
+
+/* ---------------- ضوء نافذة ---------------- */
+#sweep{
+  position:absolute; top:-30%; bottom:-30%; width:52%; left:-70%;
+  pointer-events:none; mix-blend-mode:soft-light; z-index:6;
+  background:linear-gradient(102deg,
+      rgba(255,235,196,0) 0%,
+      rgba(255,238,205,.85) 46%,
+      rgba(255,245,225,.55) 58%,
+      rgba(255,235,196,0) 100%);
+  transform:rotate(6deg);
+}
+#warm{
+  position:absolute; inset:0; z-index:5; pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 42% 40%, rgba(249,166,28,.16) 0%, rgba(164,30,37,0) 70%);
+  mix-blend-mode:overlay;
+}
+#vignette{
+  position:absolute; inset:0; z-index:7; pointer-events:none;
+  background:radial-gradient(ellipse 78% 72% at 50% 46%, rgba(0,0,0,0) 46%, rgba(35,22,10,.42) 100%);
+}
+
+/* ---------------- بخار ---------------- */
+#steam{ position:absolute; inset:0; z-index:8; pointer-events:none; }
+.puff{
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,250,240,.85) 0%, rgba(255,250,240,.28) 42%, rgba(255,250,240,0) 72%);
+  filter:blur(18px); opacity:0;
+}
+
+/* ---------------- سكريم النص ---------------- */
+#scrim{
+  position:absolute; left:0; right:0; bottom:0; height:54%; z-index:9;
+  pointer-events:none; opacity:0;
+  background:linear-gradient(to top,
+      rgba(247,241,227,.95) 0%,
+      rgba(247,241,227,.84) 42%,
+      rgba(247,241,227,.30) 76%,
+      rgba(247,241,227,0) 100%);
+}
+
+/* ---------------- النص ---------------- */
+.tBlock{ position:absolute; left:0; right:0; z-index:12; text-align:center; }
+#tWrap{ bottom:150px; }
+.l1{
+  font-family:'TajawalX',sans-serif; font-weight:800; font-size:132px; line-height:1.18;
+  color:var(--olive); white-space:nowrap;
+}
+.l1 em{ font-style:normal; color:var(--red); }
+.l2{
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:74px; line-height:1.2;
+  color:#3A3428; margin-top:18px; white-space:nowrap;
+}
+.l2 b{ font-weight:700; color:var(--red); }
+.swoosh{
+  height:16px; width:0; margin:30px auto 0; border-radius:12px;
+  background:linear-gradient(90deg, rgba(249,166,28,0), var(--amber) 32%, #C2632A 68%, rgba(164,30,37,0));
+  opacity:.95;
+}
+
+/* ---------------- الخاتمة ---------------- */
+#glow{
+  position:absolute; left:50%; top:50%; width:1500px; height:1100px;
+  transform:translate(-50%,-50%) scale(.6); z-index:10; opacity:0; pointer-events:none;
+  background:radial-gradient(ellipse 50% 46% at 50% 50%,
+      rgba(247,241,227,.99) 0%, rgba(247,241,227,.96) 48%, rgba(247,241,227,0) 76%);
+}
+#endBlock{
+  position:absolute; left:0; right:0; top:0; bottom:0; z-index:13;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:0;
+}
+#logoEnd{ width:560px; height:auto; display:block; opacity:0; }
+#cta{
+  margin-top:56px; display:inline-flex; align-items:center; gap:20px;
+  background:linear-gradient(170deg,#B12A31,#A41E25 58%,#8C171D);
+  color:#FFF6EA; border-radius:70px; padding:26px 62px 30px;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:48px;
+  box-shadow:0 26px 50px rgba(120,20,26,.42), inset 0 3px 0 rgba(255,255,255,.22);
+  opacity:0; transform:translateY(30px) scale(.96);
+}
+#cta svg{ width:44px; height:44px; flex:none; }
+#url{
+  margin-top:44px; display:flex; align-items:center; gap:26px; opacity:0;
+  font-family:'TajawalB',sans-serif; font-weight:700; font-size:46px; color:var(--red);
+  direction:ltr; letter-spacing:1px;
+}
+#url i{ display:block; width:180px; height:2px; background:rgba(164,30,37,.45); }
+#leafMark{ width:74px; height:auto; margin-top:34px; opacity:0; }
+
+/* ---------------- حبيبات ---------------- */
+#grain{
+  position:absolute; inset:0; width:100%; height:100%; z-index:20;
+  opacity:.09; mix-blend-mode:overlay; pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<div id="stage"
+     data-composition-id="hero"
+     data-start="0"
+     data-duration="12"
+     data-width="1920" data-height="1080"
+     data-fps="60"
+     data-motion-blur="on">
+
+  <div id="cam">
+    <div id="world">
+      <img id="photoBg" src="./assets/hero.jpg" alt="" />
+      <img id="photoFg" src="./assets/hero.jpg" alt="" />
+    </div>
+    <div id="sweep"></div>
+    <div id="warm"></div>
+    <div id="vignette"></div>
+  </div>
+
+  <div id="steam">
+    <div class="puff" id="pf1" style="left:38%;top:34%;width:300px;height:380px;"></div>
+    <div class="puff" id="pf2" style="left:50%;top:30%;width:260px;height:340px;"></div>
+    <div class="puff" id="pf3" style="left:60%;top:38%;width:340px;height:300px;"></div>
+  </div>
+
+  <div id="scrim"></div>
+
+  <!-- ===== 6-9s : النص ===== -->
+  <div class="tBlock" id="tWrap">
+    <div class="l1" id="l1">طعم البيت... <em>يرجع</em></div>
+    <div class="l2" id="l2">قريباً…<b> ترقبونا</b></div>
+    <div class="swoosh" id="swoosh"></div>
+  </div>
+
+  <!-- ===== 9-12s : الشعار والزر ===== -->
+  <div id="glow"></div>
+  <div id="endBlock">
+    <img id="logoEnd" src="./assets/launch-logo.png" alt="ملفوفة" />
+    <div id="cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFF6EA" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/>
+        <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+      </svg>
+      <span>أبلغني عند الإفتتاح</span>
+    </div>
+    <div id="url"><i></i><span>malfufa.com</span><i></i></div>
+    <img id="leafMark" src="./assets/malfufa-icon.png" alt="" />
+  </div>
+
+  <svg id="grain" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <filter id="gF">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gF)"/>
+  </svg>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var tl = gsap.timeline({ paused: true });
+  gsap.defaults({ ease: 'power2.out' });
+
+  /* ============================================================
+     0-3s · لقطة قريبة، تقريب بطيء، بخار، ضوء نافذة
+     ============================================================ */
+  gsap.set('#world', { scale: 1.40, x: 52, y: 34 });
+  gsap.set('#sweep', { left: '-70%' });
+  gsap.set('#warm',  { opacity: 0 });
+  gsap.set('#glow',  { opacity: 0 });
+
+  tl.to('#world', { scale: 1.31, x: 34, y: 22, duration: 3.0, ease: 'power1.inOut' }, 0);
+  tl.to('#warm',  { opacity: 1, duration: 2.4, ease: 'sine.inOut' }, 0.2);
+  tl.to('#sweep', { left: '116%', duration: 3.2, ease: 'sine.inOut' }, 0.45);
+
+  /* بخار: ثلاث نفثات خفيفة */
+  ['#pf1', '#pf2', '#pf3'].forEach(function (sel, i) {
+    gsap.set(sel, { opacity: 0, y: 40, scale: 0.9 });
+    tl.to(sel, { opacity: 0.22, duration: 0.9, ease: 'sine.out' }, 0.6 + i * 0.5);
+    tl.to(sel, { y: -210, scale: 1.5, duration: 3.4, ease: 'sine.inOut' }, 0.6 + i * 0.5);
+    tl.to(sel, { opacity: 0, duration: 1.4, ease: 'sine.in' }, 2.4 + i * 0.5);
+    tl.to(sel, { opacity: 0.14, duration: 0.9, ease: 'sine.out' }, 5.2 + i * 0.5);
+    tl.to(sel, { y: -330, scale: 1.6, duration: 3.2, ease: 'sine.inOut' }, 5.2 + i * 0.5);
+    tl.to(sel, { opacity: 0, duration: 1.6, ease: 'sine.in' }, 7.2 + i * 0.5);
+  });
+
+  /* ============================================================
+     3-6s · انزلاق جانبي + تغيّر عمق الوضوح + لمعة زيت
+     ============================================================ */
+  tl.to('#world', { scale: 1.23, x: -74, y: -4, duration: 3.0, ease: 'power2.inOut' }, 3.0);
+  tl.to('#stage', { '--m1': '44%', '--m2': '72%', duration: 2.6, ease: 'power2.inOut' }, 3.1);
+  tl.to('#sweep', { left: '-60%', duration: 0.01 }, 5.9);
+  tl.to('#sweep', { left: '104%', duration: 2.6, ease: 'sine.inOut' }, 6.0);
+
+  /* ============================================================
+     6-9s · تراجع الكاميرا + دفء + النص
+     ============================================================ */
+  tl.to('#world', { scale: 1.05, x: 0, y: -42, duration: 3.0, ease: 'power2.inOut' }, 6.0);
+  tl.to('#stage', { '--m1': '68%', '--m2': '99%', duration: 2.8, ease: 'power2.inOut' }, 6.0);
+  tl.to('#vignette', { opacity: 0.72, duration: 2.4, ease: 'sine.inOut' }, 6.0);
+  tl.to('#scrim', { opacity: 1, duration: 1.5, ease: 'power2.out' }, 6.15);
+
+  gsap.set('#l1', { opacity: 0, y: 66 });
+  gsap.set('#l2', { opacity: 0, y: 44 });
+  gsap.set('#swoosh', { width: 0, opacity: 0 });
+
+  tl.to('#l1', { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out' }, 6.45);
+  tl.to('#l2', { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 7.35);
+  tl.to('#swoosh', { width: 520, opacity: 0.95, duration: 0.9, ease: 'power2.out' }, 7.55);
+  tl.to('.tBlock', { y: -18, duration: 1.6, ease: 'sine.inOut' }, 7.9);
+
+  /* ============================================================
+     9-12s · الشعار + الزر + الرابط، ثبات نظيف
+     ============================================================ */
+  gsap.set('#logoEnd', { opacity: 0, y: 46, scale: 0.94 });
+  gsap.set('#cta',     { opacity: 0, y: 34, scale: 0.96 });
+  gsap.set('#url',     { opacity: 0, y: 24 });
+  gsap.set('#leafMark',{ opacity: 0, y: 18, scale: 0.9 });
+
+  tl.to('#glow', { opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out' }, 8.85);
+  tl.to('#sweep', { left: '-60%', duration: 0.01 }, 9.3);
+  tl.to('#sweep', { left: '104%', duration: 2.2, ease: 'sine.inOut' }, 9.4);
+  tl.to('#scrim', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, 9.0);
+  tl.to('#world', { scale: 1.08, x: 0, y: -34, duration: 3.0, ease: 'sine.inOut' }, 9.0);
+  tl.to('.tBlock', { opacity: 0, y: -40, duration: 0.55, ease: 'power2.in' }, 9.0);
+  tl.to('#tWrap', { opacity: 0, duration: 0.4 }, 9.0);
+
+  tl.to('#logoEnd', { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'power3.out' }, 9.45);
+  tl.to('#cta',     { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out' }, 10.25);
+  tl.to('#url',     { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 10.75);
+  tl.to('#leafMark',{ opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, 11.05);
+  tl.to('#endBlock',{ y: -6, duration: 1.2, ease: 'sine.inOut' }, 11.2);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['hero'] = tl;
+})();
+</script>
+</body>
+</html>
