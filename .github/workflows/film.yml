@@ -1,0 +1,112 @@
+name: film
+
+# MALFUFA · anuncio cinematografico 30s · 1920x1080 · 60fps
+# pasos cortos, verificacion que bloquea, y mezcla de audio opcional
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "draft | looks | delivery"
+        default: "looks"
+      composition:
+        description: "archivo de la composicion"
+        default: "hf/film.html"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "1 · herramientas"
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: "2 · assets"
+        run: |
+          for f in hf/assets/p1.jpg hf/assets/p2.jpg hf/assets/p3.jpg hf/assets/p4.jpg \
+                   hf/assets/launch-logo.png hf/assets/malfufa-icon.png; do
+            test -f "$f" && echo "OK $f" || { echo "FALTA $f"; exit 1; }
+          done
+
+      - name: "3 · render 1920x1080 60fps"
+        run: |
+          mkdir -p renders
+          time npx --yes hyperframes@latest render \
+            -c "${{ inputs.composition }}" \
+            -o renders/film.mp4 \
+            --fps 60 \
+            --quality "${{ inputs.quality }}"
+          ls -la renders/
+
+      - name: "4 · verificar 30.000s / 1920x1080 / 60fps / 1800 frames"
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          p = subprocess.run(["ffprobe","-v","error","-print_format","json","-count_frames",
+                              "-show_format","-show_streams","renders/film.mp4"],
+                             capture_output=True, text=True)
+          d = json.loads(p.stdout)
+          v = [s for s in d["streams"] if s["codec_type"] == "video"][0]
+          dur = float(d["format"]["duration"]); w, h = int(v["width"]), int(v["height"])
+          n, den = v["r_frame_rate"].split("/"); fps = float(n)/float(den)
+          frames = int(v.get("nb_read_frames") or 0)
+          print(f"duracion={dur:.3f}s  {w}x{h}  {fps:.2f}fps  frames={frames}")
+          errs = []
+          if abs(dur - 30.0) > 0.05: errs.append(f"duracion {dur:.3f} != 30.000")
+          if (w,h) != (1920,1080): errs.append(f"resolucion {w}x{h}")
+          if abs(fps - 60.0) > 0.01: errs.append(f"fps {fps:.2f}")
+          if frames and frames != 1800: errs.append(f"frames {frames} != 1800")
+          if errs: print("FALLO:", "; ".join(errs)); sys.exit(1)
+          print("ESPECIFICACIONES OK")
+          EOF
+
+      - name: "5 · fotogramas de control"
+        run: |
+          mkdir -p renders/frames
+          for t in 2 8 13 20 27; do
+            ffmpeg -y -loglevel error -ss $t -i renders/film.mp4 -frames:v 1 renders/frames/film_${t}s.png
+          done
+          ls -la renders/frames/
+
+      - name: "6 · mezcla de audio (si existe audio/score.m4a)"
+        run: |
+          if [ -f audio/score.m4a ]; then
+            ffmpeg -y -loglevel error -i renders/film.mp4 -i audio/score.m4a \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest \
+              renders/film_audio.mp4
+            echo "audio mezclado"
+          else
+            echo "sin pista de audio: se entrega mudo (audio/score.m4a no existe)"
+          fi
+          ls -la renders/
+
+      - name: "7 · publicar"
+        run: |
+          git config user.name  "motion-lab bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f renders/film.mp4 renders/frames/
+          [ -f renders/film_audio.mp4 ] && git add -f renders/film_audio.mp4
+          git commit -m "render: film 30s 1080p60 [skip ci]" || echo "sin cambios"
+          git push || echo "push rechazado (otra corrida publico primero)"
+
+      - name: "8 · artefacto"
+        uses: actions/upload-artifact@v4
+        with:
+          name: malfufa-film
+          path: |
+            renders/film.mp4
+            renders/film_audio.mp4
+            renders/frames/
+          retention-days: 14
