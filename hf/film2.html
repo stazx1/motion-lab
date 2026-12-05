@@ -32,6 +32,7 @@ html,body{ margin:0; padding:0; background:#000; }
 /* ---------- planos ---------- */
 .scene{ position:absolute; inset:0; overflow:hidden; z-index:2; }
 .cam{ position:absolute; inset:-12%; will-change:transform,filter; }
+#cam5{ inset:0; }
 .pl{
   position:absolute; inset:0; width:100%; height:100%;
   object-fit:cover; object-position:50% 50%; display:block;
@@ -64,12 +65,12 @@ html,body{ margin:0; padding:0; background:#000; }
 #grade{
   position:absolute; inset:0; z-index:9; pointer-events:none;
   background:
-    linear-gradient(180deg, rgba(8,18,13,.42) 0%, rgba(8,18,13,0) 24%, rgba(8,18,13,0) 70%, rgba(8,18,13,.55) 100%),
-    radial-gradient(ellipse 76% 70% at 50% 46%, rgba(0,0,0,0) 42%, rgba(5,12,8,.66) 100%);
+    linear-gradient(180deg, rgba(8,18,13,.30) 0%, rgba(8,18,13,0) 26%, rgba(8,18,13,0) 72%, rgba(8,18,13,.44) 100%),
+    radial-gradient(ellipse 78% 72% at 50% 46%, rgba(0,0,0,0) 46%, rgba(5,12,8,.40) 100%);
 }
 #warmth{
   position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.42;
-  background:radial-gradient(ellipse 58% 54% at 42% 38%, rgba(249,170,40,.24) 0%, rgba(164,30,37,0) 74%);
+  background:radial-gradient(ellipse 60% 56% at 42% 38%, rgba(255,186,74,.30) 0%, rgba(164,30,37,0) 76%);
   mix-blend-mode:overlay;
 }
 #grain{
@@ -300,11 +301,11 @@ html,body{ margin:0; padding:0; background:#000; }
   tl.to('#cam4', { scale: 1.06, x: -34, y: 22, rotation: 0.3, duration: 5.0, ease: 'sine.inOut' }, 13.35);
 
   /* ---------- 5 · el producto ---------- */
-  gsap.set('#cam5', { scale: 1.16, y: 42, rotation: 0.35, transformPerspective: 2200, rotateY: -6 });
+  gsap.set('#cam5', { scale: 1.0, y: 10, rotation: 0.3, transformPerspective: 2600, rotateY: -5 });
   gsap.set('#im5', { filter: 'brightness(0.96) blur(6px)' });
   tl.to('#sc5', { opacity: 1, duration: 0.55, ease: 'power2.inOut' }, 18.05);
   tl.to('#im5', { filter: 'brightness(1.02) blur(0px)', duration: 0.9, ease: 'power2.out' }, 18.07);
-  tl.to('#cam5', { scale: 1.045, y: -14, rotateY: 4, rotation: -0.2, duration: 6.6, ease: 'sine.inOut' }, 18.05);
+  tl.to('#cam5', { scale: 0.972, y: -12, rotateY: 4, rotation: -0.18, duration: 6.6, ease: 'sine.inOut' }, 18.05);
 
   tl.to('#brandScrim', { opacity: 1, duration: 1.0, ease: 'power2.out' }, 19.4);
   tl.to('#brandTag', { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 19.6);
