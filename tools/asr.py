@@ -13,11 +13,11 @@ import os
 from faster_whisper import WhisperModel
 
 ESPERADO = {
-    "l1": "هناك نكهات تحمل معها حكاية",
-    "l2": "وتفاصيل تصنع فرقا",
-    "l3": "من أصالة المذاق إلى جمال التقديم",
-    "l4": "كل لقمة لها حكاية",
-    "l5": "ملفوفة لأن التفاصيل تصنع الفرق",
+    "l1": "مو كل شيء صغير يعني إن حكايته بسيطة",
+    "l2": "وراء كل لفة حكاية ذوق وصبر وتفاصيل ما تنشاف لكن تنذاق",
+    "l3": "لين تجي اللحظة اللي تخليك تنسى كل شيء حولك",
+    "l4": "هنا الطعم مو مجرد طعم هنا تبدأ حكاية ملفوفة",
+    "l5": "ملفوفة كل لفة لها حكاية",
 }
 
 
@@ -29,7 +29,8 @@ def norm(t):
 def main():
     model = WhisperModel("small", device="cpu", compute_type="int8")
     total = []
-    for p in sorted(glob.glob("audio/vo/l*.wav")):
+    vo_dir = os.environ.get("VO_DIR", "audio/vo")
+    for p in sorted(glob.glob(os.path.join(vo_dir, "l*.wav"))):
         key = os.path.basename(p)[:2]
         segs, _ = model.transcribe(p, language="ar", beam_size=5)
         text = " ".join(s.text.strip() for s in segs)
