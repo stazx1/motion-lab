@@ -92,11 +92,11 @@ save(finish(cover("media/new/b3.png", (771, 491, 1536, 1024)), "cream", 1.04), "
 yy, xx = np.mgrid[0:H, 0:W]
 r = np.sqrt(((xx - W * 0.5) / (W * 0.80)) ** 2 + ((yy - H * 0.46) / (H * 0.80)) ** 2)
 g = np.clip(1 - r, 0, 1)[..., None]
-canvas = np.array([253, 247, 233], np.float32) * (0.86 + 0.14 * g)
-canvas = canvas * np.array([1.01, 0.995, 0.965])
+canvas = np.array([255, 248, 230], np.float32) * (0.88 + 0.12 * g)
+canvas = canvas * np.array([1.02, 1.0, 0.955])
 # haz dorado suave desde la izquierda
 beam = np.clip(1 - np.abs((xx - W * 0.22) / (W * 0.42)), 0, 1) * np.clip(1 - yy / (H * 1.35), 0, 1)
-canvas = canvas + beam[..., None] * np.array([255, 196, 120], np.float32) * 0.13
+canvas = canvas + beam[..., None] * np.array([255, 198, 128], np.float32) * 0.20
 canvas = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).convert("RGB")
 
 src = Image.open("media/new/a1.jpg").convert("RGB")
