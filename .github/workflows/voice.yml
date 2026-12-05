@@ -1,0 +1,48 @@
+name: voice
+
+# MALFUFA · voz en off arabe (Chatterbox Multilingual / MMS-TTS-ara) en CPU
+# sube un artefacto "malfufa-vo" con una pista por frase + la toma completa
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: "1 · torch CPU"
+        run: |
+          python -m pip install --upgrade pip wheel setuptools
+          pip install --index-url https://download.pytorch.org/whl/cpu \
+            "torch==2.6.0" "torchaudio==2.6.0"
+
+      - name: "2 · chatterbox multilingual"
+        run: |
+          pip install chatterbox-tts || echo "chatterbox no instaló: se usará el fallback"
+
+      - name: "3 · respaldo (MMS-TTS árabe)"
+        run: pip install transformers sentencepiece scipy
+
+      - name: "4 · generar la voz"
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          python tools/vo.py
+          ls -la audio/vo/
+
+      - name: "5 · artefacto"
+        uses: actions/upload-artifact@v4
+        with:
+          name: malfufa-vo
+          path: audio/vo/*.wav
+          retention-days: 14
