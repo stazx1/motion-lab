@@ -1,0 +1,9 @@
+out/
+.cache/
+*.mp4
+*.webm
+*.gif
+sheet*.png
+t.png
+t.ass
+__pycache__/
