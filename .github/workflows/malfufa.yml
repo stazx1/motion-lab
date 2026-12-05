@@ -1,0 +1,94 @@
+name: malfufa
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "draft | looks | delivery"
+        default: "looks"
+      composition:
+        description: "archivo de la composicion"
+        default: "hf/malfufa.html"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar ffmpeg + fuentes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          ffmpeg -version | head -1
+          node --version
+
+      - name: Lint (no bloquea)
+        continue-on-error: true
+        run: npx --yes hyperframes@latest lint ./hf --verbose || true
+
+      - name: Render 1920x1080 60fps
+        run: |
+          mkdir -p renders
+          time npx --yes hyperframes@latest render \
+            -c "${{ inputs.composition }}" \
+            -o renders/malfufa.mp4 \
+            --fps 60 \
+            --quality "${{ inputs.quality }}"
+          ls -la renders/
+
+      - name: Verificar especificaciones
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames \
+            -of default=nw=1 renders/malfufa.mp4
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          p = subprocess.run(["ffprobe","-v","error","-print_format","json",
+                              "-show_format","-show_streams","renders/malfufa.mp4"],
+                             capture_output=True, text=True)
+          d = json.loads(p.stdout)
+          v = [s for s in d["streams"] if s["codec_type"] == "video"][0]
+          dur = float(d["format"]["duration"])
+          num, den = v["r_frame_rate"].split("/")
+          fps = int(num) / int(den)
+          print(f"duracion={dur:.3f}s  {v['width']}x{v['height']}  {fps}fps  {v['codec_name']}")
+          ok = abs(dur - 12.0) < 0.06 and v["width"] == 1920 and v["height"] == 1080 and abs(fps - 60) < 0.1
+          print("SPEC OK" if ok else "SPEC FALLA")
+          sys.exit(0 if ok else 1)
+          EOF
+
+      - name: Derivados (poster, webm, gif)
+        continue-on-error: true
+        run: |
+          ffmpeg -y -v error -ss 11.82 -i renders/malfufa.mp4 -frames:v 1 renders/malfufa_poster.png
+          ffmpeg -y -v error -i renders/malfufa.mp4 -c:v libvpx-vp9 -crf 34 -b:v 0 \
+            -row-mt 1 -an renders/malfufa.webm
+          ffmpeg -y -v error -i renders/malfufa.mp4 \
+            -vf "fps=14,scale=760:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=sierra2_4a" \
+            renders/malfufa.gif
+          ls -lh renders/
+
+      - name: Publicar en renders/
+        run: |
+          git config user.name "motion-bot"
+          git config user.email "motion-bot@users.noreply.github.com"
+          git add -f renders/malfufa.mp4 renders/malfufa.webm renders/malfufa.gif renders/malfufa_poster.png 2>/dev/null || true
+          git commit -m "malfufa: spot 12s 1080p60 (run #${{ github.run_number }})" || echo "sin cambios"
+          git push || echo "push omitido"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: malfufa-${{ github.run_number }}
+          path: renders/
+          retention-days: 30
+          if-no-files-found: warn
