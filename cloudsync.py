@@ -18,6 +18,9 @@ REPO = os.environ.get("GH_REPO", "motion-lab")
 
 
 def token():
+    tok = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if tok:
+        return tok.strip()
     return subprocess.run(["gh", "auth", "token"],
                           capture_output=True, text=True).stdout.strip()
 
@@ -31,11 +34,18 @@ def api(path, method="GET", body=None, tok=None):
     req.add_header("User-Agent", "motion-lab")
     if data:
         req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            return r.status, json.loads(r.read() or b"{}")
-    except urllib.error.HTTPError as e:
-        return e.code, json.loads(e.read() or b"{}")
+    last = None
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.status, json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b"{}")
+        except Exception as e:            # red movil: reintentar
+            last = e
+            import time
+            time.sleep(1.5 * (intento + 1))
+    raise SystemExit(f"red: {last}")
 
 
 def tracked_files():
