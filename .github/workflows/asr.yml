@@ -1,0 +1,27 @@
+name: asr
+
+# MALFUFA · QA automatico de la voz: transcribe audio/vo/*.wav y lo compara
+# con el guion (detecta alucinaciones del TTS sin escuchar el audio)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: "1 · whisper cpu"
+        run: pip install faster-whisper
+
+      - name: "2 · transcribir y comparar"
+        run: python tools/asr.py
