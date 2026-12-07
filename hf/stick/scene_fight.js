@@ -145,9 +145,8 @@ film.scene("fight", sc => {
     b.pose("guard", hit - 0.16, 0.18, "power2.out");
     b.emote("worried", hit - 0.14);
 
-    const hb = b.headPos();
-    const contact = { x: hb.x + 30 * b.facing, y: hb.y + 16 };
-    a.punch(contact.x, contact.y, hit, { wind: 0.13 });
+    const contact = b.landmark("chin");
+    a.punchAt(b, hit, { at: "chin", wind: 0.13 });
     const ha = a.handPos();
     sc.fx.punchTrail(ha.x - 40, ha.y + 26, contact.x, contact.y, hit - 0.05, { color: "ink" });
     sc.fx.hitSpark(contact.x, contact.y, hit, { n: 10, r: 20, len: 52 });
@@ -185,8 +184,8 @@ film.scene("fight", sc => {
     b.runTo(1245, hit2 - 0.6, { d: 0.4 });
     shB.moveTo(1245, G + 10, hit2 - 0.6, 0.4);
 
-    const chest = a.chestPos ? a.chestPos() : { x: a.x + 10, y: a.hipY - 130 };
-    b.kickFoot(chest.x + 26 * a.facing, chest.y + 6, hit2, { wind: 0.2 });
+    const chest = a.landmark("chest");
+    b.kickAt(a, hit2, { at: "chest", wind: 0.2 });
     sc.fx.hitSpark(chest.x + 10, chest.y, hit2, { n: 11, r: 22, len: 62, color: "a1" });
     sc.fx.impact(chest.x + 10, chest.y, hit2, { r: 52, color: "a1" });
     sc.fx.flash(hit2, { opacity: 0.62, d: 0.2 });
