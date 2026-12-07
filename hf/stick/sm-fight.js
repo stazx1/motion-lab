@@ -273,11 +273,12 @@
         x2: x + Math.cos(a) * (r0 + len * 0.35), y2: y + Math.sin(a) * (r0 + len * 0.35),
         stroke: sc._col(o.color || "ink"), "stroke-width": (o.w || 7) * u, "stroke-linecap": "round",
       }, g);
-      gsap.set(ln, { opacity: 0.95 });
+      gsap.set(ln, { opacity: 0 });                 // مخفي حتى لحظته
+      sc.tl.to(ln, { opacity: 0.95, duration: 0.02 }, this._T(t));
       sc.tl.to(ln, {
         attr: { x2: x + Math.cos(a) * (r0 + len), y2: y + Math.sin(a) * (r0 + len) },
         opacity: 0, duration: 0.17, ease: "power3.out",
-      }, this._T(t));
+      }, this._T(t + 0.02));
     }
     return t + 0.2;
   };
@@ -317,6 +318,14 @@
     }
     return t + d;
   };
+
+  // شخصيات هذا العمل: خط حبر واحد + لون واحد، بلا كتل مصمتة.
+  Object.assign(SM.characters, {
+    hamed:  { face: "dots" },
+    noura:  { hat: "cap", hatColor: "#B3272D", shirt: "#E8B21C", shirtW: 2.9, armW: 1.8,
+              shorts: "ink", shortW: 2.0, clothOutline: true, hair: "bob", face: "dots" },
+    shaker: { glasses: true, shirt: "#3E7C74", shirtW: 2.8, armW: 1.7, clothOutline: true, face: "dots" },
+  });
 
   SM.fight = true;
 })(typeof window !== "undefined" ? window : globalThis);
