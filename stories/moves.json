@@ -1,0 +1,25 @@
+{
+  "title": "مكتبة الحركة · تعانق ودفع وسقوط",
+  "style": "stick",
+  "fps": 24,
+  "size": [1920, 1080],
+  "size_h": 0.44,
+  "names": { "a": "حامد", "b": "نورة", "c": "شاكر" },
+  "cast": {
+    "a": { "look": "hamed",  "x": 560,  "facing": 1 },
+    "b": { "look": "noura", "x": 1150, "facing": -1 },
+    "c": { "look": "shaker", "x": 1780, "facing": -1 }
+  },
+  "beats": [
+    { "do": "line", "who": "a", "say": "وينك يا نورة؟", "pose": "guard", "expr": "neutral" },
+    { "do": "motion", "who": "a", "name": "hug", "with": "b" },
+    { "do": "line", "who": "b", "say": "جيت، خلاص هدّي.", "pose": "guard", "expr": "smile" },
+    { "do": "motion", "who": "b", "name": "push", "with": "a" },
+    { "do": "motion", "who": "a", "name": "fall" },
+    { "do": "line", "who": "c", "say": "يا ولد! بلا شغب.", "pose": "handsHips", "expr": "shout" },
+    { "do": "motion", "who": "a", "name": "getup" },
+    { "do": "motion", "who": "a", "name": "wave" },
+    { "do": "motion", "who": "c", "name": "highfive", "with": "a" },
+    { "do": "motion", "who": "b", "name": "celebrate" }
+  ]
+}
