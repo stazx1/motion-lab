@@ -321,9 +321,9 @@
 
   // شخصيات هذا العمل: خط حبر واحد + لون واحد، بلا كتل مصمتة.
   Object.assign(SM.characters, {
-    hamed:  { face: "dots" },
+    hamed:  { face: "dots", wrist: "#B3272D" },
     noura:  { hat: "cap", hatColor: "#B3272D", shirt: "#E8B21C", shirtW: 2.9, armW: 1.8,
-              shorts: "ink", shortW: 2.0, clothOutline: true, hair: "bob", face: "dots" },
+              shorts: "ink", shortW: 2.0, clothOutline: true, hair: "ponytail", face: "dots" },
     shaker: { glasses: true, shirt: "#3E7C74", shirtW: 2.8, armW: 1.7, clothOutline: true, hair: "flat", face: "dots" },
   });
 
