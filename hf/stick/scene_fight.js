@@ -117,8 +117,8 @@ film.scene("fight", sc => {
     const [t0, t1] = spoken(1);
     b.pose("taunt", t0 - 0.06, 0.22, "back.out(2)");
     b.emote("mock", t0);
-    b.walkTo(1205, t0 - 0.12, { d: 0.44 });
-    shB.moveTo(1205, G + 10, t0 - 0.12, 0.44);
+    b.walkTo(1239, t0 - 0.12, { d: 0.44 });
+    shB.moveTo(1239, G + 10, t0 - 0.12, 0.44);
     b.speak(t0, t1, "taunt", { amp: 8 });
     cap(1, t0, t1);
 
@@ -182,8 +182,8 @@ film.scene("fight", sc => {
     const hit2 = Bt.punch2 != null ? Bt.punch2 : L(4).start - 0.95;
     // نورة تدخل ثم ترفس صدره
     b.pose("runA", hit2 - 0.62, 0.12);
-    b.runTo(1195, hit2 - 0.6, { d: 0.4 });
-    shB.moveTo(1195, G + 10, hit2 - 0.6, 0.4);
+    b.runTo(1182, hit2 - 0.6, { d: 0.4 });
+    shB.moveTo(1182, G + 10, hit2 - 0.6, 0.4);
 
     const chest = a.landmark("chest");
     b.kickAt(a, hit2, { at: "chest", wind: 0.2 });
