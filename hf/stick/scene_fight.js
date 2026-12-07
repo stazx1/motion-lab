@@ -8,9 +8,9 @@
 const film = SM.film();
 
 const CAST = {
-  A: { x: 780, character: "classic", face: "dots", color: "#1F1B16" },
-  B: { x: 1260, character: "zeke" },
-  C: { x: 2060, character: "grad" },
+  A: { x: 780, character: "hamed", face: "dots", color: "#1F1B16" },
+  B: { x: 1260, character: "noura" },
+  C: { x: 2060, character: "shaker" },
 };
 
 const SIZE = 470;
