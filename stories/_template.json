@@ -1,0 +1,18 @@
+{
+  "title": "اسم المقطع",
+  "fps": 24,
+  "size": [1920, 1080],
+  "size_h": 0.44,
+  "names": { "a": "حامد", "b": "نورة" },
+  "cast": {
+    "a": { "look": "hamed",  "x": 820,  "facing": 1 },
+    "b": { "look": "noura",  "x": 1200, "facing": -1 }
+  },
+  "beats": [
+    { "do": "line", "who": "a", "say": "لا تلمسها.", "pose": "guard", "expr": "angry" },
+    { "do": "line", "who": "b", "say": "ولا وش؟", "pose": "handsHips", "expr": "smile" },
+    { "do": "hit", "by": "a", "on": "b", "kind": "punch", "at": "chin" },
+    { "do": "pose", "who": "b", "to": "recoilHit", "dur": 0.2 },
+    { "do": "line", "who": "b", "say": "أنت اللي بديت.", "pose": "guard", "expr": "angry" }
+  ]
+}
