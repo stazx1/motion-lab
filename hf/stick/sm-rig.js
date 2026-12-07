@@ -154,20 +154,20 @@
       const col = c => (c === "ink" ? ink : c);
       // back leg
       const thL = bone(fig, "thL", L.th); limb(thL); const shL = bone(thL, "shL", L.shin, L.th); limb(shL);
-      if (o.shorts) cloth(thL, col(o.shorts), S * 2.4, 0, 0.45);
+      if (o.shorts) cloth(thL, col(o.shorts), S * (o.shortW || 2.4), 0, 0.45, o.clothOutline);
       // torso + back arm + head
       const torso = bone(fig, "T", L.torso);
       const uaL = bone(torso, "uaL", L.ua, L.sh); limb(uaL); const faL = bone(uaL, "faL", L.fa, L.ua); limb(faL);
-      if (o.shirt) cloth(uaL, col(o.shirt), S * 2.2, 0, 0.42);
+      if (o.shirt) cloth(uaL, col(o.shirt), S * (o.armW || 2.2), 0, 0.42, o.clothOutline);
       this.handL = SM.div("sm-hand", faL, { left: L.fa + "px", top: "0px" });
       limb(torso);
-      if (o.shirt) cloth(torso, col(o.shirt), S * 3.4, 0.04, 0.93);
+      if (o.shirt) cloth(torso, col(o.shirt), S * (o.shirtW || 3.4), 0.04, 0.93, o.clothOutline);
       if (o.tie) { const t = SM.div("sm-tie", torso, { left: (L.torso * 0.5) + "px", top: (S * 0.9) + "px", width: (L.torso * 0.4) + "px", height: (S * 0.9) + "px", background: col(o.tie), borderRadius: S * 0.3 + "px" }); }
       const neck = bone(torso, "H", L.head * 2, L.torso + S * 0.15);
       this._buildHead(neck);
       // front leg (after torso so it overlaps the shirt hem nicely)
       const thR = bone(fig, "thR", L.th); limb(thR); const shR = bone(thR, "shR", L.shin, L.th); limb(shR);
-      if (o.shorts) cloth(thR, col(o.shorts), S * 2.4, 0, 0.45);
+      if (o.shorts) cloth(thR, col(o.shorts), S * (o.shortW || 2.4), 0, 0.45, o.clothOutline);
       if (o.dress) {
         const dw = this.H * 0.17, dh = L.th * 0.95, top = -L.torso * 0.28;
         const svg = SM.el("svg", { class: "sm-dress", width: 1, height: 1, overflow: "visible", style: "position:absolute;left:0;top:0;overflow:visible" }, fig);
@@ -175,7 +175,7 @@
       }
       // front arm (last = on top)
       const uaR = bone(torso, "uaR", L.ua, L.sh); limb(uaR); const faR = bone(uaR, "faR", L.fa, L.ua); limb(faR);
-      if (o.shirt) cloth(uaR, col(o.shirt), S * 2.2, 0, 0.42);
+      if (o.shirt) cloth(uaR, col(o.shirt), S * (o.armW || 2.2), 0, 0.42, o.clothOutline);
       this.handR = SM.div("sm-hand", faR, { left: L.fa + "px", top: "0px" });
       for (const k in this.j) gsap.set(this.j[k], { transformOrigin: "0 0" });
     }
@@ -411,7 +411,14 @@
     salute(t) { return this.pose("salute", t, 0.3, "back.out(2)"); }
     nod(t, n) { n = n || 2; let e = t; const H0 = this.p.H; for (let i = 0; i < n; i++) { e = this.pose(this.p, e, 0.14, "sine.inOut", { H: H0 + 22 }); e = this.pose(this.p, e, 0.14, "sine.inOut", { H: H0 }); } return e; }
     lookAt(tx, ty, t, d) { const hp = this.headPos(), l = this._toLocal(tx, ty), hl = this._toLocal(hp.x, hp.y); const a = Math.atan2(l.y - hl.y, l.x - hl.x) / R; return this.pose(this.p, t, d || 0.3, "sine.inOut", { H: SM.clamp(a, -150, -40) }); }
-    talk(t0, t1) { let t = t0, i = 0; while (t < t1 - 0.3) { t = this.pose(i++ % 2 ? "explainA" : "explainB", t, 0.38); t += 0.12; } return this.pose("stand", t, 0.3); }
+    // base: الوضعية التي يعود إليها بعد الكلام (default stand).
+    // مع base غير stand تبقى الوضعية ثابتة والحركة تأتي من emote + الكاميرا.
+    talk(t0, t1, base) {
+      base = base || "stand"; let t = t0, i = 0;
+      if (base !== "stand") return this.pose(base, t, 0.3);
+      while (t < t1 - 0.3) { t = this.pose(i++ % 2 ? "explainA" : "explainB", t, 0.38); t += 0.12; }
+      return this.pose("stand", t, 0.3);
+    }
     dance(t0, t1) { let t = t0, i = 0; while (t < t1 - 0.25) { this.pose(i % 2 ? "danceA" : "danceB", t, 0.24, "back.out(1.4)"); this._root({ y: this.hipY - (i % 2 ? 0 : 14) }, t, 0.24, "sine.inOut"); t += 0.3; i++; } this._root({ y: this.hipY }, t, 0.2); return this.pose("stand", t, 0.3); }
     typing(t0, t1) { let t = t0, i = 0; while (t < t1 - 0.12) { this.pose("typing", t, 0.12, "sine.inOut", { faR: i % 2 ? 6 : -4, faL: i % 2 ? -2 : 10 }); t += 0.14; i++; } return t1; }
     push(t0, t1, dx) { this.pose("push", t0, 0.3); return Math.max(this._gait(this.x + (dx || 120) * this.facing, t0 + 0.3, { d: t1 - t0 - 0.3, end: false, face: false }, ["push", Object.assign({}, POSES.push, { thL: 120, thR: 62, shL: 118, shR: 82 }), "push", Object.assign({}, POSES.push, { thL: 120, thR: 62, shL: 118, shR: 82 })], 100, 0.4, 2), t1); }
