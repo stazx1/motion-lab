@@ -147,7 +147,7 @@
       };
       const cloth = (b, color, w, from, to, outline) => {
         const d = limb(b, color, w, from, to);
-        d.style.borderRadius = (w * 0.38) + "px";
+        d.style.borderRadius = "0 " + (w * 0.34) + "px " + (w * 0.34) + "px 0";
         if (outline || color === "#FFFFFF" || color === this.paper) d.style.boxShadow = `inset 0 0 0 ${Math.max(2, S * 0.4)}px ${ink}`;
         return d;
       };
@@ -219,7 +219,7 @@ if (o.hair === "bob") SM.el("path", { d: `M${-r * 1.05},${r * 0.3} A${r * 1.05},
       const hs = { stroke: ink, "stroke-width": S * 0.7, "stroke-linejoin": "round" };
       switch (o.hat) {
         case "beanie": SM.el("path", Object.assign({ d: `M${-r * 1.06},${-r * 0.12} A${r * 1.06},${r * 1.06} 0 0 1 ${r * 1.06},${-r * 0.12} Z`, fill: hatCol }, hs), svg); SM.el("rect", Object.assign({ x: -r * 1.12, y: -r * 0.32, width: r * 2.24, height: r * 0.32, rx: r * 0.12, fill: hatCol }, hs), svg); break;
-        case "cap": SM.el("path", Object.assign({ d: `M${-r * 1.06},${-r * 0.2} A${r * 1.1},${r * 1.06} 0 0 1 ${r * 1.06},${-r * 0.2} Z`, fill: hatCol }, hs), svg); SM.el("path", Object.assign({ d: `M${r * 0.5},${-r * 0.42} L${r * 1.18},${-r * 0.34} Q${r * 1.1},${-r * 0.14} ${r * 0.6},${-r * 0.2} Z`, fill: hatCol }, hs), svg); break;
+        case "cap": SM.el("path", Object.assign({ d: `M${-r * 1.02},${-r * 0.26} A${r * 1.06},${r * 1.02} 0 0 1 ${r * 1.02},${-r * 0.26} Z`, fill: hatCol }, hs), svg); SM.el("path", Object.assign({ d: `M${r * 0.42},${-r * 0.36} Q${r * 1.2},${-r * 0.42} ${r * 1.72},${-r * 0.2} Q${r * 1.16},${-r * 0.02} ${r * 0.44},${-r * 0.12} Z`, fill: hatCol }, hs), svg); break;
         case "hardhat": SM.el("path", Object.assign({ d: `M${-r * 0.95},${-r * 0.3} A${r * 0.98},${r * 1.0} 0 0 1 ${r * 0.95},${-r * 0.3} Z`, fill: hatCol }, hs), svg); SM.el("rect", Object.assign({ x: -r * 1.35, y: -r * 0.38, width: r * 2.7, height: r * 0.2, rx: r * 0.1, fill: hatCol }, hs), svg); break;
         case "tophat": SM.el("rect", Object.assign({ x: -r * 0.62, y: -r * 2.05, width: r * 1.24, height: r * 1.3, rx: r * 0.08, fill: ink }, hs), svg); SM.el("rect", Object.assign({ x: -r * 1.15, y: -r * 0.85, width: r * 2.3, height: r * 0.2, rx: r * 0.1, fill: ink }, hs), svg); break;
         case "crown": SM.el("path", Object.assign({ d: `M${-r * 0.75},${-r * 0.7} L${-r * 0.85},${-r * 1.55} L${-r * 0.4},${-r * 1.1} L0,${-r * 1.7} L${r * 0.4},${-r * 1.1} L${r * 0.85},${-r * 1.55} L${r * 0.75},${-r * 0.7} Z`, fill: hatCol }, hs), svg); break;
