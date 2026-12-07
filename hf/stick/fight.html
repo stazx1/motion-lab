@@ -187,7 +187,7 @@ film.scene("fight", sc => {
     const ha = a.handPos();
     sc.fx.punchTrail(ha.x - 40, ha.y + 26, contact.x, contact.y, hit - 0.05, { color: "ink" });
     sc.fx.hitSpark(contact.x, contact.y, hit, { n: 10, r: 20, len: 52 });
-    sc.fx.flash(hit, { opacity: 0.5, d: 0.16 });
+    sc.fx.flash(hit, { opacity: 0.25, d: 0.14 });
     sc.camera.shake(hit, 0.26, 13);
     b.blockHit(hit - 0.005, { dir: 1, back: 74 });
     shB.moveTo(b.x, G + 10, hit + 0.1, 0.3);
@@ -226,7 +226,7 @@ film.scene("fight", sc => {
     b.kickAt(a, hit2, { at: "chest", wind: 0.2 });
     sc.fx.hitSpark(chest.x + 10, chest.y, hit2, { n: 11, r: 22, len: 62, color: "a1" });
     sc.fx.impact(chest.x + 10, chest.y, hit2, { r: 52, color: "a1" });
-    sc.fx.flash(hit2, { opacity: 0.62, d: 0.2 });
+    sc.fx.flash(hit2, { opacity: 0.3, d: 0.18 });
     sc.camera.shake(hit2, 0.34, 20);
 
     a.hurt(hit2 + 0.04, -1, { back: 120 });
