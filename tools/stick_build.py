@@ -79,7 +79,7 @@ THEME = {
 }
 
 
-def build(audio_dir, scene_path, out_path, comp="stick", title="MALFUFA · مشهد شخصيات"):
+def build(audio_dir, scene_path, out_path, comp="stick", title="MALFUFA · مشهد شخصيات", sid="fight"):
     meta = json.load(open(os.path.join(audio_dir, "timing.json"), encoding="utf-8"))
     lines = meta["lines"]
 
@@ -87,14 +87,14 @@ def build(audio_dir, scene_path, out_path, comp="stick", title="MALFUFA · مش�
     total = round(last + 0.7, 3)
 
     W, H = 1920, 1080
-    sections = ('    <section id="fight" class="clip" data-start="0" data-duration="%s" '
-                'data-track-index="1" data-label="fight"></section>' % total)
+    sections = ('    <section id="%s" class="clip" data-start="0" data-duration="%s" '
+                'data-track-index="1" data-label="%s"></section>' % (sid, total, sid))
 
     film = {
         "title": title,
         "format": "16:9",
         "theme": THEME,
-        "clips": [{"id": "fight", "label": "fight", "vo": "", "voStart": 0, "voDuration": 0}],
+        "clips": [{"id": sid, "label": sid, "vo": "", "voStart": 0, "voDuration": 0}],
     }
 
     timing = [{"start": ln["start"], "dur": ln["dur"]} for ln in lines]
@@ -141,4 +141,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) < 3:
         sys.exit(__doc__)
-    build(a[0], a[1], a[2])
+    build(*a[:3], sid=(a[3] if len(a) > 3 else "fight"))
