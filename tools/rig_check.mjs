@@ -24,6 +24,7 @@ const dur = await page.evaluate(() => +document.querySelector("[data-composition
 const W = await page.evaluate(() => +document.querySelector("[data-composition-id]").getAttribute("data-width") || 1920);
 
 const errors = [];
+let figs = 0;
 const warnings = [];
 
 for (let t = 0; t <= dur + 1e-6; t += step) {
@@ -38,6 +39,7 @@ for (let t = 0; t <= dur + 1e-6; t += step) {
     [key, +t.toFixed(3)],
   );
 
+  figs = Math.max(figs, rows.length);
   for (const r of rows) {
     const flat = [];
     for (const v of [r.x, r.hipY, r.g, r.facing, ...r.head, ...r.chin, ...r.chest, ...r.footL, ...r.footR]) flat.push(v);
@@ -65,7 +67,7 @@ const worst = warnings
   .map((w) => `t=${w.t.toFixed(2)} شخصية ${w.i} قدم ${w.side}: ${w.off > 0 ? "تحت الأرض" : "تطفو"} ${Math.abs(w.off)}px`);
 
 console.log(`\nفحص ${path.basename(file)} · مدة ${dur}s · خطوة ${step}s · ${Math.round(dur / step) + 1} عيّنة`);
-console.log(`  أخطاء: ${errors.length}   تحذيرات قدم: ${warnings.length}`);
+console.log(`  شخصيات: ${figs}   أخطاء: ${errors.length}   تحذيرات قدم: ${warnings.length}`);
 
 if (worst.length) {
   console.log("  أسوأ لحظات القدم:");
@@ -76,5 +78,7 @@ if (errors.length) {
   errors.slice(0, 12).forEach((e) => console.log("    -", e));
 }
 
+if (!figs) { console.log('  خطأ: لا توجد شخصيات مسجّلة — الفحص لم يقس شيئًا'); }
+
 await browser.close();
-process.exit(errors.length ? 1 : 0);
+process.exit(errors.length || !figs ? 1 : 0);
