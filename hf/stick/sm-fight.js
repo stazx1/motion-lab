@@ -178,6 +178,38 @@
     return target;
   };
 
+  // موضع القدم في العالم من الوضع الحالي (للفحص الآلي: هل القدم تطفو؟)
+  P.footPos = function (side, pose) {
+    const p = this._pose(pose || this.p);
+    const th = (side === "L" ? p.thL : p.thR) * R, sh = (side === "L" ? p.shL : p.shR) * R;
+    return this._toWorld(
+      this.L.th * Math.cos(th) + this.L.shin * Math.cos(sh),
+      this.L.th * Math.sin(th) + this.L.shin * Math.sin(sh),
+    );
+  };
+
+  // لوحة قياس: كل ما يحتاجه الفحص الآلي، أرقام فقط
+  P.probe = function () {
+    const out = { x: this.x, hipY: this.hipY, g: this.g, facing: this.facing };
+    for (const k of ["head", "chin", "chest", "hip", "neck"]) {
+      const q = this.landmark(k);
+      out[k] = [q.x, q.y];
+    }
+    for (const side of ["L", "R"]) {
+      const q = this.footPos(side);
+      out["foot" + side] = [q.x, q.y];
+    }
+    return out;
+  };
+
+  // سجل الشخصيات، عشان الفحص يقدر يوصل لها
+  const _fig = SM.Scene.prototype.figure;
+  SM.Scene.prototype.figure = function (o) {
+    const f = _fig.call(this, o);
+    (SM.cast = SM.cast || []).push(f);
+    return f;
+  };
+
   // لكمة على عضو مسمّى
   P.punchAt = function (target, t, o) {
     o = o || {};
