@@ -1,0 +1,26 @@
+{
+  "title": "اختبار المحرك · حوار وقتال",
+  "fps": 30,
+  "size": [1920, 1080],
+  "size_h": 0.44,
+  "names": { "amed": "حامد", "noura": "نورة", "shaker": "شاكر" },
+  "cast": {
+    "amed":  { "look": "hamed",  "x": 820,  "facing": 1 },
+    "noura": { "look": "noura",  "x": 1200, "facing": -1 },
+    "shaker": { "look": "shaker", "x": 1700, "facing": -1 }
+  },
+  "beats": [
+    { "do": "line", "who": "amed",  "say": "لا تلمسها.", "pose": "guard", "expr": "angry" },
+    { "do": "line", "who": "noura", "say": "ولا وش؟", "pose": "guard", "expr": "smile" },
+    { "do": "pose", "who": "noura", "to": "handsHips", "dur": 0.3 },
+    { "do": "line", "who": "amed",  "say": "قلت لك اتركها.", "pose": "guard", "expr": "angry" },
+    { "do": "hit",  "by": "amed",  "on": "noura", "kind": "punch", "at": "chin", "wind": 0.14 },
+    { "do": "pose", "who": "noura", "to": "recoilHit", "dur": 0.2 },
+    { "do": "line", "who": "noura", "say": "أنت اللي بديت.", "pose": "guard", "expr": "angry" },
+    { "do": "enter", "who": "shaker", "from": 2000, "to": 1480, "dur": 0.55 },
+    { "do": "line", "who": "shaker", "say": "يا ولد، هدّوا.", "pose": "blockHi", "expr": "shout" },
+    { "do": "hit",  "by": "noura", "on": "amed", "kind": "kick", "at": "chest", "wind": 0.2 },
+    { "do": "pose", "who": "amed", "to": "recoilHit", "dur": 0.22 },
+    { "do": "line", "who": "amed", "say": "ما كان لازم توصل لهنا.", "pose": "sad", "expr": "sad" }
+  ]
+}
