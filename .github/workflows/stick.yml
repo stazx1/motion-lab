@@ -123,7 +123,7 @@ jobs:
       - name: "إطارات للمراجعة"
         run: |
           mkdir -p renders/frames
-          for t in 0.5 1.5 2.7 3.2 5.3 7.2 8.8; do
+          for t in ${{ inputs.times }}; do
             ffmpeg -y -loglevel error -ss $t -i renders/stick_final.mp4 -frames:v 1 "renders/frames/f_${t}.png"
           done
           ls renders/frames/
