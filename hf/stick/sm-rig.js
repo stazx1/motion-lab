@@ -195,7 +195,8 @@
         SM.el("circle", { cx: 0, cy: 0, r: r - S / 2, fill: o.head === "filled" ? ink : paper, stroke: ink, "stroke-width": S }, svg);
       }
       if (o.hair === "spiky") SM.el("path", { d: `M${-r * 0.9},${-r * 0.45} l${r * 0.15},${-r * 0.75} l${r * 0.3},${r * 0.4} l${r * 0.25},${-r * 0.65} l${r * 0.28},${r * 0.55} l${r * 0.3},${-r * 0.55} l${r * 0.2},${r * 0.75}`, fill: "none", stroke: ink, "stroke-width": S * 0.8, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-      if (o.hair === "bob") SM.el("path", { d: `M${-r * 1.05},${r * 0.3} A${r * 1.05},${r * 1.05} 0 1 1 ${r * 0.7},${-r * 0.75} Q${0},${-r * 0.55} ${-r * 0.45},${r * 0.35} Z`, fill: ink }, svg);
+            if (o.hair === "flat") SM.el("path", { d: `M${-r * 0.98},${-r * 0.12} Q${-r * 0.92},${-r * 1.18} 0,${-r * 1.14} Q${r * 0.92},${-r * 1.1} ${r * 0.96},${-r * 0.08} Q${r * 0.5},${-r * 0.5} ${r * 0.1},${-r * 0.46} Q${-r * 0.45},${-r * 0.42} ${-r * 0.98},${-r * 0.12} Z`, fill: ink }, svg);
+if (o.hair === "bob") SM.el("path", { d: `M${-r * 1.05},${r * 0.3} A${r * 1.05},${r * 1.05} 0 1 1 ${r * 0.7},${-r * 0.75} Q${0},${-r * 0.55} ${-r * 0.45},${r * 0.35} Z`, fill: ink }, svg);
       // face
       this.faceEls = null;
       if (o.face === "dots" && o.head !== "filled") {
