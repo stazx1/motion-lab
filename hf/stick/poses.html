@@ -1,15 +1,17 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<title>pose sheet</title>
+<meta name="viewport" content="width=1920,height=1080" />
+<title>MALFUFA · مشهد شخصيات</title>
 <link rel="stylesheet" href="./sm.css" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script>
-window.SM_FILM = {"title": "pose sheet", "format": "16:9", "theme": {"extends": "paper", "bg": "#F4EEE2", "paper": "#FBF6EA", "ink": "#201C17", "muted": "#7A7266", "soft": "#E8DFCC", "accents": ["#C8453C", "#2E6E8E", "#D99A2B"]}, "clips": [{"id": "sheet", "label": "sheet", "vo": "", "voStart": 0, "voDuration": 0}]};
-window.SM_TIMING = [];
-window.SM_META = {};
-window.SM_BEATS = {};
+/* ---- بيانات الفيلم: تُعرَّف قبل بناء المشهد ---- */
+window.SM_FILM = {"title": "MALFUFA · مشهد شخصيات", "format": "16:9", "theme": {"extends": "paper", "bg": "#F4EEE2", "paper": "#FBF6EA", "ink": "#201C17", "muted": "#7A7266", "soft": "#E8DFCC", "accents": ["#C8453C", "#2E6E8E", "#D99A2B"]}, "clips": [{"id": "sheet", "label": "sheet", "vo": "", "voStart": 0, "voDuration": 0}]};
+window.SM_TIMING = [{"start": 0.0, "dur": 0.5}, {"start": 0.5, "dur": 0.5}, {"start": 1.0, "dur": 0.5}, {"start": 1.5, "dur": 0.5}, {"start": 2.0, "dur": 0.5}, {"start": 2.5, "dur": 0.5}, {"start": 3.0, "dur": 0.5}, {"start": 3.5, "dur": 0.5}, {"start": 4.0, "dur": 0.5}, {"start": 4.5, "dur": 0.5}, {"start": 5.0, "dur": 0.5}, {"start": 5.5, "dur": 0.5}];
+window.SM_META = {"0": {"who": "A", "emo": "neutral", "text": "guard"}, "1": {"who": "A", "emo": "neutral", "text": "guardLow"}, "2": {"who": "A", "emo": "neutral", "text": "block"}, "3": {"who": "A", "emo": "neutral", "text": "kickWind"}, "4": {"who": "A", "emo": "neutral", "text": "kickOut"}, "5": {"who": "A", "emo": "neutral", "text": "recoil"}, "6": {"who": "A", "emo": "neutral", "text": "taunt"}, "7": {"who": "A", "emo": "neutral", "text": "windup"}, "8": {"who": "A", "emo": "neutral", "text": "release"}, "9": {"who": "A", "emo": "neutral", "text": "stumble"}, "10": {"who": "A", "emo": "neutral", "text": "lie"}, "11": {"who": "A", "emo": "neutral", "text": "crouch"}};
+window.SM_BEATS = {"punch1": 1.78, "punch2": 1.05, "enterC": 1.2, "total": 6.7};
 </script>
 <script src="./sm-core.js"></script>
 <script src="./sm-rig.js"></script>
@@ -21,57 +23,61 @@ window.SM_BEATS = {};
 <script src="./sm-fight.js"></script>
 <style>
 @font-face{ font-family:'TajawalB';  src:url('../fonts/Tajawal-Bold.ttf');      font-display:block; }
-@font-face{ font-family:'Inter'; src:url('./fonts/inter-latin-600-normal.woff2'); font-display:block; }
+@font-face{ font-family:'TajawalXB'; src:url('../fonts/Tajawal-ExtraBold.ttf'); font-display:block; }
 html,body{ margin:0; padding:0; background:#F4EEE2; overflow:hidden; }
 #root{ position:relative; overflow:hidden; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="poses" data-start="0"
-     data-width="1920" data-height="1080" data-duration="2"
+<div id="root" data-composition-id="stick" data-start="0"
+     data-width="1920" data-height="1080" data-duration="6.7"
      style="width:1920px;height:1080px">
-  <section id="sheet" class="clip" data-start="0" data-duration="2"
-           data-track-index="1" data-label="sheet"></section>
+    <section id="sheet" class="clip" data-start="0" data-duration="6.7" data-track-index="1" data-label="sheet"></section>
 </div>
 <script>
+// ورقة الأوضاع · كل وضعية من المحرّك مرسومة في خليّة، للمراجعة بالعين قبل أي مشهد.
+// يُبنى بـ: python3 tools/stick_build.py audio/dlg_sheet hf/stick/scene_poses.js hf/stick/poses.html sheet
 const film = SM.film();
+
+const POSES = [
+  "guard", "guardLow", "block", "kickWind", "kickOut", "recoil",
+  "taunt", "windup", "release", "stumble", "lie", "crouch",
+];
+
 film.scene("sheet", sc => {
-  const poseList = [["guard", "حراسة"], ["guardLow", "حراسة منخفضة"], ["block", "صدّ"], ["kickWind", "كركم الرفسة"], ["kickOut", "فرد الرفسة"], ["recoil", "ارتداد الضربة"], ["taunt", "استفزاز"], ["windup", "سحب اللكمة"], ["release", "إطلاق اللكمة"], ["stumble", "ترنّح"], ["lie", "سقوط"], ["crouch", "انخفاض"]];
   const COLS = 6, ROWS = 2;
   const cw = sc.W / COLS, ch = sc.H / ROWS;
 
   sc.rect(sc.cx, sc.cy, sc.W, sc.H, { r: 0, fill: "soft", stroke: false, layer: "world" });
-  for (let r = 0; r < ROWS; r++)
+  for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const x = c * cw, y = r * ch;
-      sc.rect(x + cw / 2, y + ch / 2, cw - 8, ch - 8, { r: 0, fill: "paper", stroke: false, layer: "world" });
-      const gy = y + ch - 58;
-      sc.rect(x + cw / 2, gy, cw - 8, 3, { r: 0, fill: "muted", stroke: false, layer: "world" });
+      sc.rect(x + cw / 2, y + ch / 2, cw - 6, ch - 6, { r: 0, fill: "paper", stroke: false, layer: "world" });
+      sc.rect(x + cw / 2, y + ch - 56, cw - 6, 2, { r: 0, fill: "muted", stroke: false, layer: "world" });
     }
+  }
 
-  poseList.forEach(([name, arabic, i]) => {
+  POSES.forEach((name, i) => {
     const c = i % COLS, r = Math.floor(i / COLS);
-    const x = c * cw + cw / 2, gy = r * ch + ch - 58;
-    const f = sc.figure({ x, y: gy, size: 250, pose: name, character: i % 2 ? "zeke" : "classic" });
-    if (name === "release") f.reach(x + 150, gy - 330, 0, 0, "R");
-    if (name === "kickOut") f.reach(x + 165, gy - 250, 0, 0, "R");
-    const t = SM.div("", sc.ui, {
-      position: "absolute", left: (x - cw / 2 + 14) + "px", top: (r * ch + 10) + "px",
-      fontFamily: "Inter, sans-serif", fontSize: "19px", color: "#7A7266",
-      letterSpacing: "1px", textTransform: "uppercase",
+    const x = c * cw + cw / 2, gy = r * ch + ch - 56;
+    const f = sc.figure({ x: x, y: gy, size: 250, pose: name, character: i % 2 ? "zeke" : "classic" });
+    const el = SM.div("", sc.ui, {
+      position: "absolute", left: (x - cw / 2 + 12) + "px", top: (r * ch + 8) + "px",
+      fontFamily: "Inter, sans-serif", fontSize: "18px", color: "#8A8171",
+      letterSpacing: "1px", textTransform: "uppercase", pointerEvents: "none",
     });
-    t.textContent = i === 0
-      ? name + "  x=" + f.x + " y=" + f.y + " hip=" + Math.round(f.hipY) + " tf=" + (f.el.style.transform || "-")
-      : name;
+    el.textContent = i === 0 ? (name + "  x" + f.x + " y" + Math.round(f.y) + " " + (f.el.style.transform || "-")) : name;
   });
 });
+
 </script>
 <script>
+/* عقد HyperFrames: خط زمني واحد على window.__timelines[id] */
 window.__timelines = window.__timelines || {};
 if (window.SM && SM.current) {
   SM.current.finish();
   window.__timelines[SM.current.id] = SM.current.tl;
-  console.log("timeline listo:", SM.current.id);
+  console.log("timeline listo:", SM.current.id, SM.current.duration + "s");
 }
 </script>
 </body>
