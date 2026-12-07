@@ -52,6 +52,9 @@ jobs:
       - name: "لقطات التحكّم"
         run: node tools/stills.mjs "${{ inputs.composition }}" ${{ inputs.times }}
 
+      - name: "فحص الريغ"
+        run: node tools/rig_check.mjs "${{ inputs.composition }}" 0.1
+
       - name: "ورقة لقطات"
         run: |
           ffmpeg -y -loglevel error -pattern_type glob -i 'preview/still_*.png' \
