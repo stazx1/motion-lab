@@ -3,6 +3,7 @@
     python3 -m anim render stories/fight.json --preview
     python3 -m anim render stories/fight.json --final --audio audio/mix.wav
 """
+import math
 import os
 import subprocess
 import sys
@@ -21,27 +22,58 @@ PRESETS = {
 }
 
 
+def shake_of(show, t):
+    """اهتزاز قصير بعد كل مؤثر — بلا عشوائية حتى يكون الرندر قابل للتكرار."""
+    for t0, kind, x, y in show.fx:
+        dt = t - t0
+        if 0 <= dt <= .22:
+            k = (1 - dt / .22) ** 2
+            return (math.sin(dt * 90) * 9 * k, math.cos(dt * 71) * 6 * k)
+    return (0.0, 0.0)
+
+
 def frame(show, t, c, preset):
     W, Hh = c.W, c.Hh
     c.paper(show.story.get("bg_color", PAPER))
+    z, cx, cy = show.cam_at(t)
+    shx, shy = shake_of(show, t)
+    c.set_cam(z, cx, cy, shx, shy)
     G = show.ground_y
     c.ground(G)
     order = sorted(show.figs.values(), key=lambda f: 0)
     for f in order:
         H = show.H_of(f)
-        c.shadow(f.x_at(t), G, H * .55)
+        c.shadow(c.px(f.x_at(t)), c.py(G), H * .55 * z)
+    wraps = show.wraps_at(t)
+    passers = show.passes_at(t)
+    deferred = []
+    style = show.story.get("style", "stick")
+    order = sorted(order, key=lambda f: 1 if f.id in passers else 0)   # الماشي خلف
     for f in order:
         H = show.H_of(f)
-        c.figure(f.x_at(t), G, H, f.pose_at(t), f.look, facing=f.facing,
-                 talk=f.talk_at(t), expr=f.expr_at(t))
+        Gf = G
+        if f.id in passers:                 # عمق: أصغر قليلًا وأعلى ٤px
+            H = H * .96
+            Gf = G - 4
+        f_ground = Gf
+        if any(f.id in pr and (pr - {f.id}) for pr in wraps):
+            c.figure(f.x_at(t), f_ground, H, f.pose_at(t), f.look, facing=f.facing,
+                     talk=f.talk_at(t), expr=f.expr_at(t), style=style, part="body")
+            deferred.append((f, f_ground, H))
+        else:
+            c.figure(f.x_at(t), f_ground, H, f.pose_at(t), f.look, facing=f.facing,
+                     talk=f.talk_at(t), expr=f.expr_at(t), style=style)
+    for f, fg, H in deferred:               # الأذرع فوق الجميع = التفاف حقيقي
+        c.figure(f.x_at(t), fg, H, f.pose_at(t), f.look, facing=f.facing,
+                 talk=f.talk_at(t), expr=f.expr_at(t), style=style, part="arms")
     for t0, kind, x, y in show.fx:
         dt = t - t0
         if 0 <= dt <= .45:
             p = dt / .45
             if kind == "spark":
-                c.spark(x, y, p)
+                c.spark(c.px(x), c.py(y), p)
             elif kind == "puff":
-                c.puff(x, y, p)
+                c.puff(c.px(x), c.py(y), p)
     active = [(c0, c1, who, txt) for c0, c1, who, txt in show.captions if c0 <= t <= c1]
     if active:
         c.caption(active[-1][3], active[-1][2])
