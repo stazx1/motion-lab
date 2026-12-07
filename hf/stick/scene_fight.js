@@ -136,8 +136,8 @@ film.scene("fight", sc => {
     const hit = Bt.punch1 != null ? Bt.punch1 : t0 + 0.78;
     // يجري داخلًا وهو يهدّد
     a.pose("runA", t0 - 0.02, 0.14);
-    a.runTo(995, t0 + 0.02, { d: 0.42 });
-    shA.moveTo(995, G + 10, t0 + 0.02, 0.42);
+    a.runTo(975, t0 + 0.02, { d: 0.42 });
+    shA.moveTo(975, G + 10, t0 + 0.02, 0.42);
     // الكلام يتوقف قبل الضربة بشقّ ثانية حتى تُقرأ الحركة
     a.speak(t0, Math.min(t1, hit - 0.3), "guard", { amp: 9, mouths: ["angry", "worried", "angry"] });
     cap(2, t0, t1);
