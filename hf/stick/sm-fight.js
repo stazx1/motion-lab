@@ -194,7 +194,10 @@
         stroke: sc._col(o.color || "ink"), "stroke-width": (o.w || 7) * u, "stroke-linecap": "round",
       }, g);
       gsap.set(ln, { opacity: 0.95 });
-      sc.tl.to(ln, { x2: x + Math.cos(a) * (r0 + len), y2: y + Math.sin(a) * (r0 + len), opacity: 0, duration: 0.17, ease: "power3.out" }, this._T(t));
+      sc.tl.to(ln, {
+        attr: { x2: x + Math.cos(a) * (r0 + len), y2: y + Math.sin(a) * (r0 + len) },
+        opacity: 0, duration: 0.17, ease: "power3.out",
+      }, this._T(t));
     }
     return t + 0.2;
   };
