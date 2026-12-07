@@ -140,11 +140,59 @@
     return t + 0.7;
   };
 
-  // مركز الصدر: نقطة على الجذع، يستهدفها الرفس
-  P.chestPos = function (p) {
-    p = p || this.p; const k = 0.62 * this.L.torso;
-    return this._toWorld(k * Math.cos(p.T * R), k * Math.sin(p.T * R));
+  // ------------------------------------------------------------------ نقاط دلالية
+  // الهدف يُسمّى بالعضو لا بالإحداثيات: f.punchAt(b, hit, { at: "chin" })
+  // كل نقطة تُحسب من الوضع الحالي للجسم، فتصيب الشخصية كيفما كانت واقفة.
+  P.landmark = function (name, pose) {
+    const p = this._pose(pose || this.p);
+    const L = this.L, T = p.T * R, headR = L.head;
+    const hc = { x: (L.torso + headR) * Math.cos(T), y: (L.torso + headR) * Math.sin(T) };
+    const onHead = (deg, k) => ({
+      x: hc.x + headR * k * Math.cos(T + deg * R),
+      y: hc.y + headR * k * Math.sin(T + deg * R),
+    });
+    const along = k => ({ x: L.torso * k * Math.cos(T), y: L.torso * k * Math.sin(T) });
+    let l;
+    switch (name) {
+      case "eye":      l = onHead(70, 0.55); break;
+      case "mouth":    l = onHead(82, 0.86); break;
+      case "chin":     l = onHead(112, 0.92); break;
+      case "forehead": l = onHead(4, 0.96); break;
+      case "head":     l = hc; break;
+      case "neck":     l = along(1); break;
+      case "chest":    l = along(0.62); break;
+      case "belly":    l = along(0.38); break;
+      case "hip":      l = { x: 0, y: 0 }; break;
+      case "knee":     l = { x: L.th * Math.cos(p.thR * R), y: L.th * Math.sin(p.thR * R) }; break;
+      case "ground":   return { x: this.x + this.legLen * 0.5 * this.facing, y: this.g };
+      default: throw new Error("landmark غير معروف: " + name);
+    }
+    return this._toWorld(l.x, l.y);
   };
+
+  // هدف قد يكون شخصية أو نقطة
+  P._target = function (target, at) {
+    if (!target) return null;
+    if (typeof target.landmark === "function") return target.landmark(at || "chin");
+    if (typeof target === "string") return this.landmark(target);
+    return target;
+  };
+
+  // لكمة على عضو مسمّى
+  P.punchAt = function (target, t, o) {
+    o = o || {};
+    const pt = this._target(target, o.at);
+    return this.punch(pt.x, pt.y, t, o);
+  };
+
+  // رفسة على عضو مسمّى
+  P.kickAt = function (target, t, o) {
+    o = o || {};
+    const pt = this._target(target, o.at);
+    return this.kickFoot(pt.x, pt.y, t, o);
+  };
+
+  P.chestPos = function (p) { return this.landmark("chest", p); };
 
   P.duck = function (t, d) {
     d = d == null ? 0.22 : d;
