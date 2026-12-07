@@ -55,6 +55,13 @@ def load_poses():
                     if "T" in vals:
                         vals.setdefault("H", vals["T"])
                         poses[name] = vals
+    try:
+        from .poses_extra import EXTRA
+        for k, v in EXTRA.items():
+            poses.setdefault(k, v)
+            poses[k] = dict(poses[k], **{"_hip": v["_hip"]} if "_hip" in v else {})
+    except ImportError:
+        pass
     _cache.update(poses)
     return poses
 
@@ -180,9 +187,36 @@ def blend(a, b, t):
         return dict(b)
     out = {}
     for k in set(a) | set(b):
-        va, vb = a.get(k, b.get(k, 0)), b.get(k, a.get(k, 0))
+        dflt = HIP_K if k == "_hip" else 0
+        va, vb = a.get(k, b.get(k, dflt)), b.get(k, a.get(k, dflt))
         out[k] = va + (vb - va) * t
     return out
+
+
+def plant(j, ground, hipY, H, k):
+    """تثبيت القدمين: يرجّع (المفاصل، إزاحة رأسية).
+
+    واقفًا: تنزل الشخصية حتى تلمس أدنى قدم الأرض (هذا هو تمايل المشي الطبيعي).
+    مستلقيًا/منخفضًا: تُقصّ كل قدم على حدة بلا تحريك الجسم.
+    """
+    if k >= 0.85:
+        dy = ground - (hipY + max(j["footL"][1], j["footR"][1]))
+        if abs(dy) <= H * .075:
+            return {n: ((v[0], v[1] + dy) if isinstance(v, tuple) else v)
+                    for n, v in j.items()}, dy
+        return j, 0.0
+    out = {}
+    for n, v in j.items():
+        if n in ("footL", "footR") and isinstance(v, tuple) and hipY + v[1] > ground:
+            out[n] = (v[0], ground - hipY)
+        else:
+            out[n] = v
+    return out, 0.0
+
+
+def hip_k(pose):
+    """نسبة ارتفاع الورك (للوضعيات المنخفضة/المستلقية)."""
+    return pose.get("_hip", HIP_K)
 
 
 def pose_of(name):
