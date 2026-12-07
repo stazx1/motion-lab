@@ -164,6 +164,8 @@ film.scene("fight", sc => {
     shC.fadeIn(inT, 0.3);
     shC.moveTo(2060, G + 10, 0);
     c.runTo(1660, inT + 0.04, { d: 0.5 });
+    // لقطة أوسع: تدخل الشخصية الثالثة، فيتراجع المشهد ليضم الثلاثة والكأس
+    sc.camera.focus(1190, G - 300, 0.94, inT + 0.22, 0.85, "sine.inOut");
     shC.moveTo(1660, G + 10, inT + 0.04, 0.5);
     c.emote("surprised", inT + 0.1);
     c.pose("surprise", t0 + 0.1, 0.16, "back.out(2)");
