@@ -1,0 +1,134 @@
+name: stick
+
+# مشهد شخصيات العصا: لقطات تحكّم → رندر كامل → دمج الحوار → فحص المواصفات.
+#   gh api -X POST repos/stazx1/motion-lab/actions/workflows/stick.yml/dispatches \
+#     -f ref=main -f 'inputs[composition]=hf/stick/fight.html'
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "المكوّن"
+        default: "hf/stick/fight.html"
+      fps:
+        description: "الإطارات/ثانية"
+        default: "30"
+      audio:
+        description: "ملف الصوت (فاضي = بلا صوت)"
+        default: "audio/stick_mix.wav"
+      times:
+        description: "لقطات التحكّم (ثواني)"
+        default: "0.4 1.4 2.6 2.8 3.4 5.4 7.0 8.9"
+
+permissions:
+  contents: read
+
+jobs:
+  stick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: "ffmpeg"
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null
+
+      - name: "cache playwright"
+        uses: actions/cache@v4
+        id: pw
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-1
+
+      - name: "تثبيت"
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm i playwright@1 --no-audit --no-fund
+          [ -d ~/.cache/ms-playwright ] || npx playwright install --with-deps chromium
+
+      - name: "لقطات التحكّم"
+        run: node tools/stills.mjs "${{ inputs.composition }}" ${{ inputs.times }}
+
+      - name: "ورقة لقطات"
+        run: |
+          ffmpeg -y -loglevel error -pattern_type glob -i 'preview/still_*.png' \
+            -filter_complex "scale=560:-1,tile=4x2:padding=6:color=0x111111" \
+            -frames:v 1 preview/sheet.png || true
+          ls -la preview/
+
+      - name: "رندر كامل"
+        run: |
+          mkdir -p renders
+          npx --yes hyperframes@latest render \
+            -c "${{ inputs.composition }}" \
+            -o renders/stick.mp4 \
+            --fps ${{ inputs.fps }} \
+            --quality delivery
+          ls -la renders/
+
+      - name: "دمج الصوت + فحص المواصفات"
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess, sys
+          import wave
+
+          beats = json.load(open("hf/stick/beats.json"))
+          want = float(beats["total"])
+          fps = float("${{ inputs.fps }}")
+
+          src = "renders/stick.mp4"
+          aud = "${{ inputs.audio }}"
+          out = "renders/stick_final.mp4"
+          if aud and os.path.exists(aud):
+              with wave.open(aud) as w:
+                  adur = w.getnframes() / w.getframerate()
+              print(f"audio: {aud} {adur:.2f}s")
+              subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-i", aud,
+                              "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                              "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                              "-movflags", "+faststart", "-shortest", out], check=True)
+          else:
+              print("بلا صوت: نسخ كما هو")
+              subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-c", "copy", out], check=True)
+
+          p = subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-count_frames",
+                              "-show_format", "-show_streams", out],
+                             capture_output=True, text=True)
+          d = json.loads(p.stdout)
+          v = [s for s in d["streams"] if s["codec_type"] == "video"][0]
+          dur = float(d["format"]["duration"])
+          w_, h_ = int(v["width"]), int(v["height"])
+          n, den = v["r_frame_rate"].split("/")
+          got_fps = float(n) / float(den)
+          frames = int(v.get("nb_read_frames") or 0)
+          has_a = any(s["codec_type"] == "audio" for s in d["streams"])
+          print(f"المدة={dur:.3f}s (المطلوب {want:.3f})  {w_}x{h_}  {got_fps:.2f}fps  إطارات={frames}  صوت={has_a}")
+
+          errs = []
+          if abs(dur - want) > 0.15: errs.append(f"المدة {dur:.3f} != {want:.3f}")
+          if (w_, h_) != (1920, 1080): errs.append(f"الدقة {w_}x{h_}")
+          if abs(got_fps - fps) > 0.02: errs.append(f"fps {got_fps:.2f}")
+          if aud and not os.path.exists(aud): errs.append("ملف الصوت مفقود")
+          if aud and os.path.exists(aud) and not has_a: errs.append("لا يوجد مسار صوت")
+          if errs: print("فشل:", "; ".join(errs)); sys.exit(1)
+          print("المواصفات سليمة")
+          EOF
+
+      - name: "إطارات للمراجعة"
+        run: |
+          mkdir -p renders/frames
+          for t in 0.5 1.5 2.7 3.2 5.3 7.2 8.8; do
+            ffmpeg -y -loglevel error -ss $t -i renders/stick_final.mp4 -frames:v 1 "renders/frames/f_${t}.png"
+          done
+          ls renders/frames/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stick-scene
+          path: |
+            renders/
+            preview/
+          retention-days: 14
