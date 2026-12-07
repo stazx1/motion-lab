@@ -38,6 +38,7 @@ window.SM_BEATS = %(beats)s;
 <script src="./sm-type.js"></script>
 <script src="./sm-titles.js"></script>
 <script src="./sm-world.js"></script>
+<script src="./sm-fight.js"></script>
 <style>
 @font-face{ font-family:'TajawalB';  src:url('../fonts/Tajawal-Bold.ttf');      font-display:block; }
 @font-face{ font-family:'TajawalXB'; src:url('../fonts/Tajawal-ExtraBold.ttf'); font-display:block; }
