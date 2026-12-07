@@ -1,0 +1,101 @@
+{
+ "lines": [
+  {
+   "line": 1,
+   "who": "A",
+   "emo": "neutral",
+   "text": "guard",
+   "start": 0.0,
+   "dur": 0.5
+  },
+  {
+   "line": 2,
+   "who": "A",
+   "emo": "neutral",
+   "text": "guardLow",
+   "start": 0.5,
+   "dur": 0.5
+  },
+  {
+   "line": 3,
+   "who": "A",
+   "emo": "neutral",
+   "text": "block",
+   "start": 1.0,
+   "dur": 0.5
+  },
+  {
+   "line": 4,
+   "who": "A",
+   "emo": "neutral",
+   "text": "kickWind",
+   "start": 1.5,
+   "dur": 0.5
+  },
+  {
+   "line": 5,
+   "who": "A",
+   "emo": "neutral",
+   "text": "kickOut",
+   "start": 2.0,
+   "dur": 0.5
+  },
+  {
+   "line": 6,
+   "who": "A",
+   "emo": "neutral",
+   "text": "recoil",
+   "start": 2.5,
+   "dur": 0.5
+  },
+  {
+   "line": 7,
+   "who": "A",
+   "emo": "neutral",
+   "text": "taunt",
+   "start": 3.0,
+   "dur": 0.5
+  },
+  {
+   "line": 8,
+   "who": "A",
+   "emo": "neutral",
+   "text": "windup",
+   "start": 3.5,
+   "dur": 0.5
+  },
+  {
+   "line": 9,
+   "who": "A",
+   "emo": "neutral",
+   "text": "release",
+   "start": 4.0,
+   "dur": 0.5
+  },
+  {
+   "line": 10,
+   "who": "A",
+   "emo": "neutral",
+   "text": "stumble",
+   "start": 4.5,
+   "dur": 0.5
+  },
+  {
+   "line": 11,
+   "who": "A",
+   "emo": "neutral",
+   "text": "lie",
+   "start": 5.0,
+   "dur": 0.5
+  },
+  {
+   "line": 12,
+   "who": "A",
+   "emo": "neutral",
+   "text": "crouch",
+   "start": 5.5,
+   "dur": 0.5
+  }
+ ],
+ "total": 6.0
+}
