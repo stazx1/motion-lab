@@ -94,7 +94,7 @@ film.scene("fight", sc => {
   const spoken = i => { const ln = L(i); return [ln.start, ln.start + ln.dur]; };
 
   // ---------------------------------------------------------------- الكاميرا
-  sc.camera.focus(980, G - 330, 1.05, 0.1, 1.6, "sine.inOut");
+  sc.camera.focus(1010, G - 300, 1.18, 0.1, 1.6, "sine.inOut");
 
   // ================================================================ ١ · التحذير
   {
@@ -117,8 +117,8 @@ film.scene("fight", sc => {
     const [t0, t1] = spoken(1);
     b.pose("taunt", t0 - 0.06, 0.22, "back.out(2)");
     b.emote("mock", t0);
-    b.walkTo(1180, t0 - 0.12, { d: 0.44 });
-    shB.moveTo(1180, G + 10, t0 - 0.12, 0.44);
+    b.walkTo(1205, t0 - 0.12, { d: 0.44 });
+    shB.moveTo(1205, G + 10, t0 - 0.12, 0.44);
     b.speak(t0, t1, "taunt", { amp: 8 });
     cap(1, t0, t1);
 
@@ -136,8 +136,8 @@ film.scene("fight", sc => {
     const hit = Bt.punch1 != null ? Bt.punch1 : t0 + 0.78;
     // يجري داخلًا وهو يهدّد
     a.pose("runA", t0 - 0.02, 0.14);
-    a.runTo(1075, t0 + 0.02, { d: 0.42 });
-    shA.moveTo(1075, G + 10, t0 + 0.02, 0.42);
+    a.runTo(995, t0 + 0.02, { d: 0.42 });
+    shA.moveTo(995, G + 10, t0 + 0.02, 0.42);
     // الكلام يتوقف قبل الضربة بشقّ ثانية حتى تُقرأ الحركة
     a.speak(t0, Math.min(t1, hit - 0.3), "guard", { amp: 9, mouths: ["angry", "worried", "angry"] });
     cap(2, t0, t1);
@@ -150,7 +150,6 @@ film.scene("fight", sc => {
     const ha = a.handPos();
     sc.fx.punchTrail(ha.x - 40, ha.y + 26, contact.x, contact.y, hit - 0.05, { color: "ink" });
     sc.fx.hitSpark(contact.x, contact.y, hit, { n: 10, r: 20, len: 52 });
-    sc.fx.impact(contact.x, contact.y, hit, { r: 44, color: "a3" });
     sc.fx.flash(hit, { opacity: 0.5, d: 0.16 });
     sc.camera.shake(hit, 0.26, 13);
     b.blockHit(hit - 0.005, { dir: 1, back: 74 });
@@ -181,8 +180,8 @@ film.scene("fight", sc => {
     const hit2 = Bt.punch2 != null ? Bt.punch2 : L(4).start - 0.95;
     // نورة تدخل ثم ترفس صدره
     b.pose("runA", hit2 - 0.62, 0.12);
-    b.runTo(1245, hit2 - 0.6, { d: 0.4 });
-    shB.moveTo(1245, G + 10, hit2 - 0.6, 0.4);
+    b.runTo(1195, hit2 - 0.6, { d: 0.4 });
+    shB.moveTo(1195, G + 10, hit2 - 0.6, 0.4);
 
     const chest = a.landmark("chest");
     b.kickAt(a, hit2, { at: "chest", wind: 0.2 });
