@@ -125,3 +125,35 @@ termux-open-file /sdcard/Download/<اسم>.mp4     # يوصل كإشعار
 - لكمة تصيب: المسافة بين اللاعبَين ≈ `0.38H + 0.1H`.
 - رفسة تصيب الصدر: ≈ `0.45H`.
 - حجم ٤٧٠ → الذراع ١٧٩px، الرجل ٢٢٣px.
+
+---
+
+## الحلقة السريعة (للتوقف عن انتظار CI)
+
+كل سؤال بصري له أداة أرخص. لا تدفع دقيقتين مقابل سؤال يُجاب في ثانية:
+
+| سؤالك | الأداة | الزمن |
+|---|---|---|
+| هل الوضعية تُقرأ؟ هل الذراع تصل؟ كم المسافة بين الاثنين؟ هل القدم تطفو؟ | `python3 tools/pose_png.py out.png ...` | **٠٫٣ث** |
+| هل الألوان والخط والحبر صح؟ | `preview.yml` (لقطات فقط) | ٤٥ث |
+| هل الإيقاع والحركة والكاميرا صح؟ | `stick.yml` (رندر كامل) | ٢–٣ دقائق |
+
+### أداة الوضعيات
+
+```bash
+python3 tools/pose_png.py lab.png "guard"                                  # مراجعة وضع
+python3 tools/pose_png.py lab.png "lunge punch chin"                       # IK لذقن نفسها
+python3 tools/pose_png.py lab.png "lunge punch chin @ guard"               # لكمة على ذقن الخصم
+python3 tools/pose_png.py lab.png "kickBase kick chest @ guard"            # رفسة على الصدر
+```
+
+تطبع الأرقام التي تكتبها في المشهد:
+
+```
+·  lunge punch chin @ guard:  الوركان على 225px = 0.56H
+·  lunge punch chin @ guard:  خطأ الإصابة 0.0px
+⚠  lunge: القدم R تطفو 21px
+```
+
+**قاعدة:** خذ `الوركان على Npx` من الأداة إلى `runTo/walkTo` في المشهد بدل
+التجريب. حجم الشخصية ٤٧٠ ⇒ اضرب النسبة × ٤٧٠.
