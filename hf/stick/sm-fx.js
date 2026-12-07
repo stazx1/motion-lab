@@ -256,4 +256,5 @@
   SM.Scene.prototype.enter = function (type, o) { return run(this, type || "fade", "in", o); };
   SM.Scene.prototype.exit = function (type, o) { return run(this, type || "fade", "out", o); };
   SM.transitions = ["fade", "flash", "wipe-left", "wipe-right", "wipe-up", "wipe-down", "bars", "iris", "ink", "slide-left", "slide-right", "slide-up", "slide-down", "zoom", "blur"];
+  SM.FX = FX;   // para extender efectos desde fuera del motor (sm-fight.js)
 })(typeof window !== "undefined" ? window : globalThis);
