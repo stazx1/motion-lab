@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920,height=1080" />
+<title>MALFUFA · مشهد شخصيات</title>
+<link rel="stylesheet" href="./sm.css" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+/* ---- بيانات الفيلم: تُعرَّف قبل بناء المشهد ---- */
+window.SM_FILM = {"title": "MALFUFA · مشهد شخصيات", "format": "16:9", "theme": {"extends": "paper", "bg": "#F4EEE2", "paper": "#FBF6EA", "ink": "#201C17", "muted": "#7A7266", "soft": "#E8DFCC", "accents": ["#C8453C", "#2E6E8E", "#D99A2B"]}, "clips": [{"id": "cast", "label": "cast", "vo": "", "voStart": 0, "voDuration": 0}]};
+window.SM_TIMING = [{"start": 0.0, "dur": 0.5}, {"start": 0.5, "dur": 0.5}, {"start": 1.0, "dur": 0.5}, {"start": 1.5, "dur": 0.5}, {"start": 2.0, "dur": 0.5}, {"start": 2.5, "dur": 0.5}, {"start": 3.0, "dur": 0.5}, {"start": 3.5, "dur": 0.5}, {"start": 4.0, "dur": 0.5}, {"start": 4.5, "dur": 0.5}, {"start": 5.0, "dur": 0.5}, {"start": 5.5, "dur": 0.5}];
+window.SM_META = {"0": {"who": "A", "emo": "neutral", "text": "guard"}, "1": {"who": "A", "emo": "neutral", "text": "guardLow"}, "2": {"who": "A", "emo": "neutral", "text": "block"}, "3": {"who": "A", "emo": "neutral", "text": "kickWind"}, "4": {"who": "A", "emo": "neutral", "text": "kickOut"}, "5": {"who": "A", "emo": "neutral", "text": "recoil"}, "6": {"who": "A", "emo": "neutral", "text": "taunt"}, "7": {"who": "A", "emo": "neutral", "text": "windup"}, "8": {"who": "A", "emo": "neutral", "text": "release"}, "9": {"who": "A", "emo": "neutral", "text": "stumble"}, "10": {"who": "A", "emo": "neutral", "text": "lie"}, "11": {"who": "A", "emo": "neutral", "text": "crouch"}};
+window.SM_BEATS = {"punch1": 1.78, "punch2": 1.05, "enterC": 1.2, "total": 6.7};
+</script>
+<script src="./sm-core.js"></script>
+<script src="./sm-rig.js"></script>
+<script src="./sm-props.js"></script>
+<script src="./sm-fx.js"></script>
+<script src="./sm-type.js"></script>
+<script src="./sm-titles.js"></script>
+<script src="./sm-world.js"></script>
+<script src="./sm-fight.js"></script>
+<style>
+@font-face{ font-family:'TajawalB';  src:url('../fonts/Tajawal-Bold.ttf');      font-display:block; }
+@font-face{ font-family:'TajawalXB'; src:url('../fonts/Tajawal-ExtraBold.ttf'); font-display:block; }
+html,body{ margin:0; padding:0; background:#F4EEE2; overflow:hidden; }
+#root{ position:relative; overflow:hidden; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="stick" data-start="0"
+     data-width="1920" data-height="1080" data-duration="6.7"
+     style="width:1920px;height:1080px">
+    <section id="cast" class="clip" data-start="0" data-duration="6.7" data-track-index="1" data-label="cast"></section>
+</div>
+<script>
+// لوحة الشخصيات · الثلاثة بحجم كبير في وقفات مختلفة، لمراجعة الرسم بالعين.
+// يُبنى بـ: python3 tools/stick_build.py audio/dlg_sheet hf/stick/scene_cast.js hf/stick/cast.html cast
+const film = SM.film();
+
+const CAST = [
+  { id: "hamed",  name: "حامد",  poses: ["stand", "guard", "punch"] },
+  { id: "noura",  name: "نورة",  poses: ["stand", "guard", "punch"] },
+  { id: "shaker", name: "شاكر",  poses: ["stand", "shrug", "scared"] },
+];
+
+film.scene("cast", sc => {
+  sc.rect(sc.cx, sc.cy, sc.W, sc.H, { r: 0, fill: "soft", stroke: false, layer: "world" });
+
+  const cw = sc.W / CAST.length;
+  const G = Math.round(sc.H * 0.86);
+
+  CAST.forEach((c, i) => {
+    const x0 = i * cw;
+    sc.rect(x0 + cw / 2, sc.H / 2, cw - 10, sc.H - 20, { r: 0, fill: "paper", stroke: false, layer: "world" });
+    sc.rect(x0 + cw / 2, G, cw - 10, 3, { r: 0, fill: "muted", stroke: false, layer: "world" });
+
+    c.poses.forEach((pose, k) => {
+      const x = x0 + cw * (0.2 + k * 0.3);
+      const f = sc.figure({ x: x, y: G, size: 330 - k * 30, pose: pose, character: c.id });
+      f.blinks(0, 4);
+      if (pose === "punch") {
+        const pt = { x: x + 150, y: G - 300 };
+        f.pose(f.solveArm(pt.x, pt.y, "R", f._pose("lunge")), 0, 0);
+      }
+      if (pose === "scared") f.emote("surprised", 0);
+      if (pose === "shrug") f.emote("confused", 0);
+    });
+
+    const nm = SM.div("", sc.ui, {
+      position: "absolute", left: (x0 + 18) + "px", top: "18px",
+      fontFamily: "TajawalB, sans-serif", fontSize: "40px", color: "#1F1B16", direction: "rtl",
+    });
+    nm.textContent = c.name;
+  });
+});
+
+</script>
+<script>
+/* عقد HyperFrames: خط زمني واحد على window.__timelines[id] */
+window.__timelines = window.__timelines || {};
+if (window.SM && SM.current) {
+  SM.current.finish();
+  window.__timelines[SM.current.id] = SM.current.tl;
+  console.log("timeline listo:", SM.current.id, SM.current.duration + "s");
+}
+</script>
+</body>
+</html>
