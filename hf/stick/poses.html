@@ -60,7 +60,9 @@ film.scene("sheet", sc => {
       fontFamily: "Inter, sans-serif", fontSize: "19px", color: "#7A7266",
       letterSpacing: "1px", textTransform: "uppercase",
     });
-    t.textContent = name;
+    t.textContent = i === 0
+      ? name + "  x=" + f.x + " y=" + f.y + " hip=" + Math.round(f.hipY) + " tf=" + (f.el.style.transform || "-")
+      : name;
   });
 });
 </script>
