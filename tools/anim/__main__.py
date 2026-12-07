@@ -9,7 +9,7 @@ import json
 import os
 import sys
 
-from . import director, render, rig
+from . import director, render, rig, voice
 
 
 def usage():
@@ -42,11 +42,22 @@ def main(argv=None):
         print(director.summary(show))
         return 0
 
+    if cmd == "voice":
+        path, out = args[0], args[1]
+        show = director.load(path, with_voice=True)
+        print(director.summary(show))
+        cmdline = voice.mix_plan(show, out)
+        if cmdline is None:
+            print("  (لا حوار)")
+        else:
+            print(cmdline)
+        return 0
+
     if cmd == "meta":
         path = args[0]
         preset = "final" if "--final" in args else ("fast" if "--fast" in args else "preview")
         p = render.PRESETS[preset]
-        show = director.load(path)
+        show = director.load(path, with_voice="--voice" in args)
         out = os.path.join("renders", os.path.splitext(os.path.basename(path))[0] + ".mp4")
         print(f"{p['size'][0]} {p['size'][1]} {p['fps']} {show.duration:.3f} {out}")
         return 0
@@ -55,8 +66,7 @@ def main(argv=None):
         # يكتب إطارات rawvideo إلى stdout (ffmpeg يعمل من الشل، لا من بايثون)
         path = args[0]
         preset = "final" if "--final" in args else ("fast" if "--fast" in args else "preview")
-        show = director.load(path)
-        show.story["_path"] = path
+        show = director.load(path, with_voice="--voice" in args)
         render.pipe(show, preset, float(args[args.index("--limit") + 1])
                     if "--limit" in args else None)
         return 0
